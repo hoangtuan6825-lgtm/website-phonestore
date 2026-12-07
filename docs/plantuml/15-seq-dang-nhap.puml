@@ -1,0 +1,53 @@
+@startuml PhoneStore_Seq_DangNhap
+' Biểu đồ tuần tự — Đăng nhập
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Biểu đồ tuần tự — Đăng nhập (UC-06)
+
+actor "Người dùng" as User
+participant "AccountController" as AC
+participant "UserBLL" as UBLL
+participant "UserDAL" as UDAL
+database "SQL Server" as DB
+participant "Session" as Sess
+
+User -> AC : GET /Account/Login
+AC --> User : Hiển thị form Login
+
+User -> AC : POST Login(username, password)
+AC -> AC : ValidateAntiForgeryToken\nModelState.IsValid
+
+AC -> UBLL : Login(username, password)
+UBLL -> UDAL : GetByUsername(username)
+UDAL -> DB : SELECT TaiKhoan
+DB --> UDAL : TaiKhoan
+UDAL --> UBLL : entity
+
+UBLL -> UBLL : BCrypt.Verify(password)
+alt Sai mật khẩu / tài khoản khóa
+  UBLL --> AC : null
+  AC --> User : View + lỗi
+else Thành công
+  UBLL --> AC : TaiKhoan (Role, MaTK)
+  AC -> Sess : Set Username, Role, MaTK
+  alt Role = Customer
+    AC -> UBLL : GetKhachHangByTaiKhoan(MaTK)
+    UBLL -> UDAL : query KhachHang
+    UDAL -> DB : SELECT
+    DB --> UDAL : KhachHang
+    AC -> Sess : Set MaKH
+  else Admin / Staff
+    AC -> Sess : Remove MaKH
+  end
+  alt returnUrl hợp lệ
+    AC --> User : Redirect returnUrl
+  else Admin hoặc Staff
+    AC --> User : Redirect /Admin/Index
+  else Customer
+    AC --> User : Redirect /Home/Index
+  end
+end
+
+@enduml

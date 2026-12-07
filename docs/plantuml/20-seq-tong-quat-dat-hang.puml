@@ -1,0 +1,49 @@
+@startuml PhoneStore_Seq_TongQuat
+' Biểu đồ tuần tự tổng quát — Luồng mua hàng (rút gọn)
+
+skinparam shadowing false
+
+title Biểu đồ tuần tự tổng quát — Mua hàng trên PhoneStore
+
+actor "Khách hàng" as KH
+box "Presentation" #E3F2FD
+  participant "Controller" as C
+end box
+box "Business" #E8F5E9
+  participant "BLL" as B
+end box
+box "Data" #FFF3E0
+  participant "DAL / EF" as D
+  database "DB" as DB
+end box
+
+KH -> C : Duyệt SP / Chi tiết
+C -> B : FilterProduct / GetById
+B -> D : Query SanPham
+D -> DB : SELECT
+DB --> KH : Trang catalog / details
+
+KH -> C : Đăng nhập
+C -> B : Login
+B -> DB : Xác thực
+C -> C : Session MaKH
+
+KH -> C : Thêm giỏ
+C -> B : AddToCart
+B -> DB : GioHang
+
+KH -> C : Checkout
+C -> B : CreateOrder
+B -> D : Transaction
+D -> DB : DonHang + ChiTiet\nTrừ kho, xóa giỏ
+
+alt COD
+  C --> KH : OrderConfirmed
+else Online
+  C -> C : PendingCheckout (Session)
+  KH -> C : Confirm payment (demo)
+  C -> B : CreateOrder
+  C --> KH : OrderConfirmed
+end
+
+@enduml

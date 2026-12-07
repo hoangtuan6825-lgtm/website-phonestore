@@ -1,0 +1,1654 @@
+FILE: d:\NGUYEN AN\cong nghe phan mem\word chính.docx
+PARAS: 1099
+TABLES: 75
+
+P0: TRƯỜNG ĐẠI HỌC CÔNG NGHỆ ĐÔNG Á
+P1: KHOA CÔNG NGHỆ THÔNG TIN
+P7: BÀI TẬP LỚN
+P9: HỌC PHẦN: CÔNG NGHỆ PHẦN MỀM
+P10: CHỦ ĐỀ …: TÊN CHỦ ĐỀ
+P11: MÃ ĐỀ TÀI: ….
+P12: TÊN ĐỀ TÀI
+P13: LỚP TÍN CHỈ: ….
+P15: Giảng viên hướng dẫn: ……………………..
+P16: Danh sách sinh viên thực hiện: Nhóm……
+P23: Bắc Ninh – 2026
+P25: MỤC LỤC
+P32: DANH MỤC CÁC TỪ VIẾT TẮT
+P49: DANH MỤC HÌNH ẢNH, BẢNG BIỂU VÀ SƠ ĐỒ
+P57: LỜI MỞ ĐẦU
+P58: Trong thời đại công nghệ số phát triển mạnh mẽ, nhu cầu mua sắm trực tuyến ngày càng trở nên phổ biến và đóng vai trò quan trọng trong đời sống hiện đại. Đặc biệt, lĩnh vực kinh doanh điện thoại và phụ kiện công nghệ đang có tốc độ tăng trưởng nhanh, đòi hỏi các doanh nghiệp phải xây dựng những hệ thống quản lý và bán hàng trực tuyến chuyên nghiệp nhằm nâng cao hiệu quả hoạt động, tối ưu trải nghiệm khách hàng và tăng khả năng cạnh tranh trên thị trường.
+P59: Xuất phát từ thực tế đó, đề tài “Phân tích, đặc tả, thiết kế và phát triển website quản lý bán điện thoại” được thực hiện với mục tiêu xây dựng một hệ thống website thương mại điện tử hiện đại, hỗ trợ đầy đủ các chức năng quản lý và kinh doanh dành cho cửa hàng điện thoại. Hệ thống không chỉ đáp ứng nhu cầu mua sắm trực tuyến của khách hàng mà còn hỗ trợ nhà quản trị trong việc quản lý sản phẩm, đơn hàng, khách hàng, khuyến mãi, doanh thu và các hoạt động vận hành khác.
+P60: Website được phát triển theo mô hình nhiều lớp với công nghệ ASP.NET Core MVC, sử dụng Entity Framework Core và SQL Server để quản lý dữ liệu. Bên cạnh đó, hệ thống còn tích hợp nhiều tính năng thực tiễn như giỏ hàng, thanh toán trực tuyến mô phỏng, quản lý voucher, đánh giá sản phẩm, quản lý banner quảng cáo, thu cũ đổi mới, phân quyền người dùng và báo cáo doanh thu. Giao diện website được thiết kế theo phong cách cửa hàng điện tử hiện đại, thân thiện với người dùng và hỗ trợ hiển thị tốt trên nhiều thiết bị khác nhau.
+P61: Trong quá trình thực hiện đề tài, nhóm đã tiến hành khảo sát nhu cầu thực tế, phân tích yêu cầu hệ thống, xây dựng cơ sở dữ liệu, thiết kế giao diện, lập trình chức năng và kiểm thử hệ thống nhằm đảm bảo tính ổn định và khả năng mở rộng của website. Qua đó, đề tài không chỉ giúp củng cố kiến thức chuyên môn về phân tích thiết kế hệ thống và phát triển phần mềm, mà còn nâng cao kỹ năng làm việc với các công nghệ web hiện đại và quy trình xây dựng một ứng dụng thực tế.
+P62: Mặc dù đã có nhiều cố gắng trong quá trình thực hiện, đề tài chắc chắn vẫn còn một số hạn chế do thời gian và kinh nghiệm thực tế còn hạn chế. Nhóm rất mong nhận được những ý kiến đóng góp từ quý thầy cô để hệ thống được hoàn thiện hơn trong tương lai.
+P63: Nhóm xin chân thành cảm ơn quý thầy cô đã hướng dẫn và hỗ trợ trong suốt quá trình thực hiện đề tài.
+P66: CHƯƠNG 1: TỔNG QUAN, KHẢO SÁT VÀ XÁC ĐỊNH YÊU CẦU
+P67: Giới thiệu đề tài
+P68: 1.1.1 Mục tiêu
+P69: Tên đề tài
+P70: Phân tích, đặc tả, thiết kế và phát triển website quản lý bán điện thoại
+P71: Bối cảnh ứng dụng của đề tài
+P72: Trong thời đại công nghệ số hiện nay, Internet và thương mại điện tử đang phát triển mạnh mẽ và dần trở thành xu hướng tất yếu trong hoạt động kinh doanh của doanh nghiệp. Người tiêu dùng ngày càng có xu hướng mua sắm trực tuyến bởi sự tiện lợi, nhanh chóng và khả năng tiếp cận đa dạng sản phẩm mà không cần đến trực tiếp cửa hàng. Đặc biệt, lĩnh vực kinh doanh điện thoại di động và các thiết bị công nghệ là một trong những ngành có tốc độ phát triển nhanh và có tính cạnh tranh rất cao trên thị trường.
+P73: Điện thoại thông minh hiện nay không chỉ là công cụ liên lạc mà còn phục vụ cho nhiều nhu cầu như học tập, làm việc, giải trí, thanh toán điện tử và kết nối mạng xã hội. Chính vì vậy, nhu cầu mua sắm điện thoại, phụ kiện và các thiết bị công nghệ luôn tăng cao. Để đáp ứng nhu cầu đó, các cửa hàng kinh doanh điện thoại cần có hệ thống quản lý bán hàng hiện đại nhằm hỗ trợ quản lý sản phẩm, đơn hàng, khách hàng và các chương trình khuyến mãi một cách hiệu quả.
+P74: Tuy nhiên, trên thực tế vẫn còn nhiều cửa hàng sử dụng các phương pháp quản lý thủ công như ghi chép sổ sách hoặc quản lý bằng file Excel rời rạc. Điều này dẫn đến nhiều khó khăn trong quá trình vận hành như:
+P75: Dễ xảy ra sai sót khi nhập liệu hoặc cập nhật thông tin sản phẩm.
+P76: Khó quản lý số lượng lớn sản phẩm và các biến thể của sản phẩm.
+P77: Việc xử lý đơn hàng mất nhiều thời gian.
+P78: Khó theo dõi doanh thu và tình trạng kinh doanh.
+P79: Không hỗ trợ khách hàng mua sắm trực tuyến hiệu quả.
+P80: Khó triển khai các chương trình khuyến mãi hoặc quảng bá sản phẩm.
+P81: Bên cạnh đó, trong môi trường cạnh tranh ngày càng gay gắt, việc chỉ bán hàng trực tiếp tại cửa hàng là chưa đủ. Các doanh nghiệp cần xây dựng hệ thống website bán hàng trực tuyến nhằm mở rộng thị trường, nâng cao chất lượng dịch vụ và tăng khả năng cạnh tranh. Một website thương mại điện tử chuyên nghiệp sẽ giúp cửa hàng:
+P82: Tiếp cận khách hàng ở nhiều khu vực khác nhau.
+P83: Quảng bá thương hiệu hiệu quả hơn.
+P84: Tăng doanh số bán hàng.
+P85: Tối ưu hóa quy trình quản lý và vận hành.
+P86: Nâng cao trải nghiệm người dùng.
+P87: Xuất phát từ những yêu cầu thực tế đó, nhóm quyết định lựa chọn đề tài “Phân tích, đặc tả, thiết kế và phát triển website quản lý bán điện thoại” nhằm xây dựng một hệ thống thương mại điện tử hiện đại, hỗ trợ đầy đủ các chức năng bán hàng và quản lý cửa hàng trên cùng một nền tảng.
+P88: Mô tả bài toán cần giải quyết
+P89: Đề tài tập trung xây dựng một website thương mại điện tử chuyên kinh doanh điện thoại, linh kiện và phụ kiện công nghệ. Hệ thống được phát triển nhằm phục vụ đồng thời cho hoạt động bán hàng trực tuyến của khách hàng và hoạt động quản lý của cửa hàng.
+P90: Website cần xây dựng phải đáp ứng được nhu cầu của nhiều nhóm người dùng khác nhau, bao gồm khách hàng, nhân viên và quản trị viên.
+P91: Đối với khách hàng, hệ thống cần hỗ trợ đầy đủ các chức năng mua sắm trực tuyến như đăng ký tài khoản, đăng nhập, tìm kiếm sản phẩm, xem thông tin chi tiết sản phẩm, thêm sản phẩm vào giỏ hàng, đặt hàng và theo dõi trạng thái đơn hàng. Ngoài ra, khách hàng còn có thể đánh giá sản phẩm sau khi mua, áp dụng mã giảm giá khi thanh toán và gửi yêu cầu thu cũ đổi mới điện thoại.
+P92: Đối với nhân viên, hệ thống cần hỗ trợ xử lý các nghiệp vụ bán hàng như quản lý đơn hàng, cập nhật trạng thái giao hàng, xử lý yêu cầu thu cũ đổi mới và hỗ trợ tạo đơn hàng tại quầy.
+P93: Đối với quản trị viên, hệ thống cần cung cấp đầy đủ chức năng quản lý toàn bộ website như:
+P94: Quản lý sản phẩm và biến thể sản phẩm.
+P95: Quản lý danh mục và hãng sản xuất.
+P96: Quản lý khách hàng và tài khoản nhân viên.
+P97: Quản lý đơn hàng và doanh thu.
+P98: Quản lý banner quảng cáo và khuyến mãi.
+P99: Quản lý voucher giảm giá.
+P100: Quản lý bài viết tin tức và nội dung website.
+P101: Quản lý cấu hình hệ thống.
+P102: Theo dõi báo cáo thống kê doanh thu.
+P103: Ngoài ra, hệ thống còn phải đảm bảo khả năng phân quyền giữa Admin và Staff nhằm tăng tính bảo mật và đảm bảo an toàn dữ liệu.
+P104: Một trong những bài toán quan trọng mà hệ thống cần giải quyết là quản lý sản phẩm có nhiều biến thể khác nhau như màu sắc, RAM, ROM hoặc phiên bản chip xử lý. Việc quản lý các biến thể này bằng phương pháp thủ công sẽ dễ dẫn đến nhầm lẫn và khó kiểm soát tồn kho. Vì vậy hệ thống cần hỗ trợ quản lý biến thể linh hoạt và đồng bộ.
+P105: Bên cạnh đó, hệ thống cũng cần hỗ trợ quy trình đặt hàng và thanh toán trực tuyến. Khi số lượng đơn hàng tăng cao, việc quản lý thủ công sẽ gây khó khăn trong quá trình xử lý đơn, dễ xảy ra sai sót và mất nhiều thời gian. Do đó website cần hỗ trợ quản lý đơn hàng tự động, cập nhật trạng thái giao hàng và hỗ trợ nhiều hình thức thanh toán khác nhau.
+P106: Ngoài chức năng bán hàng, hệ thống còn cần hỗ trợ các hoạt động marketing như:
+P107: Hiển thị banner quảng cáo.
+P108: Flash Sale sản phẩm.
+P109: Voucher giảm giá.
+P110: Tin tức công nghệ.
+P111: Gợi ý sản phẩm nổi bật.
+P112: Những chức năng này giúp tăng khả năng tiếp cận khách hàng và hỗ trợ thúc đẩy doanh số bán hàng cho cửa hàng.
+P113: Mục tiêu xây dựng hệ thống
+P114: Mục tiêu chính của đề tài là xây dựng một website thương mại điện tử hoàn chỉnh phục vụ cho hoạt động quản lý và kinh doanh điện thoại. Hệ thống phải đáp ứng đầy đủ các chức năng cần thiết cho cả khách hàng và quản trị viên, đồng thời đảm bảo tính ổn định, dễ sử dụng và có khả năng mở rộng trong tương lai.
+P115: Hệ thống được xây dựng nhằm tin học hóa quy trình quản lý bán hàng, thay thế các phương pháp quản lý thủ công bằng hệ thống quản lý tập trung và tự động hóa. Điều này giúp giảm sai sót trong quá trình vận hành, tiết kiệm thời gian xử lý công việc và nâng cao hiệu quả quản lý.
+P116: Bên cạnh đó, website còn hướng đến mục tiêu nâng cao trải nghiệm người dùng thông qua giao diện hiện đại, thân thiện và responsive trên nhiều thiết bị khác nhau. Khách hàng có thể dễ dàng tìm kiếm thông tin sản phẩm, thực hiện mua hàng trực tuyến và theo dõi đơn hàng một cách thuận tiện.
+P117: Đề tài cũng hướng đến việc áp dụng các công nghệ hiện đại trong phát triển phần mềm như:
+P118: ASP.NET Core MVC.
+P119: Entity Framework Core.
+P120: SQL Server.
+P121: Bootstrap 5.
+P122: JavaScript và AJAX.
+P123: Việc ứng dụng các công nghệ này không chỉ giúp xây dựng hệ thống có hiệu năng và khả năng mở rộng tốt mà còn giúp nhóm nâng cao kiến thức chuyên môn và kỹ năng lập trình thực tế.
+P124: Ngoài ra, hệ thống được thiết kế theo kiến trúc phân lớp nhằm đảm bảo dễ bảo trì, dễ nâng cấp và có thể mở rộng thêm nhiều tính năng trong tương lai như:
+P125: Tích hợp cổng thanh toán trực tuyến thực tế.
+P126: Hệ thống chat hỗ trợ khách hàng.
+P127: Ứng dụng trí tuệ nhân tạo để gợi ý sản phẩm.
+P128: Chương trình khách hàng thân thiết và tích điểm.
+P129: Xây dựng ứng dụng di động đồng bộ với website.
+P130: Ý nghĩa thực tiễn của đề tài
+P131: Đề tài có ý nghĩa thực tiễn cao vì có thể áp dụng trực tiếp cho các cửa hàng kinh doanh điện thoại vừa và nhỏ nhằm hỗ trợ hoạt động bán hàng và quản lý hiệu quả hơn. Website giúp cửa hàng tối ưu quy trình vận hành, giảm chi phí quản lý và nâng cao khả năng cạnh tranh trong môi trường thương mại điện tử hiện nay.
+P132: Ngoài giá trị ứng dụng thực tế, đề tài còn giúp nhóm củng cố và vận dụng các kiến thức đã học về:
+P133: Phân tích và thiết kế hệ thống thông tin.
+P134: Thiết kế cơ sở dữ liệu.
+P135: Lập trình web với ASP.NET Core MVC.
+P136: Xây dựng hệ thống thương mại điện tử.
+P137: Phân quyền và quản lý người dùng.
+P138: Thiết kế giao diện người dùng.
+P139: Triển khai và kiểm thử phần mềm.
+P140: Thông qua quá trình thực hiện đề tài, nhóm cũng nâng cao kỹ năng làm việc nhóm, kỹ năng giải quyết bài toán nghiệp vụ thực tế và tiếp cận quy trình phát triển phần mềm theo mô hình hiện đại.
+P141: 1.1.2 Đối tượng
+P142: Đối tượng nghiên cứu của đề tài là hệ thống website thương mại điện tử phục vụ cho hoạt động quản lý và kinh doanh điện thoại di động, linh kiện và phụ kiện công nghệ. Hệ thống được xây dựng nhằm đáp ứng đồng thời nhu cầu mua sắm trực tuyến của khách hàng và nhu cầu quản lý, vận hành cửa hàng của doanh nghiệp kinh doanh điện thoại.
+P143: Trong bối cảnh chuyển đổi số và sự phát triển mạnh mẽ của thương mại điện tử hiện nay, việc xây dựng một hệ thống bán hàng trực tuyến không chỉ giúp doanh nghiệp mở rộng quy mô kinh doanh mà còn góp phần tối ưu hóa quy trình quản lý, nâng cao trải nghiệm khách hàng và tăng khả năng cạnh tranh trên thị trường. Vì vậy, đề tài tập trung nghiên cứu toàn bộ các thành phần, quy trình nghiệp vụ và công nghệ cần thiết để xây dựng một website bán điện thoại hiện đại, đáp ứng được các nhu cầu thực tế của doanh nghiệp và người dùng.
+P144: Đối tượng mà hệ thống hướng đến trước hết là các cửa hàng hoặc doanh nghiệp kinh doanh điện thoại và thiết bị công nghệ có nhu cầu triển khai mô hình bán hàng trực tuyến kết hợp quản lý tập trung. Hệ thống được thiết kế phù hợp với mô hình cửa hàng điện thoại vừa và nhỏ, tuy nhiên vẫn có khả năng mở rộng để đáp ứng các quy mô lớn hơn trong tương lai.
+P145: Đề tài tập trung nghiên cứu các nghiệp vụ cốt lõi trong hoạt động thương mại điện tử, bao gồm:
+P146: Quản lý sản phẩm.
+P147: Quản lý danh mục và hãng sản xuất.
+P148: Quản lý khách hàng.
+P149: Quản lý giỏ hàng.
+P150: Quản lý đơn hàng.
+P151: Quản lý thanh toán.
+P152: Quản lý vận chuyển.
+P153: Quản lý chương trình khuyến mãi.
+P154: Quản lý nội dung website.
+P155: Quản lý yêu cầu thu cũ đổi mới.
+P156: Thống kê và báo cáo doanh thu.
+P157: Ngoài ra, hệ thống còn nghiên cứu cách xây dựng giao diện người dùng hiện đại, hỗ trợ tương tác trực quan, responsive trên nhiều thiết bị và tối ưu trải nghiệm mua sắm trực tuyến cho khách hàng.
+P158: Đối tượng sử dụng của hệ thống bao gồm ba nhóm chính: khách hàng, nhân viên và quản trị viên. Mỗi nhóm người dùng có vai trò, quyền hạn và chức năng khác nhau trong hệ thống.
+P159: Khách hàng là đối tượng chính sử dụng website để thực hiện hoạt động mua sắm trực tuyến. Hệ thống cần hỗ trợ khách hàng thực hiện nhiều chức năng khác nhau như:
+P160: Đăng ký tài khoản.
+P161: Đăng nhập và đăng xuất.
+P162: Quản lý thông tin cá nhân.
+P163: Tìm kiếm sản phẩm theo từ khóa.
+P164: Lọc sản phẩm theo danh mục, hãng sản xuất, mức giá, RAM, ROM.
+P165: Xem thông tin chi tiết sản phẩm.
+P166: Xem hình ảnh và thông số kỹ thuật.
+P167: Thêm sản phẩm vào giỏ hàng.
+P168: Cập nhật số lượng sản phẩm trong giỏ.
+P169: Áp dụng mã giảm giá khi thanh toán.
+P170: Đặt hàng trực tuyến.
+P171: Theo dõi trạng thái đơn hàng.
+P172: Xem lịch sử mua hàng.
+P173: Hủy đơn hàng trong trường hợp cho phép.
+P174: Đánh giá và nhận xét sản phẩm.
+P175: Gửi yêu cầu thu cũ đổi mới điện thoại.
+P176: Đối với khách hàng, website không chỉ đóng vai trò là nơi mua sắm mà còn là kênh tham khảo thông tin sản phẩm và tiếp cận các chương trình khuyến mãi của cửa hàng. Vì vậy, hệ thống cần đảm bảo giao diện trực quan, tốc độ phản hồi nhanh, dễ sử dụng và hỗ trợ tốt trên cả máy tính lẫn thiết bị di động.
+P177: Nhân viên là nhóm đối tượng hỗ trợ hoạt động vận hành bán hàng của cửa hàng. Hệ thống cung cấp cho nhân viên các chức năng liên quan đến quản lý nghiệp vụ bán hàng như:
+P178: Quản lý và xử lý đơn hàng.
+P179: Cập nhật trạng thái giao hàng.
+P180: Theo dõi các đơn hàng đang xử lý.
+P181: Hỗ trợ tạo đơn hàng trực tiếp tại quầy.
+P182: Xử lý yêu cầu thu cũ đổi mới.
+P183: Quản lý sản phẩm thuộc phạm vi được phân quyền.
+P184: Khác với quản trị viên, nhân viên chỉ được cấp quyền hạn giới hạn nhằm đảm bảo tính bảo mật và tránh ảnh hưởng đến các dữ liệu quan trọng của hệ thống. Việc phân quyền giúp đảm bảo tính an toàn dữ liệu cũng như phân chia trách nhiệm rõ ràng giữa các bộ phận trong cửa hàng.
+P185: Quản trị viên là nhóm đối tượng có quyền cao nhất trong hệ thống và chịu trách nhiệm quản lý toàn bộ hoạt động của website. Hệ thống cần cung cấp đầy đủ các chức năng quản trị như:
+P186: Quản lý sản phẩm và biến thể sản phẩm.
+P187: Quản lý danh mục sản phẩm.
+P188: Quản lý hãng sản xuất.
+P189: Quản lý khách hàng.
+P190: Quản lý tài khoản nhân viên.
+P191: Quản lý đơn hàng.
+P192: Quản lý banner quảng cáo.
+P193: Quản lý mã giảm giá và chương trình khuyến mãi.
+P194: Quản lý bài viết và tin tức.
+P195: Quản lý câu hỏi thường gặp.
+P196: Quản lý chi nhánh cửa hàng.
+P197: Quản lý liên hệ khách hàng.
+P198: Quản lý cấu hình website.
+P199: Theo dõi báo cáo doanh thu và thống kê hoạt động kinh doanh.
+P200: Ngoài các đối tượng người dùng, đề tài còn tập trung nghiên cứu các đối tượng dữ liệu quan trọng trong hệ thống. Đây là những thành phần cốt lõi ảnh hưởng trực tiếp đến hoạt động của website. Các đối tượng dữ liệu bao gồm:
+P201: Tài khoản người dùng.
+P202: Thông tin khách hàng.
+P203: Thông tin nhân viên.
+P204: Danh mục sản phẩm.
+P205: Hãng sản xuất.
+P206: Sản phẩm và biến thể sản phẩm.
+P207: Giỏ hàng.
+P208: Đơn hàng và chi tiết đơn hàng.
+P209: Mã giảm giá.
+P210: Đánh giá sản phẩm.
+P211: Banner quảng cáo.
+P212: Bài viết tin tức.
+P213: Yêu cầu thu cũ đổi mới.
+P214: Tin nhắn liên hệ.
+P215: Cấu hình website.
+P216: Chi nhánh cửa hàng.
+P217: Những đối tượng dữ liệu này được lưu trữ và quản lý thông qua hệ quản trị cơ sở dữ liệu SQL Server nhằm đảm bảo tính toàn vẹn, bảo mật và khả năng truy xuất dữ liệu hiệu quả.
+P218: Đề tài cũng nghiên cứu mô hình kiến trúc phần mềm phân lớp trong phát triển ứng dụng web. Hệ thống được chia thành các lớp riêng biệt nhằm tăng khả năng bảo trì và mở rộng trong tương lai. Các lớp chính bao gồm:
+P219: Presentation Layer: xử lý giao diện và tương tác người dùng.
+P220: Business Logic Layer: xử lý nghiệp vụ hệ thống.
+P221: Data Access Layer: truy xuất và thao tác dữ liệu.
+P222: Database Layer: lưu trữ dữ liệu hệ thống.
+P223: Thông qua việc áp dụng mô hình phân lớp, hệ thống trở nên rõ ràng, dễ quản lý và dễ nâng cấp hơn khi phát triển thêm chức năng mới.
+P224: Ngoài ra, đề tài còn tập trung nghiên cứu việc áp dụng các công nghệ hiện đại trong phát triển website thương mại điện tử như:
+P225: ASP.NET Core MVC.
+P226: Entity Framework Core.
+P227: SQL Server.
+P228: Bootstrap 5.
+P229: JavaScript.
+P230: AJAX.
+P231: Session Authentication.
+P232: Việc sử dụng các công nghệ này giúp hệ thống có khả năng hoạt động ổn định, bảo mật tốt và hỗ trợ xây dựng giao diện hiện đại, thân thiện với người dùng.
+P233: Một đối tượng nghiên cứu quan trọng khác của đề tài là quy trình hoạt động thực tế của hệ thống bán hàng trực tuyến. Đề tài tập trung mô phỏng đầy đủ quy trình nghiệp vụ từ lúc khách hàng truy cập website cho đến khi đơn hàng được hoàn thành. Quy trình bao gồm:
+P234: Khách hàng tìm kiếm sản phẩm.
+P235: Xem thông tin chi tiết sản phẩm.
+P236: Thêm sản phẩm vào giỏ hàng.
+P237: Tiến hành đặt hàng.
+P238: Thanh toán trực tuyến hoặc COD.
+P239: Tạo đơn hàng.
+P240: Nhân viên hoặc quản trị viên xử lý đơn hàng.
+P241: Cập nhật trạng thái giao hàng.
+P242: Hoàn thành đơn hàng.
+P243: Tổng hợp doanh thu và thống kê báo cáo.
+P244: Ngoài quy trình bán hàng, đề tài còn nghiên cứu các quy trình hỗ trợ khác như:
+P245: Quy trình thu cũ đổi mới.
+P246: Quy trình quản lý khuyến mãi.
+P247: Quy trình đăng bài viết tin tức.
+P248: Quy trình quản lý banner quảng cáo.
+P249: Quy trình xử lý liên hệ khách hàng.
+P250: Bên cạnh đó, hệ thống còn hướng đến khả năng mở rộng trong tương lai. Đề tài nghiên cứu và xây dựng nền tảng có thể dễ dàng nâng cấp thêm nhiều chức năng mới như:
+P251: Tích hợp cổng thanh toán trực tuyến thực tế như VNPay hoặc MoMo.
+P252: Hệ thống chatbot hỗ trợ khách hàng.
+P253: Tích hợp trí tuệ nhân tạo để gợi ý sản phẩm phù hợp.
+P254: Chương trình khách hàng thân thiết và tích điểm.
+P255: Ứng dụng di động đồng bộ với website.
+P256: Hệ thống quản lý kho nâng cao.
+P257: Phân tích dữ liệu khách hàng và hành vi mua sắm.
+P258: Ngoài giá trị ứng dụng thực tế, đối tượng nghiên cứu của đề tài còn bao gồm việc vận dụng các kiến thức chuyên ngành công nghệ thông tin vào quá trình phát triển phần mềm thực tế. Thông qua đề tài này, nhóm tiến hành nghiên cứu:
+P259: Phân tích yêu cầu hệ thống.
+P260: Thiết kế cơ sở dữ liệu.
+P261: Thiết kế giao diện người dùng.
+P262: Xây dựng chức năng nghiệp vụ.
+P263: Phân quyền người dùng.
+P264: Kiểm thử và triển khai hệ thống.
+P265: Qua đó giúp nhóm hiểu rõ hơn quy trình xây dựng một hệ thống phần mềm hoàn chỉnh từ giai đoạn khảo sát, phân tích, thiết kế đến triển khai và vận hành thực tế.
+P266: Có thể thấy rằng đối tượng nghiên cứu của đề tài không chỉ đơn thuần là xây dựng một website bán điện thoại mà còn là nghiên cứu toàn diện về mô hình thương mại điện tử, quy trình quản lý bán hàng trực tuyến và việc ứng dụng các công nghệ hiện đại để giải quyết các bài toán thực tế trong lĩnh vực kinh doanh điện thoại và thiết bị công nghệ.
+P267: 1.1.3 Phạm vi nghiên cứu
+P268: Đề tài “Phân tích, đặc tả, thiết kế và phát triển website quản lý bán điện thoại” được thực hiện với phạm vi nghiên cứu tập trung vào việc xây dựng một hệ thống website thương mại điện tử phục vụ hoạt động kinh doanh điện thoại di động, linh kiện và phụ kiện công nghệ. Hệ thống hướng đến mô hình bán hàng trực tuyến kết hợp quản lý cửa hàng trên cùng một nền tảng nhằm đáp ứng nhu cầu thực tế của các cửa hàng kinh doanh điện thoại quy mô vừa và nhỏ.
+P269: Phạm vi nghiên cứu của đề tài bao gồm việc khảo sát, phân tích yêu cầu nghiệp vụ, thiết kế cơ sở dữ liệu, thiết kế giao diện người dùng, xây dựng các chức năng nghiệp vụ chính và triển khai hệ thống website hoàn chỉnh bằng công nghệ ASP.NET Core MVC kết hợp với SQL Server.
+P270: Đề tài tập trung nghiên cứu và xây dựng các chức năng chính liên quan đến hoạt động bán hàng trực tuyến, quản lý sản phẩm, quản lý đơn hàng và quản trị hệ thống. Các chức năng được triển khai nhằm mô phỏng tương đối đầy đủ quy trình hoạt động thực tế của một website bán điện thoại hiện đại.
+P271: Về phạm vi người dùng, hệ thống được xây dựng cho ba nhóm đối tượng chính gồm khách hàng, nhân viên và quản trị viên.
+P272: Đối với khách hàng, phạm vi nghiên cứu tập trung vào các chức năng hỗ trợ mua sắm trực tuyến như:
+P273: Đăng ký và đăng nhập tài khoản.
+P274: Quản lý thông tin cá nhân.
+P275: Tìm kiếm sản phẩm theo từ khóa.
+P276: Lọc sản phẩm theo danh mục, hãng sản xuất, giá bán, RAM và ROM.
+P277: Xem thông tin chi tiết sản phẩm.
+P278: Xem hình ảnh và thông số kỹ thuật sản phẩm.
+P279: Thêm sản phẩm vào giỏ hàng.
+P280: Cập nhật số lượng sản phẩm trong giỏ.
+P281: Xóa sản phẩm khỏi giỏ hàng.
+P282: Đặt hàng trực tuyến.
+P283: Áp dụng mã giảm giá khi thanh toán.
+P284: Chọn hình thức thanh toán.
+P285: Theo dõi trạng thái đơn hàng.
+P286: Xem lịch sử mua hàng.
+P287: Hủy đơn hàng trong trường hợp phù hợp.
+P288: Đánh giá sản phẩm sau khi mua.
+P289: Gửi yêu cầu thu cũ đổi mới điện thoại.
+P290: Đề tài tập trung xây dựng trải nghiệm mua sắm trực tuyến thân thiện, hiện đại và thuận tiện cho khách hàng. Giao diện website được thiết kế responsive nhằm hỗ trợ hiển thị tốt trên nhiều thiết bị như máy tính, máy tính bảng và điện thoại di động.
+P291: Đối với nhân viên, phạm vi nghiên cứu bao gồm các chức năng hỗ trợ quản lý hoạt động bán hàng như:
+P292: Xem danh sách đơn hàng.
+P293: Cập nhật trạng thái xử lý đơn hàng.
+P294: Theo dõi đơn hàng đang giao.
+P295: Quản lý yêu cầu thu cũ đổi mới.
+P296: Hỗ trợ tạo đơn hàng trực tiếp tại cửa hàng.
+P297: Quản lý sản phẩm trong phạm vi được phân quyền.
+P298: Nhân viên được phân quyền hạn chế nhằm đảm bảo tính bảo mật và tránh ảnh hưởng đến các dữ liệu quan trọng của hệ thống.
+P299: Đối với quản trị viên, đề tài tập trung nghiên cứu và xây dựng đầy đủ các chức năng quản trị hệ thống như:
+P300: Quản lý sản phẩm.
+P301: Quản lý biến thể sản phẩm.
+P302: Quản lý danh mục sản phẩm.
+P303: Quản lý hãng sản xuất.
+P304: Quản lý khách hàng.
+P305: Quản lý nhân viên.
+P306: Quản lý đơn hàng.
+P307: Quản lý banner quảng cáo.
+P308: Quản lý voucher giảm giá.
+P309: Quản lý bài viết và tin tức.
+P310: Quản lý câu hỏi thường gặp.
+P311: Quản lý liên hệ khách hàng.
+P312: Quản lý chi nhánh cửa hàng.
+P313: Quản lý cấu hình website.
+P314: Theo dõi thống kê và báo cáo doanh thu.
+P315: Ngoài ra, hệ thống còn hỗ trợ chức năng phân quyền giữa Admin và Staff nhằm đảm bảo an toàn dữ liệu và quản lý hệ thống hiệu quả hơn.
+P316: Về phạm vi dữ liệu, đề tài tập trung xây dựng và quản lý các bảng dữ liệu chính bao gồm:
+P317: Tài khoản người dùng.
+P318: Khách hàng.
+P319: Nhân viên.
+P320: Sản phẩm.
+P321: Danh mục sản phẩm.
+P322: Hãng sản xuất.
+P323: Biến thể sản phẩm.
+P324: Giỏ hàng.
+P325: Đơn hàng.
+P326: Chi tiết đơn hàng.
+P327: Mã giảm giá.
+P328: Đánh giá sản phẩm.
+P329: Banner quảng cáo.
+P330: Bài viết tin tức.
+P331: Tin nhắn liên hệ.
+P332: Câu hỏi thường gặp.
+P333: Yêu cầu thu cũ đổi mới.
+P334: Chi nhánh cửa hàng.
+P335: Cấu hình website.
+P336: Các dữ liệu này được lưu trữ và quản lý bằng hệ quản trị cơ sở dữ liệu SQL Server nhằm đảm bảo khả năng lưu trữ, truy xuất và quản lý dữ liệu hiệu quả.
+P337: Về phạm vi công nghệ, đề tài nghiên cứu và áp dụng các công nghệ hiện đại trong phát triển website thương mại điện tử như:
+P338: ASP.NET Core MVC (.NET 9).
+P339: Entity Framework Core.
+P340: SQL Server.
+P341: Bootstrap 5.
+P342: JavaScript.
+P343: AJAX.
+P344: Razor Views.
+P345: Session Authentication.
+P346: Hệ thống được xây dựng theo kiến trúc phân lớp nhằm tăng tính bảo trì và khả năng mở rộng trong tương lai. Các lớp chính trong hệ thống bao gồm:
+P347: Presentation Layer.
+P348: Business Logic Layer.
+P349: Data Access Layer.
+P350: Database Layer.
+P351: Việc áp dụng kiến trúc phân lớp giúp hệ thống có cấu trúc rõ ràng, dễ quản lý và thuận lợi trong việc phát triển thêm chức năng mới.
+P352: Trong phạm vi đề tài, hệ thống hỗ trợ mô phỏng thanh toán trực tuyến thông qua cổng thanh toán demo nhằm mô phỏng quy trình thanh toán thực tế. Các cổng thanh toán thực như VNPay hoặc MoMo chưa được tích hợp chính thức mà chỉ được định hướng phát triển trong tương lai.
+P353: Ngoài ra, đề tài còn tập trung nghiên cứu việc xây dựng giao diện người dùng hiện đại theo phong cách các website thương mại điện tử điện máy hiện nay. Website sử dụng màu sắc và bố cục phù hợp với lĩnh vực kinh doanh điện thoại, đồng thời tích hợp các thành phần giao diện như:
+P354: Hero banner quảng cáo.
+P355: Flash Sale.
+P356: Danh mục sản phẩm dạng mega menu.
+P357: Tìm kiếm gợi ý thời gian thực.
+P358: Thẻ sản phẩm hiện đại.
+P359: Banner khuyến mãi.
+P360: Tin tức công nghệ.
+P361: Những thành phần này giúp tăng trải nghiệm người dùng và nâng cao tính trực quan cho hệ thống.
+P362: Đề tài cũng nghiên cứu các quy trình nghiệp vụ thực tế trong hoạt động kinh doanh điện thoại như:
+P363: Quy trình đặt hàng trực tuyến.
+P364: Quy trình xử lý đơn hàng.
+P365: Quy trình thanh toán.
+P366: Quy trình giao hàng.
+P367: Quy trình thu cũ đổi mới.
+P368: Quy trình quản lý khuyến mãi.
+P369: Quy trình đăng tải bài viết và quảng cáo sản phẩm.
+P370: Quy trình quản lý khách hàng.
+P371: Bên cạnh những chức năng đã được triển khai, đề tài cũng xác định rõ các nội dung chưa nằm trong phạm vi nghiên cứu để đảm bảo phù hợp với thời gian và khả năng thực hiện của nhóm.
+P372: Các chức năng chưa nằm trong phạm vi đề tài bao gồm:
+P373: Tích hợp thanh toán trực tuyến thực tế với ngân hàng hoặc ví điện tử.
+P374: Tích hợp chatbot AI hỗ trợ khách hàng.
+P375: Tích hợp hệ thống livestream bán hàng.
+P376: Xây dựng ứng dụng mobile riêng cho Android và iOS.
+P377: Tích hợp hệ thống quản lý kho chuyên sâu.
+P378: Tích hợp hệ thống vận chuyển tự động với bên thứ ba.
+P379: Phân tích dữ liệu lớn và hành vi người dùng bằng AI.
+P380: Hệ thống đề xuất sản phẩm thông minh.
+P381: Hệ thống bảo mật nâng cao như xác thực hai lớp.
+P382: Triển khai hệ thống trên môi trường cloud thực tế quy mô lớn.
+P383: Ngoài ra, đề tài chủ yếu tập trung phát triển và kiểm thử hệ thống trong môi trường nội bộ bằng LocalDB và dữ liệu mẫu được sinh tự động thông qua Seeder. Hệ thống chưa triển khai chính thức trên môi trường thực tế có lượng truy cập lớn.
+P384: Mặc dù còn giới hạn về thời gian và nguồn lực, phạm vi nghiên cứu của đề tài vẫn đảm bảo xây dựng được một hệ thống website quản lý bán điện thoại tương đối hoàn chỉnh, đáp ứng được các chức năng cốt lõi của một website thương mại điện tử hiện đại và có khả năng mở rộng trong tương lai.
+P385: Thông qua việc nghiên cứu và triển khai hệ thống, đề tài giúp nhóm vận dụng kiến thức chuyên ngành vào thực tế, đồng thời hiểu rõ hơn quy trình phân tích, thiết kế và phát triển một hệ thống phần mềm thương mại điện tử hoàn chỉnh.
+P386: 1.1.4 Ý nghĩa thực tiễn
+P387: Trong bối cảnh công nghệ thông tin và thương mại điện tử ngày càng phát triển mạnh mẽ, việc ứng dụng các hệ thống phần mềm vào hoạt động quản lý và kinh doanh đã trở thành nhu cầu cần thiết đối với hầu hết các doanh nghiệp. Đặc biệt, lĩnh vực kinh doanh điện thoại di động và thiết bị công nghệ là một trong những ngành có mức độ cạnh tranh cao, đòi hỏi các cửa hàng và doanh nghiệp phải liên tục đổi mới phương thức hoạt động để đáp ứng nhu cầu ngày càng đa dạng của khách hàng.
+P388: Đề tài “Phân tích, đặc tả, thiết kế và phát triển website quản lý bán điện thoại” mang ý nghĩa thực tiễn cao vì không chỉ giúp xây dựng một hệ thống website thương mại điện tử phục vụ bán hàng trực tuyến mà còn hỗ trợ quản lý toàn diện các hoạt động kinh doanh của cửa hàng điện thoại. Hệ thống được phát triển nhằm giải quyết nhiều khó khăn tồn tại trong mô hình quản lý truyền thống, đồng thời góp phần nâng cao hiệu quả vận hành và chất lượng dịch vụ khách hàng.
+P389: Một trong những ý nghĩa thực tiễn quan trọng nhất của đề tài là hỗ trợ quá trình chuyển đổi số trong hoạt động kinh doanh điện thoại. Trước đây, nhiều cửa hàng điện thoại thường quản lý sản phẩm, đơn hàng và khách hàng bằng phương pháp thủ công như ghi chép sổ sách hoặc sử dụng các file Excel rời rạc. Phương pháp này dễ dẫn đến nhiều hạn chế như:
+P390: Khó kiểm soát dữ liệu.
+P391: Dễ xảy ra sai sót khi nhập liệu.
+P392: Mất nhiều thời gian xử lý công việc.
+P393: Khó quản lý số lượng lớn sản phẩm.
+P394: Không đồng bộ dữ liệu giữa các bộ phận.
+P395: Khó theo dõi doanh thu và hiệu quả kinh doanh.
+P396: Việc xây dựng hệ thống website quản lý bán điện thoại giúp thay thế các phương pháp quản lý thủ công bằng hệ thống quản lý tập trung và tự động hóa. Tất cả dữ liệu về sản phẩm, khách hàng, đơn hàng, khuyến mãi và doanh thu đều được lưu trữ và quản lý trên cùng một hệ thống. Điều này giúp giảm thiểu sai sót trong quá trình vận hành và nâng cao hiệu quả quản lý cho cửa hàng.
+P397: Đề tài còn mang ý nghĩa thực tiễn trong việc hỗ trợ hoạt động bán hàng trực tuyến. Trong thời đại hiện nay, khách hàng có xu hướng mua sắm online nhiều hơn nhờ tính tiện lợi và khả năng tiếp cận sản phẩm nhanh chóng. Một website thương mại điện tử chuyên nghiệp sẽ giúp cửa hàng:
+P398: Tiếp cận được nhiều khách hàng hơn.
+P399: Mở rộng phạm vi kinh doanh.
+P400: Hoạt động liên tục 24/7.
+P401: Giảm phụ thuộc vào bán hàng trực tiếp tại cửa hàng.
+P402: Tăng khả năng cạnh tranh trên thị trường.
+P403: Thông qua hệ thống website, khách hàng có thể dễ dàng tìm kiếm sản phẩm, xem thông tin chi tiết, so sánh giá cả, thêm vào giỏ hàng và đặt mua trực tuyến mà không cần đến trực tiếp cửa hàng. Điều này giúp nâng cao trải nghiệm mua sắm và tạo sự thuận tiện cho người dùng.
+P404: Bên cạnh đó, hệ thống còn giúp cửa hàng nâng cao tính chuyên nghiệp trong hoạt động kinh doanh. Một website có giao diện hiện đại, thân thiện và đầy đủ chức năng sẽ tạo được sự tin tưởng đối với khách hàng. Website không chỉ đóng vai trò là công cụ bán hàng mà còn là kênh quảng bá thương hiệu hiệu quả cho doanh nghiệp.
+P405: Ngoài chức năng bán hàng, hệ thống còn hỗ trợ nhiều hoạt động marketing và quảng bá sản phẩm như:
+P406: Hiển thị banner quảng cáo.
+P407: Flash Sale sản phẩm.
+P408: Mã giảm giá và voucher khuyến mãi.
+P409: Tin tức công nghệ.
+P410: Sản phẩm nổi bật và gợi ý sản phẩm.
+P411: Những chức năng này giúp cửa hàng dễ dàng triển khai các chương trình khuyến mãi và thu hút khách hàng hơn so với phương pháp quảng bá truyền thống.
+P412: Một ý nghĩa thực tiễn quan trọng khác của đề tài là hỗ trợ quản lý sản phẩm và tồn kho hiệu quả. Trong lĩnh vực kinh doanh điện thoại, mỗi sản phẩm thường có nhiều biến thể khác nhau như:
+P413: Màu sắc.
+P414: Dung lượng RAM.
+P415: Bộ nhớ ROM.
+P416: Phiên bản chip xử lý.
+P417: Nếu quản lý thủ công sẽ rất dễ xảy ra nhầm lẫn hoặc thất thoát dữ liệu. Hệ thống được xây dựng giúp quản lý các biến thể sản phẩm một cách rõ ràng và đồng bộ, từ đó hỗ trợ kiểm soát tồn kho và cập nhật thông tin sản phẩm chính xác hơn.
+P418: Đề tài cũng mang lại ý nghĩa thực tiễn trong việc quản lý đơn hàng và quy trình xử lý bán hàng. Hệ thống hỗ trợ:
+P419: Tạo đơn hàng tự động.
+P420: Theo dõi trạng thái đơn hàng.
+P421: Cập nhật tiến trình giao hàng.
+P422: Quản lý lịch sử mua hàng.
+P423: Hỗ trợ hủy đơn hàng.
+P424: Thống kê doanh thu từ đơn hàng hoàn thành.
+P425: Nhờ đó, nhân viên và quản trị viên có thể dễ dàng theo dõi và xử lý các đơn hàng phát sinh hàng ngày mà không cần quản lý thủ công phức tạp.
+P426: Ngoài ra, hệ thống còn hỗ trợ chức năng thanh toán trực tuyến mô phỏng nhằm mô phỏng quy trình thanh toán thực tế. Điều này giúp website trở nên gần với mô hình thương mại điện tử hiện đại và tạo tiền đề cho việc tích hợp các cổng thanh toán thực tế như VNPay hoặc MoMo trong tương lai.
+P427: Đề tài cũng có ý nghĩa thực tiễn trong việc hỗ trợ chăm sóc khách hàng và nâng cao trải nghiệm người dùng. Hệ thống cho phép:
+P428: Khách hàng đánh giá sản phẩm sau khi mua.
+P429: Gửi liên hệ và phản hồi trực tiếp.
+P430: Theo dõi trạng thái đơn hàng.
+P431: Gửi yêu cầu thu cũ đổi mới điện thoại.
+P432: Những chức năng này giúp tăng mức độ tương tác giữa khách hàng và cửa hàng, đồng thời góp phần nâng cao chất lượng dịch vụ và sự hài lòng của người dùng.
+P433: Một điểm nổi bật khác của đề tài là hỗ trợ quản lý nội dung và truyền thông cho website. Quản trị viên có thể dễ dàng:
+P434: Đăng bài viết tin tức.
+P435: Quản lý banner quảng cáo.
+P436: Cập nhật thông báo khuyến mãi.
+P437: Quản lý FAQ và chính sách website.
+P438: Điều này giúp website luôn có nội dung mới, hỗ trợ quảng bá sản phẩm và cung cấp thông tin hữu ích cho khách hàng.
+P439: Ngoài giá trị ứng dụng trong kinh doanh, đề tài còn mang ý nghĩa thực tiễn lớn trong lĩnh vực học tập và nghiên cứu công nghệ thông tin. Thông qua quá trình thực hiện đề tài, nhóm có cơ hội áp dụng các kiến thức đã học vào việc xây dựng một hệ thống phần mềm thực tế. Các kiến thức được vận dụng bao gồm:
+P440: Phân tích và thiết kế hệ thống thông tin.
+P441: Thiết kế cơ sở dữ liệu.
+P442: Lập trình web.
+P443: Thiết kế giao diện người dùng.
+P444: Quản lý dữ liệu bằng Entity Framework Core.
+P445: Xây dựng hệ thống theo mô hình MVC.
+P446: Phân quyền người dùng.
+P447: Xử lý nghiệp vụ thương mại điện tử.
+P448: Kiểm thử và triển khai phần mềm.
+P449: Đề tài giúp nhóm hiểu rõ hơn quy trình phát triển một hệ thống phần mềm hoàn chỉnh từ giai đoạn khảo sát yêu cầu, phân tích nghiệp vụ, thiết kế cơ sở dữ liệu, xây dựng chức năng cho đến triển khai và kiểm thử hệ thống.
+P450: Bên cạnh đó, đề tài còn giúp nâng cao kỹ năng làm việc nhóm, kỹ năng quản lý dự án và kỹ năng giải quyết các bài toán nghiệp vụ thực tế. Trong quá trình thực hiện, nhóm phải phân chia công việc, phối hợp xây dựng hệ thống và xử lý các vấn đề phát sinh trong quá trình phát triển phần mềm.
+P451: Về mặt công nghệ, đề tài có ý nghĩa thực tiễn trong việc tiếp cận và ứng dụng các công nghệ hiện đại như:
+P452: ASP.NET Core MVC.
+P453: Entity Framework Core.
+P454: SQL Server.
+P455: Bootstrap 5.
+P456: AJAX và JavaScript.
+P457: Đây đều là những công nghệ phổ biến và được sử dụng rộng rãi trong phát triển ứng dụng web hiện nay. Việc nghiên cứu và áp dụng các công nghệ này giúp nhóm nâng cao kỹ năng chuyên môn và tạo nền tảng cho công việc thực tế sau này.
+P458: Ngoài ra, hệ thống được xây dựng theo kiến trúc phân lớp giúp tăng khả năng mở rộng và bảo trì trong tương lai. Điều này có ý nghĩa thực tiễn rất lớn vì hệ thống có thể tiếp tục được nâng cấp và phát triển thêm nhiều chức năng mới như:
+P459: Tích hợp cổng thanh toán trực tuyến thực tế.
+P460: Chatbot hỗ trợ khách hàng.
+P461: Ứng dụng AI để gợi ý sản phẩm.
+P462: Chương trình khách hàng thân thiết.
+P463: Ứng dụng di động đồng bộ với website.
+P464: Hệ thống quản lý kho chuyên sâu.
+P465: Hệ thống phân tích dữ liệu khách hàng.
+P466: Có thể thấy rằng đề tài không chỉ mang ý nghĩa học thuật mà còn có tính ứng dụng thực tế cao trong lĩnh vực thương mại điện tử và quản lý bán hàng. Hệ thống website quản lý bán điện thoại được xây dựng có thể trở thành nền tảng hỗ trợ hiệu quả cho các cửa hàng điện thoại trong hoạt động kinh doanh, đồng thời giúp nhóm tích lũy nhiều kiến thức và kinh nghiệm quý giá trong quá trình học tập và nghiên cứu chuyên ngành công nghệ thông tin.
+P467: 1.1.5 Công việc dự kiến, công nghệ sử dụng
+P468: Để thực hiện đề tài “Phân tích, đặc tả, thiết kế và phát triển website quản lý bán điện thoại”, nhóm tiến hành xây dựng kế hoạch thực hiện theo từng giai đoạn cụ thể nhằm đảm bảo hệ thống được phát triển đầy đủ chức năng, đúng tiến độ và đáp ứng các yêu cầu thực tế của bài toán đặt ra.
+P469: Trong quá trình thực hiện đề tài, nhóm dự kiến triển khai nhiều công việc liên quan đến khảo sát nghiệp vụ, phân tích hệ thống, thiết kế cơ sở dữ liệu, lập trình chức năng, kiểm thử và hoàn thiện giao diện website. Đồng thời, đề tài cũng áp dụng các công nghệ hiện đại trong phát triển phần mềm nhằm xây dựng hệ thống có tính ổn định, khả năng mở rộng và dễ bảo trì trong tương lai.
+P470: Công việc dự kiến thực hiện
+P471: Trước tiên, nhóm tiến hành khảo sát và tìm hiểu mô hình hoạt động của các website bán điện thoại hiện nay trên thị trường. Việc khảo sát giúp nhóm hiểu rõ quy trình nghiệp vụ thực tế trong hoạt động thương mại điện tử, đồng thời tham khảo cách tổ chức giao diện, quy trình mua hàng và phương thức quản lý của các hệ thống bán hàng hiện đại.
+P472: Sau quá trình khảo sát, nhóm tiến hành phân tích yêu cầu hệ thống nhằm xác định:
+P473: Các chức năng cần xây dựng.
+P474: Các đối tượng người dùng.
+P475: Các quy trình nghiệp vụ chính.
+P476: Dữ liệu cần quản lý.
+P477: Các yêu cầu về giao diện và bảo mật.
+P478: Từ đó, nhóm xây dựng tài liệu phân tích hệ thống bao gồm:
+P479: Mô tả bài toán.
+P480: Đặc tả yêu cầu chức năng.
+P481: Đặc tả yêu cầu phi chức năng.
+P482: Use Case hệ thống.
+P483: Luồng xử lý nghiệp vụ.
+P484: Biểu đồ hoạt động.
+P485: Biểu đồ tuần tự.
+P486: Biểu đồ lớp.
+P487: Thiết kế cơ sở dữ liệu.
+P488: Sau giai đoạn phân tích, nhóm tiến hành thiết kế hệ thống. Đây là giai đoạn rất quan trọng nhằm xây dựng nền tảng cho việc lập trình và triển khai website. Công việc thiết kế bao gồm:
+P489: Thiết kế kiến trúc hệ thống.
+P490: Thiết kế cơ sở dữ liệu.
+P491: Thiết kế giao diện người dùng.
+P492: Thiết kế cấu trúc thư mục dự án.
+P493: Thiết kế mô hình phân quyền người dùng.
+P494: Thiết kế luồng xử lý dữ liệu.
+P495: Hệ thống được xây dựng theo mô hình kiến trúc phân lớp nhằm đảm bảo khả năng bảo trì và mở rộng trong tương lai. Các lớp chính bao gồm:
+P496: Presentation Layer.
+P497: Business Logic Layer.
+P498: Data Access Layer.
+P499: Database Layer.
+P500: Sau khi hoàn thành thiết kế, nhóm tiến hành xây dựng cơ sở dữ liệu cho hệ thống. Cơ sở dữ liệu được thiết kế nhằm lưu trữ và quản lý toàn bộ dữ liệu liên quan đến hoạt động bán hàng như:
+P501: Tài khoản người dùng.
+P502: Thông tin khách hàng.
+P503: Nhân viên.
+P504: Danh mục sản phẩm.
+P505: Hãng sản xuất.
+P506: Sản phẩm.
+P507: Biến thể sản phẩm.
+P508: Giỏ hàng.
+P509: Đơn hàng.
+P510: Chi tiết đơn hàng.
+P511: Mã giảm giá.
+P512: Đánh giá sản phẩm.
+P513: Banner quảng cáo.
+P514: Bài viết tin tức.
+P515: Tin nhắn liên hệ.
+P516: FAQ.
+P517: Yêu cầu thu cũ đổi mới.
+P518: Cấu hình website.
+P519: Sau giai đoạn xây dựng cơ sở dữ liệu, nhóm tiến hành phát triển các chức năng chính của hệ thống.
+P520: Đối với khu vực khách hàng, các chức năng dự kiến xây dựng bao gồm:
+P521: Đăng ký tài khoản.
+P522: Đăng nhập và đăng xuất.
+P523: Đổi mật khẩu.
+P524: Tìm kiếm sản phẩm.
+P525: Gợi ý tìm kiếm realtime.
+P526: Xem danh sách sản phẩm.
+P527: Lọc sản phẩm theo nhiều tiêu chí.
+P528: Xem chi tiết sản phẩm.
+P529: Hiển thị biến thể sản phẩm.
+P530: Thêm sản phẩm vào giỏ hàng.
+P531: Quản lý giỏ hàng.
+P532: Đặt hàng trực tuyến.
+P533: Áp dụng mã giảm giá.
+P534: Chọn hình thức thanh toán.
+P535: Thanh toán mô phỏng.
+P536: Theo dõi đơn hàng.
+P537: Xem lịch sử mua hàng.
+P538: Đánh giá sản phẩm.
+P539: Gửi yêu cầu thu cũ đổi mới.
+P540: Gửi liên hệ đến cửa hàng.
+P541: Ngoài ra, website còn được xây dựng các trang hỗ trợ như:
+P542: Chính sách giao hàng.
+P543: Chính sách đổi trả.
+P544: Chính sách bảo hành.
+P545: Chính sách bảo mật.
+P546: Danh sách chi nhánh cửa hàng.
+P547: Tin tức công nghệ.
+P548: FAQ hỗ trợ khách hàng.
+P549: Đối với khu vực quản trị viên và nhân viên, nhóm dự kiến xây dựng hệ thống quản trị riêng với giao diện dashboard và sidebar quản lý chuyên biệt.
+P550: Các chức năng quản trị bao gồm:
+P551: Quản lý sản phẩm.
+P552: Quản lý biến thể sản phẩm.
+P553: Quản lý danh mục sản phẩm.
+P554: Quản lý hãng sản xuất.
+P555: Quản lý đơn hàng.
+P556: Quản lý khách hàng.
+P557: Quản lý nhân viên.
+P558: Quản lý banner quảng cáo.
+P559: Quản lý voucher giảm giá.
+P560: Quản lý bài viết tin tức.
+P561: Quản lý liên hệ khách hàng.
+P562: Quản lý yêu cầu thu cũ đổi mới.
+P563: Quản lý FAQ.
+P564: Quản lý chi nhánh cửa hàng.
+P565: Quản lý file media upload.
+P566: Quản lý cấu hình website.
+P567: Theo dõi thống kê doanh thu.
+P568: Xem biểu đồ doanh thu theo tháng.
+P569: Ngoài các chức năng chính, nhóm còn dự kiến xây dựng nhiều tính năng hỗ trợ nâng cao trải nghiệm người dùng như:
+P570: Responsive trên nhiều thiết bị.
+P571: Mega menu danh mục sản phẩm.
+P572: Flash Sale countdown.
+P573: Banner carousel.
+P574: Hiển thị sản phẩm nổi bật.
+P575: Hiển thị sản phẩm khuyến mãi.
+P576: Hiển thị gợi ý sản phẩm.
+P577: AJAX cập nhật dữ liệu không tải lại trang.
+P578: Session-based Authentication.
+P579: Middleware bảo trì website.
+P580: Trong quá trình phát triển hệ thống, nhóm cũng tiến hành xây dựng dữ liệu mẫu để phục vụ việc demo và kiểm thử hệ thống. Dữ liệu mẫu bao gồm:
+P581: Tài khoản Admin.
+P582: Tài khoản Staff.
+P583: Tài khoản khách hàng.
+P584: Danh mục sản phẩm.
+P585: Hãng điện thoại.
+P586: Sản phẩm mẫu.
+P587: Banner quảng cáo.
+P588: Voucher giảm giá.
+P589: Đơn hàng mẫu.
+P590: Bài viết tin tức.
+P591: Sau khi hoàn thành các chức năng, nhóm tiến hành kiểm thử hệ thống nhằm đảm bảo:
+P592: Hệ thống hoạt động ổn định.
+P593: Các chức năng xử lý đúng yêu cầu.
+P594: Dữ liệu được lưu trữ chính xác.
+P595: Không xảy ra lỗi logic nghiệp vụ.
+P596: Giao diện hiển thị tốt trên nhiều thiết bị.
+P597: Nhóm cũng tiến hành tối ưu giao diện và trải nghiệm người dùng nhằm giúp website hoạt động mượt mà và thân thiện hơn với người sử dụng.
+P598: Sau khi hoàn thiện hệ thống, nhóm tiến hành viết tài liệu báo cáo đề tài bao gồm:
+P599: Phân tích hệ thống.
+P600: Thiết kế hệ thống.
+P601: Thiết kế cơ sở dữ liệu.
+P602: Mô tả chức năng.
+P603: Hướng dẫn cài đặt và chạy chương trình.
+P604: Kết quả đạt được.
+P605: Hướng phát triển trong tương lai.
+P606: Công nghệ sử dụng
+P607: Đề tài sử dụng nhiều công nghệ hiện đại trong phát triển ứng dụng web nhằm đảm bảo hệ thống hoạt động hiệu quả, ổn định và có khả năng mở rộng trong tương lai.
+P608: Ngôn ngữ lập trình chính được sử dụng là C#. Đây là ngôn ngữ mạnh mẽ được phát triển bởi Microsoft và được sử dụng phổ biến trong phát triển ứng dụng web trên nền tảng .NET.
+P609: Framework chính được sử dụng là ASP.NET Core MVC (.NET 9). Đây là framework hiện đại hỗ trợ xây dựng ứng dụng web theo mô hình MVC (Model – View – Controller). ASP.NET Core MVC giúp:
+P610: Tách biệt giao diện và xử lý nghiệp vụ.
+P611: Dễ bảo trì hệ thống.
+P612: Tăng khả năng mở rộng.
+P613: Hỗ trợ bảo mật tốt.
+P614: Hoạt động hiệu năng cao.
+P615: Trong quá trình quản lý dữ liệu, hệ thống sử dụng Entity Framework Core để thao tác với cơ sở dữ liệu theo mô hình ORM (Object Relational Mapping). Entity Framework Core giúp:
+P616: Giảm thao tác SQL thủ công.
+P617: Dễ quản lý dữ liệu.
+P618: Tăng tốc độ phát triển.
+P619: Hỗ trợ Migration tạo và cập nhật database tự động.
+P620: Hệ quản trị cơ sở dữ liệu được sử dụng là SQL Server. Đây là hệ quản trị cơ sở dữ liệu mạnh mẽ và phổ biến trong các hệ thống doanh nghiệp. Trong môi trường phát triển, hệ thống sử dụng LocalDB để thuận tiện cho việc chạy thử và demo.
+P621: Phần giao diện website được xây dựng bằng:
+P622: HTML5.
+P623: CSS3.
+P624: Bootstrap 5.
+P625: Razor View Engine.
+P626: Bootstrap 5 giúp xây dựng giao diện responsive nhanh chóng và hỗ trợ hiển thị tốt trên nhiều thiết bị khác nhau.
+P627: Ngoài ra, hệ thống còn sử dụng:
+P628: JavaScript.
+P629: jQuery.
+P630: AJAX.
+P631: Các công nghệ này giúp tăng khả năng tương tác với người dùng và hỗ trợ cập nhật dữ liệu động mà không cần tải lại toàn bộ trang.
+P632: Hệ thống sử dụng Session Authentication để quản lý phiên đăng nhập và phân quyền người dùng. Sau khi đăng nhập thành công, hệ thống lưu thông tin:
+P633: Mã tài khoản.
+P634: Vai trò người dùng.
+P635: Username.
+P636: Mã khách hàng hoặc nhân viên.
+P637: Việc phân quyền giúp xác định chính xác quyền truy cập của từng nhóm người dùng như Customer, Staff và Admin.
+P638: Ngoài ra, hệ thống còn sử dụng:
+P639: BCrypt để mã hóa mật khẩu người dùng.
+P640: Middleware để xử lý chế độ bảo trì website.
+P641: Seeder để tự động sinh dữ liệu mẫu.
+P642: Partial View để tái sử dụng giao diện.
+P643: AJAX Search Suggest để tìm kiếm realtime.
+P644: Công cụ phát triển chính được sử dụng là:
+P645: Visual Studio 2022.
+P646: SQL Server Management Studio.
+P647: Git và GitHub để quản lý mã nguồn.
+P648: Trong quá trình thiết kế giao diện và xây dựng tài liệu, nhóm còn sử dụng:
+P649: Figma hoặc draw.io để thiết kế sơ đồ.
+P650: Microsoft Word để viết báo cáo.
+P651: StarUML hoặc Visual Paradigm để vẽ UML.
+P652: Việc sử dụng các công nghệ trên giúp hệ thống đảm bảo:
+P653: Hoạt động ổn định.
+P654: Giao diện hiện đại.
+P655: Dễ bảo trì.
+P656: Dễ mở rộng.
+P657: Phù hợp với mô hình website thương mại điện tử hiện nay.
+P658: Thông qua quá trình nghiên cứu và áp dụng các công nghệ này, nhóm không chỉ xây dựng được hệ thống website quản lý bán điện thoại tương đối hoàn chỉnh mà còn nâng cao kỹ năng lập trình, thiết kế hệ thống và triển khai phần mềm thực tế.
+P659: Các tiêu chuẩn áp dụng kỹ thuật
+P660: Trong quá trình phân tích, thiết kế và phát triển website quản lý bán điện thoại, việc áp dụng các tiêu chuẩn kỹ thuật đóng vai trò rất quan trọng nhằm đảm bảo hệ thống hoạt động ổn định, bảo mật, dễ bảo trì và có khả năng mở rộng trong tương lai. Các tiêu chuẩn kỹ thuật được áp dụng không chỉ giúp nâng cao chất lượng phần mềm mà còn giúp hệ thống đáp ứng được các yêu cầu thực tế của một website thương mại điện tử hiện đại.
+P661: Đề tài áp dụng nhiều tiêu chuẩn liên quan đến kiến trúc phần mềm, thiết kế cơ sở dữ liệu, lập trình web, bảo mật hệ thống, giao diện người dùng, quản lý dữ liệu và kiểm thử phần mềm. Những tiêu chuẩn này được lựa chọn dựa trên tính phù hợp với công nghệ sử dụng cũng như yêu cầu của hệ thống bán hàng trực tuyến.
+P662: Tiêu chuẩn về kiến trúc phần mềm
+P663: Hệ thống được xây dựng theo mô hình kiến trúc phân lớp nhằm đảm bảo tính rõ ràng trong tổ chức mã nguồn, tăng khả năng bảo trì và hỗ trợ mở rộng hệ thống trong tương lai. Các lớp trong hệ thống được tách biệt theo chức năng cụ thể nhằm giảm sự phụ thuộc giữa các thành phần.
+P664: Kiến trúc hệ thống bao gồm:
+P665: Presentation Layer.
+P666: Business Logic Layer.
+P667: Data Access Layer.
+P668: Database Layer.
+P669: Presentation Layer chịu trách nhiệm xử lý giao diện người dùng và tương tác với khách hàng thông qua các Controller và Razor View.
+P670: Business Logic Layer xử lý toàn bộ nghiệp vụ của hệ thống như:
+P671: Xử lý đơn hàng.
+P672: Tính toán giảm giá.
+P673: Kiểm tra tồn kho.
+P674: Quản lý trạng thái đơn hàng.
+P675: Xử lý phân quyền.
+P676: Data Access Layer đảm nhiệm việc truy xuất và thao tác dữ liệu với cơ sở dữ liệu thông qua Entity Framework Core.
+P677: Database Layer chịu trách nhiệm lưu trữ dữ liệu bằng SQL Server.
+P678: Việc áp dụng kiến trúc phân lớp giúp:
+P679: Tăng khả năng tái sử dụng mã nguồn.
+P680: Giảm sự phụ thuộc giữa các module.
+P681: Dễ bảo trì và nâng cấp hệ thống.
+P682: Thuận tiện cho việc kiểm thử.
+P683: Dễ mở rộng chức năng trong tương lai.
+P684: Ngoài ra, hệ thống còn áp dụng mô hình MVC (Model – View – Controller) trong ASP.NET Core nhằm tách biệt rõ ràng:
+P685: Dữ liệu.
+P686: Giao diện.
+P687: Xử lý nghiệp vụ.
+P688: Điều này giúp hệ thống dễ phát triển và quản lý hơn khi số lượng chức năng ngày càng lớn.
+P689: Tiêu chuẩn về thiết kế cơ sở dữ liệu
+P690: Hệ thống sử dụng cơ sở dữ liệu quan hệ SQL Server nhằm đảm bảo:
+P691: Tính toàn vẹn dữ liệu.
+P692: Khả năng truy xuất nhanh.
+P693: Dễ dàng quản lý dữ liệu.
+P694: Hỗ trợ mở rộng trong tương lai.
+P695: Trong quá trình thiết kế cơ sở dữ liệu, đề tài áp dụng các tiêu chuẩn chuẩn hóa dữ liệu nhằm hạn chế dư thừa dữ liệu và đảm bảo tính nhất quán. Các bảng dữ liệu được tổ chức theo mô hình quan hệ với khóa chính và khóa ngoại rõ ràng.
+P696: Các nguyên tắc thiết kế cơ sở dữ liệu được áp dụng gồm:
+P697: Chuẩn hóa dữ liệu đến chuẩn 3NF.
+P698: Sử dụng khóa chính (Primary Key).
+P699: Sử dụng khóa ngoại (Foreign Key).
+P700: Ràng buộc dữ liệu bằng Constraint.
+P701: Tối ưu quan hệ giữa các bảng.
+P702: Đảm bảo tính toàn vẹn tham chiếu.
+P703: Các bảng dữ liệu chính bao gồm:
+P704: TaiKhoan.
+P705: KhachHang.
+P706: NhanVien.
+P707: SanPham.
+P708: ProductVariants.
+P709: DonHang.
+P710: ChiTietDonHang.
+P711: GioHang.
+P712: MaGiamGia.
+P713: BannerQC.
+P714: BaiViet.
+P715: DanhGia.
+P716: CauHinhSite.
+P717: Ngoài ra, hệ thống còn sử dụng Entity Framework Core Migration nhằm:
+P718: Tự động tạo database.
+P719: Cập nhật cấu trúc bảng.
+P720: Đồng bộ dữ liệu giữa code và database.
+P721: Việc sử dụng Migration giúp quá trình phát triển và nâng cấp hệ thống trở nên thuận tiện hơn.
+P722: Tiêu chuẩn về lập trình
+P723: Hệ thống được phát triển bằng ngôn ngữ lập trình C# trên nền tảng ASP.NET Core MVC. Trong quá trình lập trình, nhóm áp dụng nhiều tiêu chuẩn coding nhằm đảm bảo:
+P724: Mã nguồn rõ ràng.
+P725: Dễ đọc.
+P726: Dễ bảo trì.
+P727: Dễ mở rộng.
+P728: Các tiêu chuẩn lập trình được áp dụng bao gồm:
+P729: Đặt tên biến và hàm theo quy tắc PascalCase và camelCase.
+P730: Tách biệt logic xử lý và giao diện.
+P731: Hạn chế viết code trùng lặp.
+P732: Tổ chức thư mục theo module chức năng.
+P733: Comment code ở các đoạn xử lý quan trọng.
+P734: Sử dụng async/await trong xử lý bất đồng bộ.
+P735: Tối ưu truy vấn dữ liệu.
+P736: Ngoài ra, hệ thống còn áp dụng nguyên tắc:
+P737: DRY (Don’t Repeat Yourself).
+P738: Separation of Concerns.
+P739: Single Responsibility Principle.
+P740: Những nguyên tắc này giúp mã nguồn có cấu trúc rõ ràng và dễ phát triển lâu dài.
+P741: Tiêu chuẩn về giao diện người dùng
+P742: Website được thiết kế theo tiêu chuẩn giao diện hiện đại và thân thiện với người dùng. Giao diện lấy cảm hứng từ các website thương mại điện tử điện máy phổ biến hiện nay nhằm tạo cảm giác quen thuộc cho khách hàng.
+P743: Hệ thống áp dụng tiêu chuẩn Responsive Web Design nhằm đảm bảo website hiển thị tốt trên:
+P744: Máy tính.
+P745: Laptop.
+P746: Máy tính bảng.
+P747: Điện thoại di động.
+P748: Giao diện sử dụng Bootstrap 5 kết hợp CSS tùy chỉnh để:
+P749: Tăng tính trực quan.
+P750: Đồng bộ bố cục.
+P751: Hỗ trợ responsive nhanh chóng.
+P752: Các tiêu chuẩn UX/UI được áp dụng gồm:
+P753: Giao diện rõ ràng và dễ thao tác.
+P754: Menu điều hướng trực quan.
+P755: Màu sắc đồng bộ.
+P756: Hiển thị sản phẩm khoa học.
+P757: Tối ưu trải nghiệm mua sắm.
+P758: Hạn chế thao tác phức tạp.
+P759: Hỗ trợ tìm kiếm nhanh.
+P760: Ngoài ra, website còn tích hợp:
+P761: Mega menu danh mục.
+P762: Hero carousel.
+P763: Flash Sale countdown.
+P764: Banner quảng cáo.
+P765: AJAX search suggest.
+P766: Product card hiện đại.
+P767: Những thành phần này giúp tăng trải nghiệm người dùng và nâng cao tính chuyên nghiệp của hệ thống.
+P768: Tiêu chuẩn về bảo mật
+P769: Bảo mật là một trong những yếu tố quan trọng đối với hệ thống thương mại điện tử. Đề tài áp dụng nhiều tiêu chuẩn và giải pháp nhằm đảm bảo an toàn dữ liệu và bảo vệ thông tin người dùng.
+P770: Hệ thống sử dụng:
+P771: Session Authentication để quản lý đăng nhập.
+P772: BCrypt để mã hóa mật khẩu.
+P773: Validate dữ liệu đầu vào.
+P774: Kiểm tra phân quyền truy cập.
+P775: Middleware kiểm tra quyền người dùng.
+P776: Mật khẩu người dùng không được lưu dưới dạng văn bản thông thường mà được mã hóa bằng BCrypt nhằm tăng độ an toàn dữ liệu.
+P777: Ngoài ra, hệ thống còn áp dụng:
+P778: Chống truy cập trái phép vào trang quản trị.
+P779: Kiểm tra role người dùng trước khi truy cập chức năng.
+P780: Kiểm tra dữ liệu form trước khi lưu vào database.
+P781: Hạn chế lỗi SQL Injection thông qua Entity Framework Core.
+P782: Hạn chế lỗi XSS bằng encode dữ liệu hiển thị.
+P783: Các chức năng quản trị chỉ cho phép:
+P784: Admin truy cập toàn quyền.
+P785: Staff truy cập giới hạn.
+P786: Customer truy cập khu vực khách hàng.
+P787: Điều này giúp đảm bảo dữ liệu hệ thống không bị truy cập trái phép.
+P788: Tiêu chuẩn về hiệu năng hệ thống
+P789: Để đảm bảo hệ thống hoạt động ổn định và phản hồi nhanh, đề tài áp dụng nhiều tiêu chuẩn tối ưu hiệu năng như:
+P790: Phân trang dữ liệu.
+P791: Lazy loading dữ liệu.
+P792: Truy vấn tối ưu bằng LINQ.
+P793: Tái sử dụng Partial View.
+P794: Tách CSS và JavaScript riêng biệt.
+P795: Giảm tải reload toàn bộ trang bằng AJAX.
+P796: Ngoài ra, hình ảnh sản phẩm được tổ chức khoa học theo thư mục riêng nhằm:
+P797: Dễ quản lý.
+P798: Tăng tốc độ tải trang.
+P799: Giảm dung lượng dữ liệu tải về.
+P800: Hệ thống cũng sử dụng:
+P801: DbSeeder để sinh dữ liệu mẫu.
+P802: Database.Migrate() để cập nhật database tự động khi khởi động ứng dụng.
+P803: Điều này giúp giảm thao tác cấu hình thủ công và hỗ trợ triển khai nhanh hơn.
+P804: Tiêu chuẩn về kiểm thử phần mềm
+P805: Trong quá trình phát triển, hệ thống được kiểm thử nhằm đảm bảo:
+P806: Chức năng hoạt động chính xác.
+P807: Không phát sinh lỗi logic.
+P808: Dữ liệu được xử lý đúng.
+P809: Giao diện hiển thị ổn định.
+P810: Các nội dung kiểm thử bao gồm:
+P811: Kiểm thử đăng nhập.
+P812: Kiểm thử đặt hàng.
+P813: Kiểm thử giỏ hàng.
+P814: Kiểm thử voucher giảm giá.
+P815: Kiểm thử phân quyền.
+P816: Kiểm thử quản lý sản phẩm.
+P817: Kiểm thử quản lý đơn hàng.
+P818: Kiểm thử responsive giao diện.
+P819: Ngoài ra, nhóm còn tiến hành kiểm thử:
+P820: Tính ổn định của hệ thống.
+P821: Tính tương thích trình duyệt.
+P822: Tính khả dụng của giao diện.
+P823: Tốc độ phản hồi chức năng.
+P824: Tiêu chuẩn về triển khai và bảo trì
+P825: Hệ thống được xây dựng theo hướng dễ triển khai và bảo trì. Các cấu hình hệ thống được tách riêng nhằm dễ dàng thay đổi trong quá trình vận hành.
+P826: Hệ thống hỗ trợ:
+P827: Migration database tự động.
+P828: Seeder dữ liệu mẫu.
+P829: Quản lý cấu hình website trong database.
+P830: Middleware bảo trì hệ thống.
+P831: Ngoài ra, cấu trúc thư mục dự án được tổ chức rõ ràng nhằm:
+P832: Dễ quản lý mã nguồn.
+P833: Dễ cập nhật chức năng.
+P834: Thuận tiện cho việc phát triển nhóm.
+P835: Hệ thống cũng được xây dựng theo hướng mở rộng nhằm hỗ trợ nâng cấp trong tương lai như:
+P836: Tích hợp VNPay.
+P837: Tích hợp MoMo.
+P838: Chatbot AI.
+P839: Mobile App.
+P840: Hệ thống quản lý kho nâng cao.
+P841: Hệ thống phân tích dữ liệu khách hàng.
+P842: Tiêu chuẩn về tài liệu và quản lý dự án
+P843: Trong quá trình thực hiện đề tài, nhóm cũng áp dụng các tiêu chuẩn về quản lý tài liệu và quản lý dự án phần mềm nhằm đảm bảo tiến độ và chất lượng thực hiện.
+P844: Các tài liệu được xây dựng bao gồm:
+P845: Tài liệu phân tích yêu cầu.
+P846: Tài liệu thiết kế hệ thống.
+P847: Tài liệu cơ sở dữ liệu.
+P848: Tài liệu hướng dẫn sử dụng.
+P849: Tài liệu kiểm thử.
+P850: Báo cáo đề tài.
+P851: Ngoài ra, nhóm sử dụng Git và GitHub để:
+P852: Quản lý mã nguồn.
+P853: Theo dõi thay đổi.
+P854: Hỗ trợ làm việc nhóm.
+P855: Backup dữ liệu dự án.
+P856: Việc áp dụng đầy đủ các tiêu chuẩn kỹ thuật giúp hệ thống website quản lý bán điện thoại được xây dựng có cấu trúc rõ ràng, hoạt động ổn định, dễ bảo trì và đáp ứng tốt yêu cầu của một website thương mại điện tử hiện đại.
+P860: CHƯƠNG 2: PHÂN TÍCH HỆ THỐNG
+P861: 2.1 Đặc tả yêu cầu chức năng
+P862: 2.1.1. Biểu đồ Use case tổng quát
+P863: Biểu đồ Use case tổng quát mô tả các chức năng chính của hệ thống PhoneStore và mối quan hệ giữa tác nhân (Actor) với từng chức năng (Use case). Hệ thống gồm bốn tác nhân chính: Khách vãng lai, Khách hàng, Nhân viên, Quản trị viên; tác nhân Hệ thống hỗ trợ các xử lý tự động.
+P864: 2.1.1.1. Ký hiệu và quy ước
+P865: Hình người que: Actor (tác nhân).
+P866: Hình elip: Use case (chức năng).
+P867: Khung hệ thống (boundary): «Hệ thống PhoneStore».
+P868: Đường liên kết: Actor tham gia Use case.
+P869: «include» / «extend»: UC-09 include UC-10 khi thanh toán online; UC-02 include tìm kiếm gợi ý.
+P870: 2.1.1.2. Mô tả cấu trúc biểu đồ
+P871: Bảng 2.1. Phân nhóm use case trên biểu đồ tổng quát
+P873: 2.1.1.3. Sơ đồ Use case
+P875: Hình 2.1: Sơ đồ use case tổng quát
+P876: 2.1.1.4. Ma trận Actor – Use case
+P877: Bảng 2.2. Ma trận liên kết tác nhân và use case
+P879: 2.1.2. Bảng danh sách Use case
+P880: Bảng 2.3. Danh sách tổng hợp các use case của hệ thống
+P882: 2.1.3. Bảng đặc tả chi tiết các Use case
+P883: Mỗi use case được đặc tả theo mẫu thống nhất: thông tin chung (bảng thuộc tính) và luồng xử lý (bảng các bước). Mã UC liên kết với mã FR trong đặc tả yêu cầu chức năng.
+P884: 2.1.3.1. Nhóm cửa hàng trực tuyến
+P885: UC-01. Duyệt trang chủ
+P886: Bảng 2.4. Đặc tả use case UC-01 – thông tin chung
+P888: Bảng 2.5. Đặc tả use case UC-01 – luồng xử lý
+P890: UC-02. Tra cứu và lọc sản phẩm
+P891: Bảng 2.6. Đặc tả use case UC-02 – thông tin chung
+P893: Bảng 2.7. Đặc tả use case UC-02 – luồng xử lý
+P895: UC-03. Xem chi tiết sản phẩm
+P896: Bảng 2.8. Đặc tả use case UC-03 – thông tin chung
+P898: Bảng 2.9. Đặc tả use case UC-03 – luồng xử lý
+P900: UC-04. Xem sản phẩm khuyến mãi
+P901: Bảng 2.10. Đặc tả use case UC-04 – thông tin chung
+P903: Bảng 2.11. Đặc tả use case UC-04 – luồng xử lý
+P905: UC-05. Đăng ký tài khoản
+P906: Bảng 2.12. Đặc tả use case UC-05 – thông tin chung
+P908: Bảng 2.13. Đặc tả use case UC-05 – luồng xử lý
+P910: UC-06. Đăng nhập / Đăng xuất
+P911: Bảng 2.14. Đặc tả use case UC-06 – thông tin chung
+P913: Bảng 2.15. Đặc tả use case UC-06 – luồng xử lý
+P915: UC-07. Đổi mật khẩu
+P916: Bảng 2.16. Đặc tả use case UC-07 – thông tin chung
+P918: Bảng 2.17. Đặc tả use case UC-07 – luồng xử lý
+P920: UC-08. Quản lý giỏ hàng
+P921: Bảng 2.18. Đặc tả use case UC-08 – thông tin chung
+P923: Bảng 2.19. Đặc tả use case UC-08 – luồng xử lý
+P925: UC-09. Đặt hàng (Checkout)
+P926: Bảng 2.20. Đặc tả use case UC-09 – thông tin chung
+P928: Bảng 2.21. Đặc tả use case UC-09 – luồng xử lý
+P930: UC-10. Thanh toán online (mô phỏng)
+P931: Bảng 2.22. Đặc tả use case UC-10 – thông tin chung
+P933: Bảng 2.23. Đặc tả use case UC-10 – luồng xử lý
+P935: UC-11. Theo dõi và hủy đơn hàng
+P936: Bảng 2.24. Đặc tả use case UC-11 – thông tin chung
+P938: Bảng 2.25. Đặc tả use case UC-11 – luồng xử lý
+P940: UC-12. Đánh giá sản phẩm
+P941: Bảng 2.26. Đặc tả use case UC-12 – thông tin chung
+P943: Bảng 2.27. Đặc tả use case UC-12 – luồng xử lý
+P945: UC-13. Gửi tin liên hệ
+P946: Bảng 2.28. Đặc tả use case UC-13 – thông tin chung
+P948: Bảng 2.29. Đặc tả use case UC-13 – luồng xử lý
+P950: UC-14. Gửi yêu cầu thu cũ đổi mới
+P951: Bảng 2.30. Đặc tả use case UC-14 – thông tin chung
+P953: Bảng 2.31. Đặc tả use case UC-14 – luồng xử lý
+P955: UC-15. Đọc nội dung hỗ trợ và tin tức
+P956: Bảng 2.32. Đặc tả use case UC-15 – thông tin chung
+P958: Bảng 2.33. Đặc tả use case UC-15 – luồng xử lý
+P960: UC-16. Xác minh ưu đãi HS/SV/GV
+P961: Bảng 2.34. Đặc tả use case UC-16 – thông tin chung
+P963: Bảng 2.35. Đặc tả use case UC-16 – luồng xử lý
+P965: 2.1.3.2. Nhóm quản trị
+P966: UC-17. Xem Dashboard quản trị
+P967: Bảng 2.36. Đặc tả use case UC-17 – thông tin chung
+P969: Bảng 2.37. Đặc tả use case UC-17 – luồng xử lý
+P971: UC-18. Xem báo cáo doanh thu
+P972: Bảng 2.38. Đặc tả use case UC-18 – thông tin chung
+P974: Bảng 2.39. Đặc tả use case UC-18 – luồng xử lý
+P976: UC-19. Quản lý sản phẩm
+P977: Bảng 2.40. Đặc tả use case UC-19 – thông tin chung
+P979: Bảng 2.41. Đặc tả use case UC-19 – luồng xử lý
+P981: UC-20. Quản lý biến thể sản phẩm
+P982: Bảng 2.42. Đặc tả use case UC-20 – thông tin chung
+P984: Bảng 2.43. Đặc tả use case UC-20 – luồng xử lý
+P986: UC-21. Quản lý danh mục và hãng
+P987: Bảng 2.44. Đặc tả use case UC-21 – thông tin chung
+P989: Bảng 2.45. Đặc tả use case UC-21 – luồng xử lý
+P991: UC-22. Quản lý đơn hàng
+P992: Bảng 2.46. Đặc tả use case UC-22 – thông tin chung
+P994: Bảng 2.47. Đặc tả use case UC-22 – luồng xử lý
+P996: UC-23. Lập đơn tại quầy
+P997: Bảng 2.48. Đặc tả use case UC-23 – thông tin chung
+P999: Bảng 2.49. Đặc tả use case UC-23 – luồng xử lý
+P1001: UC-24. Quản lý mã giảm giá
+P1002: Bảng 2.50. Đặc tả use case UC-24 – thông tin chung
+P1004: Bảng 2.51. Đặc tả use case UC-24 – luồng xử lý
+P1006: UC-25. Quản lý tài khoản người dùng
+P1007: Bảng 2.52. Đặc tả use case UC-25 – thông tin chung
+P1009: Bảng 2.53. Đặc tả use case UC-25 – luồng xử lý
+P1011: UC-26. Cấu hình hệ thống website
+P1012: Bảng 2.54. Đặc tả use case UC-26 – thông tin chung
+P1014: Bảng 2.55. Đặc tả use case UC-26 – luồng xử lý
+P1016: UC-27. Quản lý thư viện Media
+P1017: Bảng 2.56. Đặc tả use case UC-27 – thông tin chung
+P1019: Bảng 2.57. Đặc tả use case UC-27 – luồng xử lý
+P1021: UC-28. Quản lý chi nhánh
+P1022: Bảng 2.58. Đặc tả use case UC-28 – thông tin chung
+P1024: Bảng 2.59. Đặc tả use case UC-28 – luồng xử lý
+P1026: UC-29. Quản lý Banner quảng cáo
+P1027: Bảng 2.60. Đặc tả use case UC-29 – thông tin chung
+P1029: Bảng 2.61. Đặc tả use case UC-29 – luồng xử lý
+P1031: UC-30. Quản lý FAQ
+P1032: Bảng 2.62. Đặc tả use case UC-30 – thông tin chung
+P1034: Bảng 2.63. Đặc tả use case UC-30 – luồng xử lý
+P1036: UC-31. Xử lý hộp thư liên hệ
+P1037: Bảng 2.64. Đặc tả use case UC-31 – thông tin chung
+P1039: Bảng 2.65. Đặc tả use case UC-31 – luồng xử lý
+P1041: UC-32. Quản lý tin tức / bài viết
+P1042: Bảng 2.66. Đặc tả use case UC-32 – thông tin chung
+P1044: Bảng 2.67. Đặc tả use case UC-32 – luồng xử lý
+P1046: UC-33. Duyệt yêu cầu thu cũ
+P1047: Bảng 2.68. Đặc tả use case UC-33 – thông tin chung
+P1049: Bảng 2.69. Đặc tả use case UC-33 – luồng xử lý
+P1051: 2.1.3.3. Nhóm hệ thống
+P1052: UC-34. Vận hành hệ thống (migration, seed, bảo trì)
+P1053: Bảng 2.70. Đặc tả use case UC-34 – thông tin chung
+P1055: Bảng 2.71. Đặc tả use case UC-34 – luồng xử lý
+P1057: 2.1.4. Quan hệ giữa các Use case
+P1058: Bảng 2.72. Quan hệ include/extend giữa các use case
+P1062: 2.2 Biểu đồ lớp, biểu đồ trạng thái
+P1063: 2.3 Biểu đồ tuần tự
+P1066: CHƯƠNG 3: THIẾT KẾ HỆ THỐNG
+P1067: 3.1 Kiến trúc hệ thống
+P1068: 3.2 Thiết kế giao diện
+P1069: 3.3 Thiết kế cơ sở dữ liệu
+P1070: Thiết kế sơ đồ thực thể
+P1071: Thiết kế chi tiết các bảng
+P1074: CHƯƠNG 4: TỔ CHỨC THỰC THI VÀ ĐẢM BẢO CHẤT LƯỢNG
+P1075: 4.1 Lập kế hoạch quản lý dự án, chiến lược cài đặt, bảo trì, nâng cấp
+P1076: 4.2 Mô tả module + môi trường lập trình, kế hoạch kiểm thử phần mềm
+P1079: KẾT LUẬN
+P1080: 1. Những nội dung đã đạt được
+P1081: 2. Hạn chế
+P1082: 3. Hướng phát triển
+P1085: PHỤ LỤC
+P1088: DANH MỤC TÀI LIỆU THAM KHẢO
+P1089: (Viết theo mẫu dưới đây)
+P1090: Sách:
+P1091: [1] Calfee, R. C., & Valencia, R. R. (1991). APA guide to preparing manuscripts for journal publication. Washington, DC: American Psychological Association.
+P1092: [2] Đinh Văn Đức (2001). Ngữ pháp tiếng Việt – Từ loại. Hà Nội: Nxb Đại học Quốc gia Hà Nội.
+P1093: [3] Nguyễn Thiện Giáp (2008). Giáo trình Ngôn ngữ học. Hà Nội: Nxb Đại học Quốc gia Hà Nội.
+P1094: [4]....
+P1095: Tài liệu truy cập trên mạng:
+P1096: [5]An Ngọc (2013). Nghề biên - phiên dịch thiếu chuẩn mực nghề nghiệp, truy cập ngày 12/11/2023 từ trang web http://www.vietnamplus.vn/nghe-bienphien-dich-thieu-chuan-muc-nghe-nghiep/234990.vnp.
+P1097: [6] Čepon, S. (2005). Business  English  in  practical  terms.  Retrieved  December  1,  2015  from http://espeap.junis.ni.ac.rs/index.php/espeap/article/view/165/100
+
+=== TABLES ===
+
+--- Table 0 (4 rows x 4 cols) ---
+TT | Mã sinh viên | Sinh viên thực hiện | Lớp hành chính
+1 | Mã sv1 | Sinh viên 1 | ……………….
+2 | Mã sv2 | Sinh viên 2 | ………………..
+3 | Mã sv3 | Sinh viên 3 | ……………….
+
+--- Table 1 (4 rows x 3 cols) ---
+STT | Chữ viết tắt | Giải thích
+ |  | 
+ |  | 
+ |  | 
+
+--- Table 2 (5 rows x 3 cols) ---
+Số hiệu | Tên | Trang
+ |  | 
+ |  | 
+ |  | 
+ |  | 
+
+--- Table 3 (4 rows x 3 cols) ---
+Gói (Package) | Use case tiêu biểu | Tác nhân
+Cửa hàng trực tuyến | UC-01…UC-16 | Khách vãng lai, Khách hàng
+Quản trị & vận hành | UC-17…UC-33 | Nhân viên, Admin
+Hệ thống | UC-34 | Hệ thống, Admin
+
+--- Table 4 (35 rows x 3 cols) ---
+Mã UC | Tên use case | Tác nhân tham gia
+UC-01 | Duyệt trang chủ | Khách vãng lai, Khách hàng
+UC-02 | Tra cứu và lọc sản phẩm | Khách vãng lai, Khách hàng
+UC-03 | Xem chi tiết sản phẩm | Khách vãng lai, Khách hàng
+UC-04 | Xem sản phẩm khuyến mãi | Khách vãng lai, Khách hàng
+UC-05 | Đăng ký tài khoản | Khách vãng lai
+UC-06 | Đăng nhập / Đăng xuất | Khách, Nhân viên, Admin
+UC-07 | Đổi mật khẩu | Khách hàng, Nhân viên, Admin
+UC-08 | Quản lý giỏ hàng | Khách hàng
+UC-09 | Đặt hàng (Checkout) | Khách hàng
+UC-10 | Thanh toán online (mô phỏng) | Khách hàng
+UC-11 | Theo dõi và hủy đơn hàng | Khách hàng
+UC-12 | Đánh giá sản phẩm | Khách hàng
+UC-13 | Gửi tin liên hệ | Khách vãng lai, Khách hàng
+UC-14 | Gửi yêu cầu thu cũ đổi mới | Khách hàng
+UC-15 | Đọc nội dung hỗ trợ và tin tức | Khách vãng lai, Khách hàng
+UC-16 | Xác minh ưu đãi HS/SV/GV | Khách hàng
+UC-17 | Xem Dashboard quản trị | Nhân viên, Admin
+UC-18 | Xem báo cáo doanh thu | Admin
+UC-19 | Quản lý sản phẩm | Nhân viên, Admin
+UC-20 | Quản lý biến thể sản phẩm | Nhân viên, Admin
+UC-21 | Quản lý danh mục và hãng | Admin
+UC-22 | Quản lý đơn hàng | Nhân viên, Admin
+UC-23 | Lập đơn tại quầy | Nhân viên, Admin
+UC-24 | Quản lý mã giảm giá | Admin
+UC-25 | Quản lý tài khoản người dùng | Admin
+UC-26 | Cấu hình hệ thống website | Admin
+UC-27 | Quản lý thư viện Media | Admin
+UC-28 | Quản lý chi nhánh | Admin
+UC-29 | Quản lý Banner quảng cáo | Admin
+UC-30 | Quản lý FAQ | Admin
+UC-31 | Xử lý hộp thư liên hệ | Admin
+UC-32 | Quản lý tin tức / bài viết | Admin
+UC-33 | Duyệt yêu cầu thu cũ | Nhân viên, Admin
+UC-34 | Vận hành hệ thống (migration, seed, bảo trì) | Hệ thống, Admin
+
+--- Table 5 (35 rows x 5 cols) ---
+STT | Mã UC | Tên use case | Nhóm | Tác nhân
+1 | UC-01 | Duyệt trang chủ | Cửa hàng | Khách vãng lai, Khách hàng
+2 | UC-02 | Tra cứu và lọc sản phẩm | Cửa hàng | Khách vãng lai, Khách hàng
+3 | UC-03 | Xem chi tiết sản phẩm | Cửa hàng | Khách vãng lai, Khách hàng
+4 | UC-04 | Xem sản phẩm khuyến mãi | Cửa hàng | Khách vãng lai, Khách hàng
+5 | UC-05 | Đăng ký tài khoản | Cửa hàng | Khách vãng lai
+6 | UC-06 | Đăng nhập / Đăng xuất | Cửa hàng | Khách, Nhân viên, Admin
+7 | UC-07 | Đổi mật khẩu | Cửa hàng | Khách hàng, Nhân viên, Admin
+8 | UC-08 | Quản lý giỏ hàng | Cửa hàng | Khách hàng
+9 | UC-09 | Đặt hàng (Checkout) | Cửa hàng | Khách hàng
+10 | UC-10 | Thanh toán online (mô phỏng) | Cửa hàng | Khách hàng
+11 | UC-11 | Theo dõi và hủy đơn hàng | Cửa hàng | Khách hàng
+12 | UC-12 | Đánh giá sản phẩm | Cửa hàng | Khách hàng
+13 | UC-13 | Gửi tin liên hệ | Cửa hàng | Khách vãng lai, Khách hàng
+14 | UC-14 | Gửi yêu cầu thu cũ đổi mới | Cửa hàng | Khách hàng
+15 | UC-15 | Đọc nội dung hỗ trợ và tin tức | Cửa hàng | Khách vãng lai, Khách hàng
+16 | UC-16 | Xác minh ưu đãi HS/SV/GV | Cửa hàng | Khách hàng
+17 | UC-17 | Xem Dashboard quản trị | Quản trị | Nhân viên, Admin
+18 | UC-18 | Xem báo cáo doanh thu | Quản trị | Admin
+19 | UC-19 | Quản lý sản phẩm | Quản trị | Nhân viên, Admin
+20 | UC-20 | Quản lý biến thể sản phẩm | Quản trị | Nhân viên, Admin
+21 | UC-21 | Quản lý danh mục và hãng | Quản trị | Admin
+22 | UC-22 | Quản lý đơn hàng | Quản trị | Nhân viên, Admin
+23 | UC-23 | Lập đơn tại quầy | Quản trị | Nhân viên, Admin
+24 | UC-24 | Quản lý mã giảm giá | Quản trị | Admin
+25 | UC-25 | Quản lý tài khoản người dùng | Quản trị | Admin
+26 | UC-26 | Cấu hình hệ thống website | Quản trị | Admin
+27 | UC-27 | Quản lý thư viện Media | Quản trị | Admin
+28 | UC-28 | Quản lý chi nhánh | Quản trị | Admin
+29 | UC-29 | Quản lý Banner quảng cáo | Quản trị | Admin
+30 | UC-30 | Quản lý FAQ | Quản trị | Admin
+31 | UC-31 | Xử lý hộp thư liên hệ | Quản trị | Admin
+32 | UC-32 | Quản lý tin tức / bài viết | Quản trị | Admin
+33 | UC-33 | Duyệt yêu cầu thu cũ | Quản trị | Nhân viên, Admin
+34 | UC-34 | Vận hành hệ thống (migration, seed, bảo trì) | Hệ thống | Hệ thống, Admin
+
+--- Table 6 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-01
+Tên use case | Duyệt trang chủ
+Tác nhân chính | Khách vãng lai, Khách hàng
+Mô tả | Người dùng xem trang chủ với banner, flash sale, sản phẩm nổi bật và thương hiệu.
+Tiền điều kiện | Website không bật chế độ bảo trì (hoặc người dùng là Admin/Staff).
+Hậu điều kiện | Trang chủ hiển thị đầy đủ nội dung theo cấu hình và banner đang chạy.
+Yêu cầu chức năng liên quan | FR-01, FR-02, FR-03
+
+--- Table 7 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng truy cập URL trang chủ (/Home/Index).
+2. Hệ thống tải banner HOME_TOP, HOME_SUB, danh sách sản phẩm khuyến mãi và gợi ý.
+3. Hệ thống hiển thị giao diện trang chủ.
+Luồng thay thế | • Không có banner → hiển thị layout mặc định/gradient.
+
+--- Table 8 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-02
+Tên use case | Tra cứu và lọc sản phẩm
+Tác nhân chính | Khách vãng lai, Khách hàng
+Mô tả | Xem danh sách sản phẩm theo danh mục, hãng, giá, RAM, ROM, từ khóa; phân trang.
+Tiền điều kiện | —
+Hậu điều kiện | Danh sách sản phẩm thỏa điều kiện lọc được hiển thị.
+Yêu cầu chức năng liên quan | FR-04, FR-05, FR-08
+
+--- Table 9 (4 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng mở trang danh mục (/Product/Index) hoặc dùng menu catalog.
+2. Người dùng chọn bộ lọc (danh mục, hãng, giá, RAM, ROM) hoặc nhập từ khóa.
+3. Hệ thống truy vấn sản phẩm HienThi=true và phân trang (8 SP/trang).
+4. Hệ thống hiển thị lưới sản phẩm và banner CATEGORY (nếu có).
+Luồng thay thế | • Tìm kiếm gợi ý AJAX trên header (SearchSuggest) khi gõ từ khóa.
+Ngoại lệ | • Không có kết quả → thông báo danh sách trống.
+
+--- Table 10 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-03
+Tên use case | Xem chi tiết sản phẩm
+Tác nhân chính | Khách vãng lai, Khách hàng
+Mô tả | Xem thông tin đầy đủ sản phẩm, chọn biến thể ROM/RAM/màu, xem đánh giá.
+Tiền điều kiện | Sản phẩm tồn tại và HienThi=true.
+Hậu điều kiện | Trang chi tiết hiển thị đúng sản phẩm/biến thể được chọn.
+Yêu cầu chức năng liên quan | FR-07
+
+--- Table 11 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng chọn một sản phẩm từ danh sách.
+2. Hệ thống hiển thị ảnh, giá, thông số, mô tả và đánh giá.
+3. Người dùng chọn chip biến thể (nếu có).
+4. Hệ thống tải thông tin biến thể tương ứng (VariantChips).
+Ngoại lệ | • Sản phẩm không tồn tại → lỗi 404.
+
+--- Table 12 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-04
+Tên use case | Xem sản phẩm khuyến mãi
+Tác nhân chính | Khách vãng lai, Khách hàng
+Mô tả | Xem trang tập hợp sản phẩm đang giảm giá (GiaGoc > Gia).
+Tiền điều kiện | —
+Hậu điều kiện | Danh sách sản phẩm khuyến mãi được hiển thị.
+Yêu cầu chức năng liên quan | FR-06, FR-17
+
+--- Table 13 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng truy cập /Product/Promotion.
+2. Hệ thống lọc sản phẩm có giá khuyến mãi và phân trang.
+3. Hiển thị kết quả (có nhãn ưu đãi HS/SV/GV nếu session đã xác minh).
+
+--- Table 14 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-05
+Tên use case | Đăng ký tài khoản
+Tác nhân chính | Khách vãng lai
+Mô tả | Tạo tài khoản khách hàng mới để mua hàng.
+Tiền điều kiện | Username chưa tồn tại trong hệ thống.
+Hậu điều kiện | Tài khoản Customer và hồ sơ KhachHang được tạo.
+Yêu cầu chức năng liên quan | FR-09
+
+--- Table 15 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng mở form đăng ký.
+2. Nhập username, mật khẩu, họ tên, SĐT, email, địa chỉ.
+3. Hệ thống validate dữ liệu.
+4. Hệ thống hash mật khẩu BCrypt và lưu DB.
+5. Chuyển hướng trang đăng nhập kèm thông báo thành công.
+Ngoại lệ | • Username trùng → hiển thị lỗi, không tạo tài khoản.
+
+--- Table 16 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-06
+Tên use case | Đăng nhập / Đăng xuất
+Tác nhân chính | Khách, Nhân viên, Admin
+Mô tả | Xác thực người dùng và thiết lập phiên làm việc (Session).
+Tiền điều kiện | Đối với đăng nhập: có tài khoản hợp lệ.
+Hậu điều kiện | Session chứa MaTK, Role, Username; Customer có MaKH.
+Yêu cầu chức năng liên quan | FR-10
+
+--- Table 17 (4 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng nhập username và mật khẩu.
+2. Hệ thống xác thực BCrypt và kiểm tra TrangThai.
+3. Ghi Session và chuyển hướng (trang chủ, admin hoặc returnUrl).
+4. Đăng xuất: xóa Session, về trang chủ.
+Luồng thay thế | • Staff/Admin → Dashboard; Customer → trang trước đó.
+Ngoại lệ | • Sai mật khẩu; tài khoản bị khóa.
+
+--- Table 18 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-07
+Tên use case | Đổi mật khẩu
+Tác nhân chính | Khách hàng, Nhân viên, Admin
+Mô tả | Người dùng đã đăng nhập thay đổi mật khẩu.
+Tiền điều kiện | Đã đăng nhập.
+Hậu điều kiện | Mật khẩu mới được lưu (hash).
+Yêu cầu chức năng liên quan | FR-11
+
+--- Table 19 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng mở form đổi mật khẩu.
+2. Nhập mật khẩu cũ, mật khẩu mới và xác nhận.
+3. Hệ thống kiểm tra mật khẩu cũ.
+4. Cập nhật PasswordHash và thông báo thành công.
+Ngoại lệ | • Mật khẩu cũ sai → không cập nhật.
+
+--- Table 20 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-08
+Tên use case | Quản lý giỏ hàng
+Tác nhân chính | Khách hàng
+Mô tả | Thêm, sửa số lượng, xóa sản phẩm trong giỏ.
+Tiền điều kiện | Đã đăng nhập với vai trò Customer.
+Hậu điều kiện | Giỏ hàng phản ánh đúng thao tác người dùng; badge header cập nhật.
+Yêu cầu chức năng liên quan | FR-12
+
+--- Table 21 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Khách chọn «Thêm vào giỏ» từ thẻ SP hoặc trang chi tiết.
+2. Hệ thống kiểm tra tồn kho và HienThi.
+3. Cộng dồn dòng giỏ hoặc tạo dòng mới.
+4. Khách có thể sửa qty hoặc xóa dòng tại /Cart/Index.
+Ngoại lệ | • Hết hàng / SP ẩn → thông báo lỗi.
+
+--- Table 22 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-09
+Tên use case | Đặt hàng (Checkout)
+Tác nhân chính | Khách hàng
+Mô tả | Xác nhận thông tin giao hàng, phí ship, voucher và tạo đơn.
+Tiền điều kiện | Giỏ hàng không rỗng; đã đăng nhập.
+Hậu điều kiện | Đơn hàng được tạo (COD) hoặc chuyển bước thanh toán online.
+Yêu cầu chức năng liên quan | FR-13
+
+--- Table 23 (4 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Khách mở trang Checkout.
+2. Hệ thống tính tạm tính, phí ship, giảm giá voucher.
+3. Khách nhập/chỉnh thông tin nhận hàng, chọn khu vực ship và PTTT.
+4. Khách xác nhận đặt hàng.
+5. Nếu COD: tạo DonHang, trừ kho → OrderConfirmed.
+6. Nếu online: lưu PendingCheckout → chuyển UC-10.
+Luồng thay thế | • Áp dụng mã giảm giá hợp lệ.
+Ngoại lệ | • Giỏ trống; voucher không hợp lệ → báo lỗi.
+
+--- Table 24 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-10
+Tên use case | Thanh toán online (mô phỏng)
+Tác nhân chính | Khách hàng
+Mô tả | Mô phỏng quét QR/chuyển khoản trước khi tạo đơn.
+Tiền điều kiện | Session có PendingCheckout hợp lệ.
+Hậu điều kiện | Đơn được tạo sau xác nhận, hoặc hủy và quay Checkout.
+Yêu cầu chức năng liên quan | FR-14
+
+--- Table 25 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Hệ thống hiển thị PaymentSimulation với tổng tiền.
+2. Khách xác nhận đã thanh toán.
+3. Hệ thống tạo đơn, xóa pending, hiển thị OrderConfirmed.
+Luồng thay thế | • Khách hủy → xóa pending, quay Checkout.
+
+--- Table 26 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-11
+Tên use case | Theo dõi và hủy đơn hàng
+Tác nhân chính | Khách hàng
+Mô tả | Xem lịch sử đơn, chi tiết; hủy đơn khi còn chờ xác nhận.
+Tiền điều kiện | Đã đăng nhập; đơn thuộc khách hiện tại.
+Hậu điều kiện | Thông tin đơn hiển thị; hủy thành công thì trạng thái Đã hủy và hoàn kho.
+Yêu cầu chức năng liên quan | FR-15
+
+--- Table 27 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Khách mở MyOrders.
+2. Chọn đơn xem MyOrderDetail.
+3. Nếu trạng thái «Chờ xác nhận», khách có thể hủy.
+4. Hệ thống cập nhật trạng thái và hoàn SoLuong.
+Ngoại lệ | • Hủy đơn đã xử lý → từ chối.
+
+--- Table 28 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-12
+Tên use case | Đánh giá sản phẩm
+Tác nhân chính | Khách hàng
+Mô tả | Gửi điểm sao và nội dung đánh giá trên trang chi tiết.
+Tiền điều kiện | Đã đăng nhập.
+Hậu điều kiện | Bản ghi DanhGia được lưu và hiển thị.
+Yêu cầu chức năng liên quan | FR-16
+
+--- Table 29 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Khách nhập số sao và nội dung (tùy chọn).
+2. Submit form đánh giá.
+3. Hệ thống lưu và refresh danh sách đánh giá.
+
+--- Table 30 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-13
+Tên use case | Gửi tin liên hệ
+Tác nhân chính | Khách vãng lai, Khách hàng
+Mô tả | Gửi câu hỏi/khiếu nại qua form Contact.
+Tiền điều kiện | —
+Hậu điều kiện | TinNhanLienHe lưu DB; admin xử lý sau.
+Yêu cầu chức năng liên quan | FR-18
+
+--- Table 31 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng điền form liên hệ.
+2. Hệ thống validate.
+3. Lưu tin nhắn và hiển thị thông báo thành công.
+
+--- Table 32 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-14
+Tên use case | Gửi yêu cầu thu cũ đổi mới
+Tác nhân chính | Khách hàng
+Mô tả | Khách mô tả máy cũ để cửa hàng báo giá thu.
+Tiền điều kiện | Đã đăng nhập (khi gửi).
+Hậu điều kiện | YeuCauThuCu trạng thái Chờ xác nhận; có giá ước tính tạm.
+Yêu cầu chức năng liên quan | FR-19
+
+--- Table 33 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Khách điền form TradeIn (model, hãng, tình trạng).
+2. Hệ thống tính GiaUocTinhTam (demo).
+3. Lưu yêu cầu và thông báo đã tiếp nhận.
+
+--- Table 34 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-15
+Tên use case | Đọc nội dung hỗ trợ và tin tức
+Tác nhân chính | Khách vãng lai, Khách hàng
+Mô tả | Xem chính sách (giao hàng, đổi trả, bảo hành), FAQ, chi nhánh, bài viết.
+Tiền điều kiện | —
+Hậu điều kiện | Nội dung CMS/tĩnh được hiển thị.
+Yêu cầu chức năng liên quan | FR-20
+
+--- Table 35 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng chọn mục menu tương ứng.
+2. Hệ thống load FAQ, ChiNhanh hoặc BaiViet.
+3. Hiển thị trang.
+
+--- Table 36 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-16
+Tên use case | Xác minh ưu đãi HS/SV/GV
+Tác nhân chính | Khách hàng
+Mô tả | Xác minh vai trò sinh viên/giáo viên (demo) để nhãn khuyến mãi.
+Tiền điều kiện | Đã đăng nhập.
+Hậu điều kiện | Session EduDiscountVerified được ghi.
+Yêu cầu chức năng liên quan | FR-17
+
+--- Table 37 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Khách chọn vai trò và nhập mã trường.
+2. Hệ thống đối chiếu mã demo.
+3. Ghi session và thông báo thành công.
+Ngoại lệ | • Mã sai → từ chối.
+
+--- Table 38 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-17
+Tên use case | Xem Dashboard quản trị
+Tác nhân chính | Nhân viên, Admin
+Mô tả | Tổng quan KPI đơn hàng; Admin thêm doanh thu và biểu đồ.
+Tiền điều kiện | Đã đăng nhập Staff hoặc Admin.
+Hậu điều kiện | Dashboard hiển thị số liệu thống kê.
+Yêu cầu chức năng liên quan | FR-22
+
+--- Table 39 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng truy cập /Admin/Index.
+2. Hệ thống tổng hợp đơn theo trạng thái và doanh thu (Admin).
+3. Hiển thị biểu đồ và thẻ KPI.
+
+--- Table 40 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-18
+Tên use case | Xem báo cáo doanh thu
+Tác nhân chính | Admin
+Mô tả | Xem doanh thu theo tháng từ đơn hoàn thành.
+Tiền điều kiện | Đăng nhập Admin.
+Hậu điều kiện | Bảng/biểu đồ doanh thu theo tháng.
+Yêu cầu chức năng liên quan | FR-23
+
+--- Table 41 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Admin mở RevenueReport.
+2. Hệ thống truy vấn đơn Hoàn thành theo tháng.
+3. Hiển thị báo cáo.
+
+--- Table 42 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-19
+Tên use case | Quản lý sản phẩm
+Tác nhân chính | Nhân viên, Admin
+Mô tả | CRUD sản phẩm; upload ảnh; Staff giới hạn danh mục Điện thoại.
+Tiền điều kiện | Đăng nhập Staff/Admin.
+Hậu điều kiện | Dữ liệu SanPham được cập nhật trên DB.
+Yêu cầu chức năng liên quan | FR-24
+
+--- Table 43 (4 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Người dùng mở danh sách sản phẩm.
+2. Thêm/Sửa/Xóa qua form; upload ảnh tùy chọn.
+3. Hệ thống validate và lưu.
+Luồng thay thế | • Staff chỉ thao tác SP danh mục Điện thoại.
+Ngoại lệ | • Xóa SP có ràng buộc đơn hàng → báo lỗi.
+
+--- Table 44 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-20
+Tên use case | Quản lý biến thể sản phẩm
+Tác nhân chính | Nhân viên, Admin
+Mô tả | Quản lý các phiên bản ROM/RAM/màu của một dòng sản phẩm.
+Tiền điều kiện | SP gốc tồn tại.
+Hậu điều kiện | Biến thể được tạo/ẩn/hiện theo thao tác.
+Yêu cầu chức năng liên quan | FR-25
+
+--- Table 45 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Mở ProductVariants từ SP gốc.
+2. Bật/tắt hiển thị, nhân bản hoặc thêm biến thể mới.
+3. Hệ thống lưu thay đổi.
+
+--- Table 46 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-21
+Tên use case | Quản lý danh mục và hãng
+Tác nhân chính | Admin
+Mô tả | CRUD DanhMuc và HangSanXuat.
+Tiền điều kiện | Đăng nhập Admin.
+Hậu điều kiện | Danh mục/hãng cập nhật trên catalog.
+Yêu cầu chức năng liên quan | FR-26
+
+--- Table 47 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Admin mở CatalogManage.
+2. Thêm/sửa/xóa danh mục hoặc hãng.
+3. Hệ thống lưu và phản ánh menu cửa hàng.
+Ngoại lệ | • Xóa danh mục đang có SP → chặn hoặc báo lỗi.
+
+--- Table 48 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-22
+Tên use case | Quản lý đơn hàng
+Tác nhân chính | Nhân viên, Admin
+Mô tả | Xem danh sách, chi tiết, cập nhật trạng thái đơn.
+Tiền điều kiện | Đăng nhập Staff/Admin.
+Hậu điều kiện | Trạng thái đơn được cập nhật theo nghiệp vụ.
+Yêu cầu chức năng liên quan | FR-27
+
+--- Table 49 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Mở OrdersList, lọc theo trạng thái.
+2. Xem OrderDetail.
+3. Chọn trạng thái mới (Chờ xác nhận → Đang giao → Hoàn thành / Đã hủy).
+4. Hệ thống Validate chuyển trạng thái và lưu.
+
+--- Table 50 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-23
+Tên use case | Lập đơn tại quầy
+Tác nhân chính | Nhân viên, Admin
+Mô tả | Tạo/sửa/xóa đơn thay khách tại cửa hàng.
+Tiền điều kiện | Tạo: có khách và SP; Sửa: đơn Chờ xác nhận.
+Hậu điều kiện | Đơn và tồn kho đồng bộ với chi tiết mới.
+Yêu cầu chức năng liên quan | FR-28
+
+--- Table 51 (3 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Staff mở StaffOrderCreate, chọn khách và SP.
+2. Nhập ship, voucher, PTTT; xác nhận.
+3. Hệ thống tạo đơn và trừ kho.
+4. Sửa đơn: hoàn kho cũ → áp chi tiết mới.
+Ngoại lệ | • Sửa đơn không ở trạng thái Chờ xác nhận → từ chối.
+
+--- Table 52 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-24
+Tên use case | Quản lý mã giảm giá
+Tác nhân chính | Admin
+Mô tả | CRUD voucher, bật/tắt, theo dõi lượt dùng.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | MaGiamGia cập nhật; áp dụng khi checkout.
+Yêu cầu chức năng liên quan | FR-29
+
+--- Table 53 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Admin mở VoucherList.
+2. Thêm/sửa/xóa/bật/tắt voucher.
+3. Khách áp dụng tại Checkout theo quy tắc.
+
+--- Table 54 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-25
+Tên use case | Quản lý tài khoản người dùng
+Tác nhân chính | Admin
+Mô tả | Quản lý khách, admin, nhân viên.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | Tài khoản được tạo/khóa/cập nhật.
+Yêu cầu chức năng liên quan | FR-30
+
+--- Table 55 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Xem danh sách theo loại tài khoản.
+2. Toggle khóa/mở hoặc CRUD nhân viên.
+3. Gắn hồ sơ NhanVien khi tạo staff.
+
+--- Table 56 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-26
+Tên use case | Cấu hình hệ thống website
+Tác nhân chính | Admin
+Mô tả | Sửa tên shop, hotline, bảo trì, thông báo header.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | CauHinhSite cập nhật; có hiệu lực ngay (cache).
+Yêu cầu chức năng liên quan | FR-31
+
+--- Table 57 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Admin mở SystemSettings.
+2. Chỉnh các trường cấu hình.
+3. Lưu và áp dụng (kể cả CheDoBaoTri).
+
+--- Table 58 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-27
+Tên use case | Quản lý thư viện Media
+Tác nhân chính | Admin
+Mô tả | Upload và quản lý file ảnh/tài nguyên.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | TapTinMedia được thêm/xóa.
+Yêu cầu chức năng liên quan | FR-32
+
+--- Table 59 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Upload file qua MediaLibrary.
+2. Tìm kiếm, xóa file.
+3. Chế độ pick: chọn URL cho form SP/banner.
+
+--- Table 60 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-28
+Tên use case | Quản lý chi nhánh
+Tác nhân chính | Admin
+Mô tả | CRUD thông tin cửa hàng/chi nhánh.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | ChiNhanh hiển thị trên trang Stores.
+Yêu cầu chức năng liên quan | FR-33
+
+--- Table 61 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Mở BranchesManage.
+2. Thêm/sửa/xóa chi nhánh.
+3. Lưu DB.
+
+--- Table 62 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-29
+Tên use case | Quản lý Banner quảng cáo
+Tác nhân chính | Admin
+Mô tả | CRUD banner HOME_TOP, HOME_SUB, CATEGORY.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | Banner hiển thị trên storefront theo vị trí và lịch.
+Yêu cầu chức năng liên quan | FR-34
+
+--- Table 63 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Mở BannerManage.
+2. Nhập vị trí, ảnh, link, thứ tự, ngày, trạng thái.
+3. Lưu; cửa hàng load banner Đang chạy.
+
+--- Table 64 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-30
+Tên use case | Quản lý FAQ
+Tác nhân chính | Admin
+Mô tả | CRUD câu hỏi thường gặp.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | FAQ hiển thị trên trang chính sách.
+Yêu cầu chức năng liên quan | FR-35
+
+--- Table 65 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Mở FaqManage.
+2. Thêm/sửa/xóa FAQ.
+3. Lưu.
+
+--- Table 66 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-31
+Tên use case | Xử lý hộp thư liên hệ
+Tác nhân chính | Admin
+Mô tả | Đọc và cập nhật trạng thái tin nhắn khách.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | TinNhanLienHe được đánh dấu xử lý hoặc xóa.
+Yêu cầu chức năng liên quan | FR-36
+
+--- Table 67 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Mở ContactInbox.
+2. Xem ContactDetail.
+3. Đổi trạng thái hoặc xóa.
+
+--- Table 68 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-32
+Tên use case | Quản lý tin tức / bài viết
+Tác nhân chính | Admin
+Mô tả | CRUD danh mục và bài viết CMS.
+Tiền điều kiện | Admin đăng nhập.
+Hậu điều kiện | BaiViet xuất bản hiển thị TinTuc.
+Yêu cầu chức năng liên quan | FR-37
+
+--- Table 69 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Quản lý danh mục bài viết.
+2. Soạn/sửa bài (tiêu đề, slug, nội dung, ảnh).
+3. Xuất bản hoặc nháp.
+
+--- Table 70 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-33
+Tên use case | Duyệt yêu cầu thu cũ
+Tác nhân chính | Nhân viên, Admin
+Mô tả | Xác nhận giá thu hoặc từ chối yêu cầu khách.
+Tiền điều kiện | Có YeuCauThuCu trạng thái Chờ xác nhận.
+Hậu điều kiện | Trạng thái Đã duyệt (có giá thu) hoặc Từ chối.
+Yêu cầu chức năng liên quan | FR-38
+
+--- Table 71 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Mở TradeInManage.
+2. Chọn yêu cầu.
+3. Nhập giá thu và duyệt, hoặc từ chối kèm lý do.
+4. Hệ thống cập nhật trạng thái và ngày xử lý.
+
+--- Table 72 (8 rows x 2 cols) ---
+Thuộc tính | Nội dung
+Mã use case | UC-34
+Tên use case | Vận hành hệ thống (migration, seed, bảo trì)
+Tác nhân chính | Hệ thống, Admin
+Mô tả | Khởi tạo DB, seed dữ liệu mẫu; middleware chế độ bảo trì.
+Tiền điều kiện | App khởi động; Admin có thể bật bảo trì.
+Hậu điều kiện | Schema DB đồng bộ; dữ liệu seed; khách thấy trang bảo trì nếu bật.
+Yêu cầu chức năng liên quan | FR-21, FR-34 (hệ thống)
+
+--- Table 73 (2 rows x 2 cols) ---
+Loại luồng | Các bước
+Luồng chính | 1. Khi start app: Database.Migrate() và DbSeeder.Seed().
+2. Admin bật CheDoBaoTri trong cấu hình.
+3. Middleware chuyển khách sang Maintenance.
+
+--- Table 74 (6 rows x 4 cols) ---
+Use case nguồn | Quan hệ | Use case đích | Giải thích
+UC-09 Đặt hàng | «include» | UC-10 Thanh toán online | Khi PTTT là chuyển khoản/ví.
+UC-02 Tra cứu SP | «extend» | UC-05 Tìm kiếm gợi ý | Gợi ý AJAX trên header.
+UC-06 Đăng nhập | «include» | UC-08…UC-11 | Các UC khách phải đăng nhập trước.
+UC-19 QL SP | «include» | UC-20 QL biến thể | Từ danh sách SP vào variants.
+UC-34 Hệ thống | «include» | Tất cả UC | Migration/seed khi khởi động app.

@@ -1,0 +1,54 @@
+@startuml PhoneStore_Component
+' Sơ đồ thành phần — Kiến trúc 3 lớp (tham khảo báo cáo)
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+title Sơ đồ thành phần — Kiến trúc PhoneStore (MVC 3 lớp)
+
+actor "Trình duyệt" as Browser
+
+package "Presentation Layer" {
+  [Controllers\nHome, Product, Cart,\nOrder, Account, Admin] as CTRL
+  [Razor Views\n+ Static wwwroot] as VIEW
+}
+
+package "Business Layer (BLL)" {
+  [ProductBLL] as PBLL
+  [OrderBLL] as OBLL
+  [CartBLL] as CBLL
+  [UserBLL] as UBLL
+  [AdminSiteBLL] as ABLL
+  [VoucherBLL] as VBLL
+}
+
+package "Data Access Layer (DAL)" {
+  [PhoneStoreDbContext\n+ *DAL] as DAL
+}
+
+database "SQL Server\n(PhoneStoreDB)" as DB
+
+Browser --> VIEW : HTTP
+VIEW --> CTRL
+CTRL --> PBLL
+CTRL --> OBLL
+CTRL --> CBLL
+CTRL --> UBLL
+CTRL --> ABLL
+CTRL --> VBLL
+PBLL --> DAL
+OBLL --> DAL
+CBLL --> DAL
+UBLL --> DAL
+ABLL --> DAL
+VBLL --> DAL
+DAL --> DB : EF Core
+
+note right of CTRL
+  Session auth
+  Filters: AdminOnly,
+  StaffOrAdmin,
+  CustomerLoginRequired
+end note
+
+@enduml

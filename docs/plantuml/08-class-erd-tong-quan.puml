@@ -1,0 +1,174 @@
+@startuml PhoneStore_Class_ERD_TongQuan
+' Biểu đồ lớp / ERD tổng quan — các thực thể chính
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam packageStyle rectangle
+
+title Biểu đồ lớp (ERD) tổng quan — Cơ sở dữ liệu PhoneStore
+
+package "Người dùng & phân quyền" #E8F4FC {
+  class TaiKhoan <<entity>> {
+    +MaTK : int <<PK>>
+    +Username : string
+    +PasswordHash : string
+    +Role : string
+    +TrangThai : bool
+    +NgayTao : DateTime
+  }
+  class KhachHang <<entity>> {
+    +MaKH : int <<PK>>
+    +HoTen : string
+    +SDT : string
+    +Email : string
+    +DiaChi : string
+    +MaTK : int <<FK>>
+  }
+  class NhanVien <<entity>> {
+    +MaNV : int <<PK>>
+    +HoTen : string
+    +SDT : string
+    +ChucVu : string
+    +Luong : decimal
+    +MaTK : int <<FK>>
+  }
+}
+
+package "Danh mục & sản phẩm" #FFF8F8 {
+  class DanhMuc <<entity>> {
+    +MaDM : int <<PK>>
+    +TenDM : string
+  }
+  class HangSanXuat <<entity>> {
+    +MaHang : int <<PK>>
+    +TenHang : string
+  }
+  class SanPham <<entity>> {
+    +MaSP : int <<PK>>
+    +TenSP : string
+    +Gia : decimal
+    +GiaGoc : decimal?
+    +SoLuong : int
+    +RAM, ROM, MauSac : string
+    +Sku : string
+    +HienThi : bool
+    +HinhAnh : string
+    +MoTa : string
+    +MaDM : int <<FK>>
+    +MaHang : int <<FK>>
+  }
+  class DanhGia <<entity>> {
+    +MaDG : int <<PK>>
+    +MaKH, MaSP : int <<FK>>
+    +SoSao : int
+    +NoiDung : string
+    +NgayDG : DateTime
+  }
+}
+
+package "Mua hàng" #F0FFF0 {
+  class GioHang <<entity>> {
+    +MaGH : int <<PK>>
+    +MaKH, MaSP : int <<FK>>
+    +SoLuong : int
+  }
+  class DonHang <<entity>> {
+    +MaDH : int <<PK>>
+    +MaKH : int <<FK>>
+    +NgayDat : DateTime
+    +TongTien : decimal
+    +PhiVanChuyen : decimal
+    +PhuongThucThanhToan : string
+    +TrangThai : string
+    +HoTenNhan, DiaChiNhan, SDTNhan
+    +MaGG : int? <<FK>>
+    +TienGiamGia : decimal
+  }
+  class ChiTietDonHang <<entity>> {
+    +MaCTDH : int <<PK>>
+    +MaDH, MaSP : int <<FK>>
+    +SoLuong : int
+    +DonGia : decimal
+  }
+  class MaGiamGia <<entity>> {
+    +MaGG : int <<PK>>
+    +MaCode : string
+    +LaPhanTram : bool
+    +GiaTri : decimal
+    +DonToiThieu : decimal
+    +NgayBatDauUtc, NgayKetThucUtc
+    +SoLanToiDa, SoLanDaDung
+    +HoatDong : bool
+  }
+  class YeuCauThuCu <<entity>> {
+    +MaYC : int <<PK>>
+    +MaKH : int <<FK>>
+    +TenMayCu, HangMay, TinhTrang
+    +TrangThai : string
+    +GiaUocTinhTam : decimal
+    +GiaThuXacNhan : decimal?
+  }
+}
+
+package "CMS & vận hành" #FFFEF0 {
+  class CauHinhSite <<entity>> {
+    +MaCH : int <<PK>>
+    +TenHienThi, Hotline, EmailLienHe
+    +CheDoBaoTri : bool
+    +ThongBaoBanner : string
+  }
+  class BannerQC <<entity>> {
+    +MaBanner : int <<PK>>
+    +ViTri : string
+    +TieuDe, TrangThai : string
+    +TuNgayUtc, DenNgayUtc
+    +UrlAnh, UrlLienKet
+    +ThuTu : int
+  }
+  class ChiNhanh <<entity>> { }
+  class FaqMuc <<entity>> { }
+  class TinNhanLienHe <<entity>> {
+    +MaTN : int <<PK>>
+    +HoTen, Email, TieuDe, NoiDung
+    +TrangThai : string
+  }
+  class DanhMucBaiViet <<entity>> {
+    +MaDMBV : int <<PK>>
+    +TenDM, Slug
+  }
+  class BaiViet <<entity>> {
+    +MaBV : int <<PK>>
+    +MaDMBV : int <<FK>>
+    +TieuDe, Slug, NoiDung
+    +TrangThai : string
+  }
+  class TapTinMedia <<entity>> { }
+}
+
+' --- Quan hệ ---
+TaiKhoan "1" -- "0..1" KhachHang : MaTK
+TaiKhoan "1" -- "0..1" NhanVien : MaTK
+
+DanhMuc "1" -- "0..*" SanPham : MaDM
+HangSanXuat "1" -- "0..*" SanPham : MaHang
+
+KhachHang "1" -- "0..*" GioHang
+SanPham "1" -- "0..*" GioHang
+KhachHang "1" -- "0..*" DonHang
+DonHang "1" -- "1..*" ChiTietDonHang
+SanPham "1" -- "0..*" ChiTietDonHang
+MaGiamGia "0..1" -- "0..*" DonHang : MaGG
+
+KhachHang "1" -- "0..*" DanhGia
+SanPham "1" -- "0..*" DanhGia
+KhachHang "1" -- "0..*" YeuCauThuCu
+
+DanhMucBaiViet "1" -- "0..*" BaiViet : MaDMBV
+
+note bottom of DonHang
+  TrangThai đơn: xem
+  biểu đồ trạng thái 11-state-don-hang
+end note
+
+@enduml

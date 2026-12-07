@@ -1,0 +1,126 @@
+@startuml PhoneStore_ERD_Chapter3
+' 3.3 Sơ đồ thực thể (ERD) — PhoneStore
+
+skinparam linetype ortho
+skinparam shadowing false
+
+title Sơ đồ thực thể liên kết (ERD) — CSDL PhoneStore
+
+entity "TaiKhoan" as TK {
+  * MaTK : INT <<PK>>
+  --
+  Username : NVARCHAR(50) <<UK>>
+  PasswordHash : NVARCHAR(255)
+  Role : NVARCHAR(20)
+  TrangThai : BIT
+  NgayTao : DATETIME
+}
+
+entity "KhachHang" as KH {
+  * MaKH : INT <<PK>>
+  --
+  HoTen : NVARCHAR(100)
+  SDT : NVARCHAR(15)
+  Email : NVARCHAR(100)
+  DiaChi : NVARCHAR(255)
+  MaTK : INT <<FK>>
+}
+
+entity "NhanVien" as NV {
+  * MaNV : INT <<PK>>
+  --
+  HoTen, SDT, ChucVu
+  Luong : DECIMAL
+  MaTK : INT <<FK>>
+}
+
+entity "DanhMuc" as DM {
+  * MaDM : INT <<PK>>
+  TenDM : NVARCHAR(100)
+}
+
+entity "HangSanXuat" as HSX {
+  * MaHang : INT <<PK>>
+  TenHang, QuocGia
+}
+
+entity "SanPham" as SP {
+  * MaSP : INT <<PK>>
+  --
+  TenSP, Gia, GiaGoc
+  SoLuong, RAM, ROM, MauSac
+  Sku, HienThi, HinhAnh
+  MoTa : NVARCHAR(MAX)
+  MaDM : INT <<FK>>
+  MaHang : INT <<FK>>
+}
+
+entity "GioHang" as GH {
+  * MaGH : INT <<PK>>
+  MaKH : INT <<FK>>
+  MaSP : INT <<FK>>
+  SoLuong : INT
+}
+
+entity "DonHang" as DH {
+  * MaDH : INT <<PK>>
+  --
+  MaKH : INT <<FK>>
+  NgayDat, TongTien
+  PhiVanChuyen, TienGiamGia
+  PhuongThucThanhToan
+  TrangThai
+  HoTenNhan, DiaChiNhan, SDTNhan
+  MaGG : INT <<FK>>
+}
+
+entity "ChiTietDonHang" as CT {
+  * MaCTDH : INT <<PK>>
+  MaDH : INT <<FK>>
+  MaSP : INT <<FK>>
+  SoLuong, DonGia
+}
+
+entity "MaGiamGia" as GG {
+  * MaGG : INT <<PK>>
+  MaCode : NVARCHAR(40) <<UK>>
+  LaPhanTram, GiaTri
+  DonToiThieu, HoatDong
+}
+
+entity "DanhGia" as DG {
+  * MaDG : INT <<PK>>
+  MaKH, MaSP, SoSao, NoiDung
+}
+
+entity "YeuCauThuCu" as YC {
+  * MaYC : INT <<PK>>
+  MaKH, TenMayCu, TrangThai
+  GiaUocTinhTam, GiaThuXacNhan
+}
+
+entity "BannerQC" as BN { }
+entity "BaiViet" as BV { }
+entity "DanhMucBaiViet" as DMBV { }
+entity "TinNhanLienHe" as TN { }
+entity "CauHinhSite" as CFG { }
+entity "ChiNhanh" as CN { }
+entity "FaqMuc" as FAQ { }
+entity "TapTinMedia" as MEDIA { }
+
+TK ||--o| KH
+TK ||--o| NV
+DM ||--o{ SP
+HSX ||--o{ SP
+KH ||--o{ GH
+SP ||--o{ GH
+KH ||--o{ DH
+DH ||--|{ CT
+SP ||--o{ CT
+GG |o--o{ DH
+KH ||--o{ DG
+SP ||--o{ DG
+KH ||--o{ YC
+DMBV ||--o{ BV
+
+@enduml

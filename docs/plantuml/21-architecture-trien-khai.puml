@@ -1,0 +1,59 @@
+@startuml PhoneStore_Architecture_Deployment
+' 3.1 Kiến trúc triển khai — PhoneStore
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+title Kiến trúc triển khai hệ thống PhoneStore
+
+actor "Người dùng\n(Trình duyệt)" as User
+
+cloud "Internet" {
+  node "Client" as Browser {
+    [HTML/CSS/JS\nBootstrap 5]
+    [Razor Views]
+  }
+}
+
+node "Máy chủ ứng dụng\n(ASP.NET Core 9)" as Server {
+  package "PhoneStore Web App" {
+    [Controllers\nPresentation] as CTRL
+    [BLL\nBusiness Logic] as BLL
+    [DAL + EF Core] as DAL
+    [Middleware\nSession, Bảo trì] as MW
+  }
+}
+
+database "SQL Server\n(PhoneStoreDB)" as DB {
+  folder "Tables" {
+    [TaiKhoan, SanPham]
+    [DonHang, GioHang]
+    [BannerQC, BaiViet...]
+  }
+}
+
+folder "wwwroot" as Static {
+  [images/, css/, js/]
+}
+
+User --> Browser : HTTPS
+Browser --> CTRL : HTTP Request
+CTRL --> BLL
+BLL --> DAL
+DAL --> DB : T-SQL / EF
+CTRL --> Static : Static files
+MW ..> CTRL : Pipeline
+
+note right of Server
+  **Kiến trúc 3 lớp**
+  Presentation → BLL → DAL
+  Session-based authentication
+  DbSeeder khi khởi động
+end note
+
+note bottom of DB
+  Dev: LocalDB
+  Production: SQL Server instance
+end note
+
+@enduml

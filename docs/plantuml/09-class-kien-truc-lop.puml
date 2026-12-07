@@ -1,0 +1,142 @@
+@startuml PhoneStore_Class_KienTrucLop
+' Biểu đồ lớp — Kiến trúc phân lớp (MVC + BLL + DAL)
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Biểu đồ lớp — Kiến trúc phân lớp PhoneStore
+
+package "Presentation (Controllers)" #E3F2FD {
+  class HomeController {
+    +Index()
+    +Contact()
+    +TradeIn()
+  }
+  class ProductController {
+    +Index()
+    +Details()
+    +SearchSuggest()
+  }
+  class CartController {
+    +Index()
+    +Add()
+    +Update()
+    +Remove()
+  }
+  class OrderController {
+    +Checkout()
+    +PaymentSimulation()
+    +MyOrders()
+  }
+  class AccountController {
+    +Login()
+    +Register()
+  }
+  class AdminController {
+    +Index()
+    +ProductList()
+    +OrdersList()
+    +BannerManage()
+  }
+}
+
+package "Business Layer (BLL)" #E8F5E9 {
+  class ProductBLL {
+    +FilterProduct()
+    +GetById()
+    +GetPromotionProducts()
+  }
+  class OrderBLL {
+    +CreateOrder()
+    +UpdateOrderStatus()
+    +GetOrdersByCustomer()
+  }
+  class CartBLL {
+    +GetCartByUser()
+    +AddToCart()
+  }
+  class UserBLL {
+    +Authenticate()
+    +RegisterCustomer()
+  }
+  class VoucherBLL {
+    +PreviewDiscount()
+    +ResolveForOrder()
+  }
+  class AdminSiteBLL {
+    +ListPublishedBannersUtc()
+    +GetPublicSettingsCached()
+  }
+  class CategoryBLL
+  class BrandBLL
+  class TradeInBLL
+  class ReportBLL
+}
+
+package "Data Access (DAL)" #FFF3E0 {
+  class PhoneStoreDbContext {
+    +SanPhams : DbSet
+    +DonHangs : DbSet
+    +TaiKhoans : DbSet
+    +GioHangs : DbSet
+    +KhachHangs : DbSet
+  }
+  class ProductDAL
+  class OrderDAL
+  class UserDAL
+  class CartDAL
+  class VoucherDAL
+  class AdminSiteDAL
+  class ReportDAL
+}
+
+package "Models" #FCE4EC {
+  class Entities <<folder>>
+  class ViewModels <<folder>>
+}
+
+class SQLServer <<database>> {
+  PhoneStoreDB
+}
+
+HomeController --> ProductBLL
+ProductController --> ProductBLL
+ProductController --> CategoryBLL
+CartController --> CartBLL
+OrderController --> OrderBLL
+OrderController --> VoucherBLL
+AccountController --> UserBLL
+AdminController --> ProductBLL
+AdminController --> OrderBLL
+AdminController --> AdminSiteBLL
+AdminController --> ReportBLL
+
+ProductBLL --> ProductDAL
+OrderBLL --> OrderDAL
+CartBLL --> CartDAL
+UserBLL --> UserDAL
+VoucherBLL --> VoucherDAL
+AdminSiteBLL --> AdminSiteDAL
+ReportBLL --> ReportDAL
+
+ProductDAL --> PhoneStoreDbContext
+OrderDAL --> PhoneStoreDbContext
+CartDAL --> PhoneStoreDbContext
+UserDAL --> PhoneStoreDbContext
+VoucherDAL --> PhoneStoreDbContext
+AdminSiteDAL --> PhoneStoreDbContext
+
+PhoneStoreDbContext --> Entities
+PhoneStoreDbContext --> SQLServer : EF Core
+
+HomeController ..> ViewModels
+ProductBLL ..> Entities
+OrderBLL ..> Entities
+
+note right of OrderBLL
+  Gọi OrderDAL trong
+  transaction khi tạo đơn,
+  trừ kho, áp voucher
+end note
+
+@enduml

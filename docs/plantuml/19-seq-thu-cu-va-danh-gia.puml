@@ -1,0 +1,37 @@
+@startuml PhoneStore_Seq_ThuCuDanhGia
+' Biểu đồ tuần tự — Thu cũ & Đánh giá SP
+
+skinparam shadowing false
+
+title Biểu đồ tuần tự — Thu cũ đổi mới & Đánh giá sản phẩm
+
+actor "Khách hàng" as KH
+actor "Admin/Staff" as AD
+participant "HomeController\n/ProductController" as Web
+participant "TradeInBLL" as TBLL
+participant "ReviewBLL" as RBLL
+database "SQL Server" as DB
+
+== Thu cũ đổi mới (UC-14, UC-33) ==
+KH -> Web : POST /Home/TradeIn(form)
+Web -> TBLL : CreateRequest(MaKH, model, ...)
+TBLL -> TBLL : Tính GiaUocTinhTam
+TBLL -> DB : INSERT YeuCauThuCu\n(Chờ xác nhận)
+DB --> TBLL : MaYC
+TBLL --> Web : OK
+Web --> KH : Thông báo đã gửi
+
+AD -> Web : POST TradeInApprove(maYc, giaThu)
+Web -> TBLL : Approve(...)
+TBLL -> DB : UPDATE TrangThai=Đã duyệt\nGiaThuXacNhan
+DB --> AD : OK
+
+== Đánh giá sản phẩm (UC-12) ==
+KH -> Web : POST /Product/AddReview(MaSP, sao, nội dung)
+Web -> RBLL : AddReview(MaKH, MaSP, ...)
+RBLL -> DB : INSERT DanhGia
+DB --> RBLL : OK
+RBLL --> Web : OK
+Web --> KH : Redirect Details + hiển thị review
+
+@enduml

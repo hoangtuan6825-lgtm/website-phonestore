@@ -1,0 +1,50 @@
+@startuml PhoneStore_UI_Layout
+' 3.2 Thiết kế giao diện — bố cục trang
+
+skinparam shadowing false
+skinparam rectangle {
+  roundCorner 8
+}
+
+title Thiết kế giao diện — Bố cục PhoneStore (Storefront)
+
+rectangle "HEADER (sticky)" #D70018 {
+  rectangle "Top strip: hotline, khuyến mãi" as T1
+  rectangle "Logo | Tìm kiếm | Giỏ | Đăng nhập" as T2
+  rectangle "Catalog strip menu (mega)" as T3
+}
+
+rectangle "TRANG CHỦ" #FFFFFF {
+  rectangle "Hero carousel (5 slide)" as H1
+  rectangle "3 ô mini promo HOME_SUB" as H2
+  rectangle "Thương hiệu | Flash sale" as H3
+  rectangle "Khuyến mãi hot | Gợi ý SP" as H4
+}
+
+rectangle "DANH MỤC /Product" #FFFFFF {
+  rectangle "Banner CATEGORY" as C1
+  rectangle "Bộ lọc (DM, hãng, giá, RAM, ROM)" as C2
+  rectangle "Lưới thẻ sản phẩm (_ProductCard)" as C3
+}
+
+rectangle "ADMIN PANEL" #F5F5F5 {
+  rectangle "Sidebar trái (menu collapse)" as A1 #E8E8E8
+  rectangle "Topbar + nội dung Dashboard/CRUD" as A2
+}
+
+rectangle "FOOTER" #333333 {
+  rectangle "Liên kết chính sách, tin tức, liên hệ" as F1
+}
+
+T1 -[hidden]down- T2
+T2 -[hidden]down- T3
+H1 -[hidden]down- H2
+H2 -[hidden]down- H3
+
+note bottom of T2
+  Màu chủ đạo: **#d70018**
+  Font: Bootstrap + site.css
+  Responsive: mobile / tablet / desktop
+end note
+
+@enduml

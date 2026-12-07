@@ -1,0 +1,41 @@
+@startuml PhoneStore_State_DonHang
+' Biểu đồ trạng thái — Đơn hàng (DonHang)
+
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #FFF8F8
+  BorderColor #D70018
+}
+
+title Biểu đồ trạng thái — Đơn hàng (DonHang.TrangThai)
+
+[*] --> ChoXacNhan : Tạo đơn\n(Checkout / đơn quầy)\n**Trừ tồn kho**
+
+state "Chờ xác nhận" as ChoXacNhan
+state "Đang giao" as DangGiao
+state "Hoàn thành" as HoanThanh
+state "Đã hủy" as DaHuy
+
+ChoXacNhan --> DangGiao : Admin/Staff\nxác nhận & giao hàng
+DangGiao --> HoanThanh : Giao hàng\nthành công
+
+ChoXacNhan --> DaHuy : Khách hủy đơn\n**Hoàn kho + hoàn voucher**
+ChoXacNhan --> DaHuy : Admin đổi TT\n**Hoàn kho**
+DangGiao --> DaHuy : Admin hủy đơn\n**Hoàn kho**
+
+HoanThanh --> [*]
+DaHuy --> [*]
+
+note right of ChoXacNhan
+  Khách chỉ hủy được
+  ở trạng thái này.
+  Staff sửa đơn chỉ khi
+  «Chờ xác nhận».
+end note
+
+note bottom of DaHuy
+  Không hoàn kho nếu
+  chuyển từ «Hoàn thành»
+end note
+
+@enduml

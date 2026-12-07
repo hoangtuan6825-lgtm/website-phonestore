@@ -1,0 +1,40 @@
+STT | Chữ viết tắt | Giải thích | Lớp hành chính
+1 | ASP.NET Core MVC | Framework web đa nền tảng của Microsoft; mô hình Model – View – Controller | ……………….
+2 | MVC | Model – View – Controller: tách lớp dữ liệu, giao diện và điều khiển | ………………..
+3 | BLL | Business Logic Layer — lớp xử lý nghiệp vụ (OrderBLL, ProductBLL, …) | ……………….
+4 | DAL | Data Access Layer — lớp truy cập dữ liệu qua Entity Framework Core | 
+5 | EF Core | Entity Framework Core — ORM ánh xạ lớp C# sang bảng SQL Server | 
+6 | ORM | Object Relational Mapping — ánh xạ đối tượng lập trình sang quan hệ CSDL | 
+7 | SQL Server | Hệ quản trị cơ sở dữ liệu quan hệ lưu trữ dữ liệu hệ thống | 
+8 | LocalDB | SQL Server Express LocalDB — môi trường phát triển và demo | 
+9 | CSDL | Cơ sở dữ liệu — tập hợp bảng, khóa và quan hệ dữ liệu | 
+10 | ERD | Entity Relationship Diagram — sơ đồ thực thể – quan hệ (Chương 3) | 
+11 | UML | Unified Modeling Language — ngôn ngữ mô hình hóa (use case, lớp, tuần tự…) | 
+12 | UC | Use Case — trường hợp sử dụng (UC-01 … UC-34) | 
+13 | FR | Functional Requirement — yêu cầu chức năng (FR-01 … FR-38) | 
+14 | TMĐT | Thương mại điện tử — mua bán trực tuyến qua website | 
+15 | COD | Cash On Delivery — thanh toán khi nhận hàng (tiền mặt) | 
+16 | CMS | Content Management System — quản trị banner, tin tức, FAQ trên Admin | 
+17 | SKU | Stock Keeping Unit — mã định danh/biến thể sản phẩm | 
+18 | API | Application Programming Interface — giao diện lập trình (ví dụ SearchSuggest) | 
+19 | AJAX | Asynchronous JavaScript and XML — cập nhật dữ liệu không tải lại trang | 
+20 | HTML | HyperText Markup Language — ngôn ngữ đánh dấu cấu trúc trang web | 
+21 | CSS | Cascading Style Sheets — định dạng giao diện (Bootstrap 5, site.css) | 
+22 | JS | JavaScript — xử lý tương tác phía trình duyệt (cps-storefront.js) | 
+23 | Razor | View Engine của ASP.NET Core — file giao diện .cshtml | 
+24 | DI | Dependency Injection — đăng ký DbContext, BLL/DAL trong Program.cs | 
+25 | BCrypt | Thuật toán băm mật khẩu một chiều cho bảng TaiKhoan | 
+26 | URL | Uniform Resource Locator — địa chỉ tài nguyên trên web | 
+27 | HTTP/HTTPS | Giao thức truyền siêu văn bản (bảo mật SSL/TLS) | 
+28 | UI | User Interface — giao diện người dùng | 
+29 | UX | User Experience — trải nghiệm người dùng khi thao tác website | 
+30 | FAQ | Frequently Asked Questions — câu hỏi thường gặp | 
+31 | RAM | Random Access Memory — dung lượng bộ nhớ tạm (thuộc tính sản phẩm) | 
+32 | ROM | Read Only Memory — dung lượng bộ nhớ trong (thuộc tính sản phẩm) | 
+33 | QR | Quick Response — mã QR trong màn hình thanh toán mô phỏng | 
+34 | VNPay | Cổng thanh toán trực tuyến Việt Nam (định hướng tích hợp tương lai) | 
+35 | MoMo | Ví điện tử / cổng thanh toán (định hướng tích hợp tương lai) | 
+36 | SSMS | SQL Server Management Studio — công cụ quản trị CSDL | 
+37 | CRUD | Create, Read, Update, Delete — thao tác cơ bản trên dữ liệu | 
+38 | PK | Primary Key — khóa chính định danh bản ghi | 
+39 | FK | Foreign Key — khóa ngoại liên kết giữa các bảng | 

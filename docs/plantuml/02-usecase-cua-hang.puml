@@ -1,0 +1,83 @@
+@startuml PhoneStore_UseCase_CuaHang
+' Use case chi tiết — Cửa hàng trực tuyến
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+title Use case — Cửa hàng trực tuyến (UC-01 … UC-16)
+
+left to right direction
+
+actor "Khách vãng lai" as Guest
+actor "Khách hàng" as Customer
+
+rectangle "PhoneStore — Cửa hàng" {
+
+  together {
+    usecase "UC-01\nDuyệt trang chủ\n(banner, flash sale)" as UC01
+    usecase "UC-02\nTra cứu & lọc SP\n+ tìm gợi ý" as UC02
+    usecase "UC-03\nChi tiết SP\n& biến thể" as UC03
+    usecase "UC-04\nTrang khuyến mãi" as UC04
+  }
+
+  together {
+    usecase "UC-05\nĐăng ký" as UC05
+    usecase "UC-06\nĐăng nhập\nĐăng xuất" as UC06
+    usecase "UC-07\nĐổi mật khẩu" as UC07
+  }
+
+  together {
+    usecase "UC-08\nQuản lý giỏ hàng" as UC08
+    usecase "UC-09\nCheckout\n(đặt hàng)" as UC09
+    usecase "UC-10\nThanh toán online\n(mô phỏng)" as UC10
+    usecase "UC-11\nĐơn của tôi\n(hủy đơn)" as UC11
+  }
+
+  together {
+    usecase "UC-12\nĐánh giá SP" as UC12
+    usecase "UC-13\nForm liên hệ" as UC13
+    usecase "UC-14\nThu cũ đổi mới" as UC14
+    usecase "UC-15\nChính sách\nTin tức\nChi nhánh" as UC15
+    usecase "UC-16\nXác minh\nHS/SV/GV" as UC16
+  }
+}
+
+Guest --> UC01
+Guest --> UC02
+Guest --> UC03
+Guest --> UC04
+Guest --> UC05
+Guest --> UC06
+Guest --> UC13
+Guest --> UC15
+
+Customer --> UC01
+Customer --> UC02
+Customer --> UC03
+Customer --> UC04
+Customer --> UC06
+Customer --> UC07
+Customer --> UC08
+Customer --> UC09
+Customer --> UC11
+Customer --> UC12
+Customer --> UC13
+Customer --> UC14
+Customer --> UC15
+Customer --> UC16
+
+UC09 ..> UC10 : <<include>>
+
+usecase "Tìm kiếm gợi ý\n(SearchSuggest)" as UC02a
+UC02a .> UC02 : <<extend>>
+
+UC08 .> UC06 : <<extend>>\n(cần đăng nhập)
+UC09 .> UC06 : <<extend>>
+UC11 .> UC06 : <<extend>>
+UC12 .> UC06 : <<extend>>
+UC14 .> UC06 : <<extend>>
+UC16 .> UC06 : <<extend>>
+UC07 .> UC06 : <<extend>>
+
+@enduml

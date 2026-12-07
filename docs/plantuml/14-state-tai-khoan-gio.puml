@@ -1,0 +1,35 @@
+@startuml PhoneStore_State_Phu
+' Biểu đồ trạng thái bổ sung — Tài khoản & phiên Checkout online
+
+skinparam shadowing false
+
+title Biểu đồ trạng thái bổ sung — Tài khoản & Checkout online
+
+' --- Tai khoan ---
+state "TaiKhoan.TrangThai (bool)" as TK {
+  state "Hoạt động (true)" as TK_ON
+  state "Khóa (false)" as TK_OFF
+  [*] --> TK_ON : Đăng ký / tạo NV
+  TK_ON --> TK_OFF : Admin UserToggle
+  TK_OFF --> TK_ON : Admin mở khóa
+  TK_OFF : Không đăng nhập được
+}
+
+' --- Pending checkout ---
+state "Phiên Checkout online" as PC {
+  state "Giỏ hàng" as G
+  state "PendingCheckout\n(Session)" as P
+  state "Đơn đã tạo" as D
+  [*] --> G
+  G --> P : Chọn BankTransfer/EWallet\n+ submit Checkout
+  P --> D : ConfirmOnlinePayment\n→ CreateOrder
+  P --> G : CancelOnlinePayment
+  D --> [*]
+}
+
+note right of P
+  Chưa có DonHang trong DB
+  cho đến khi xác nhận TT
+end note
+
+@enduml

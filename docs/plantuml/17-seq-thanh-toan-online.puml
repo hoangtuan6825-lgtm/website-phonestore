@@ -1,0 +1,52 @@
+@startuml PhoneStore_Seq_ThanhToanOnline
+' Biểu đồ tuần tự — Thanh toán online (mô phỏng)
+
+skinparam shadowing false
+
+title Biểu đồ tuần tự — Thanh toán online / ví (UC-10)
+
+actor "Khách hàng" as KH
+participant "OrderController" as OC
+participant "CartBLL" as CBLL
+participant "VoucherBLL" as VBLL
+participant "Session" as Sess
+participant "PaymentQrDemo" as QR
+participant "OrderBLL" as OBLL
+participant "OrderDAL" as ODAL
+database "SQL Server" as DB
+
+KH -> OC : POST Checkout\n(PTTT=BankTransfer/EWallet)
+OC -> OC : Validate form + tính phí ship
+OC -> Sess : Set PendingCheckoutJson\n(HoTen, ship, PTTT, MaGG, PaymentRef)
+OC --> KH : Redirect PaymentSimulation
+
+KH -> OC : GET PaymentSimulation
+OC -> Sess : Read PendingCheckout
+OC -> CBLL : GetCartByUser(MaKH)
+OC -> VBLL : PreviewDiscount (nếu có)
+OC -> QR : BuildPayload + ToQrServerImageUrl
+QR --> OC : QrImageUrl
+OC --> KH : View QR + tổng tiền
+
+alt Khách hủy
+  KH -> OC : CancelOnlinePayment
+  OC -> Sess : Remove PendingCheckout
+  OC --> KH : Redirect Checkout
+else Xác nhận đã thanh toán
+  KH -> OC : POST ConfirmOnlinePayment
+  OC -> Sess : Read PendingCheckout
+  OC -> CBLL : GetCartByUser
+  OC -> OBLL : CreateOrder(...)
+  OBLL -> ODAL : transaction tạo đơn + trừ kho
+  ODAL -> DB : INSERT DonHang, ChiTiet, UPDATE kho
+  DB --> ODAL : MaDH
+  OC -> Sess : Clear PendingCheckout
+  OC --> KH : Redirect OrderConfirmed
+end
+
+note over KH, DB
+  Chưa gọi cổng VNPay/MoMo thật —
+  xác nhận thanh toán là mô phỏng demo.
+end note
+
+@enduml

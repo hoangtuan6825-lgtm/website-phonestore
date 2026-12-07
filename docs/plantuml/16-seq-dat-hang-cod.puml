@@ -1,0 +1,62 @@
+@startuml PhoneStore_Seq_DatHangCOD
+' Biểu đồ tuần tự — Thêm giỏ & đặt hàng COD
+
+skinparam shadowing false
+
+title Biểu đồ tuần tự — Đặt hàng COD (UC-08, UC-09)
+
+actor "Khách hàng" as KH
+participant "ProductController\n/CartController" as Web
+participant "CartBLL" as CBLL
+participant "OrderController" as OC
+participant "OrderBLL" as OBLL
+participant "VoucherBLL" as VBLL
+participant "OrderDAL" as ODAL
+database "SQL Server" as DB
+participant "Session" as Sess
+
+== Thêm vào giỏ ==
+KH -> Web : POST /Cart/Add(MaSP, qty)
+Web -> Sess : Đọc MaKH
+Web -> CBLL : AddToCart(MaKH, MaSP, qty)
+CBLL -> DB : Kiểm tra SP HienThi, SoLuong
+CBLL -> DB : INSERT/UPDATE GioHang
+DB --> CBLL : OK
+CBLL --> Web : OK
+Web --> KH : Redirect /Cart + thông báo
+
+== Checkout ==
+KH -> OC : GET /Order/Checkout
+OC -> Sess : MaKH
+OC -> CBLL : GetCartByUser(MaKH)
+CBLL -> DB : SELECT GioHang + SanPham
+DB --> CBLL : danh sách
+OC --> KH : Form Checkout (prefill địa chỉ)
+
+KH -> OC : POST Checkout\n(PTTT=COD, ship, voucher?)
+OC -> CBLL : GetCartByUser(MaKH)
+OC -> OC : ComputeShippingFee(tamTinh, zone)
+opt Có mã giảm giá
+  OC -> VBLL : PreviewDiscount(maCode, tamTinh)
+  VBLL -> DB : Validate MaGiamGia
+  DB --> VBLL : discount
+end
+
+OC -> OBLL : CreateOrder(MaKH, thông tin, COD, phi, maGG)
+OBLL -> ODAL : CreateOrder (transaction)
+activate ODAL
+ODAL -> DB : BEGIN TRANSACTION
+ODAL -> DB : INSERT DonHang\n(TrangThai=Chờ xác nhận)
+ODAL -> DB : INSERT ChiTietDonHang
+ODAL -> DB : UPDATE SanPham.SoLuong (-)
+ODAL -> DB : Xóa GioHang khách
+opt Có voucher
+  ODAL -> DB : UPDATE SoLanDaDung MaGiamGia
+end
+ODAL -> DB : COMMIT
+deactivate ODAL
+ODAL --> OBLL : MaDH
+OBLL --> OC : id
+OC --> KH : Redirect OrderConfirmed(id)
+
+@enduml

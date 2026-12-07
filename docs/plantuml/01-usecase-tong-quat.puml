@@ -1,0 +1,152 @@
+@startuml PhoneStore_UseCase_TongQuat
+' Biểu đồ Use case tổng quát — PhoneStore
+' Render: java -jar plantuml.jar -tpng 01-usecase-tong-quat.puml
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #FFF8F8
+  BorderColor #D70018
+}
+skinparam rectangle {
+  BorderColor #333333
+  FontStyle bold
+}
+
+title Biểu đồ Use case tổng quát\nHệ thống website PhoneStore
+
+left to right direction
+
+actor "Khách\nvãng lai" as A1 #LightBlue
+actor "Khách hàng" as A2 #LightBlue
+actor "Nhân viên" as A3 #LightGreen
+actor "Quản trị viên" as A4 #Gold
+actor "Hệ thống" as A5 #LightGray
+
+rectangle "HỆ THỐNG PHONESTORE" {
+
+  package "Cửa hàng trực tuyến" #FEFEFE {
+
+    usecase "UC-01\nDuyệt trang chủ" as UC01
+    usecase "UC-02\nTra cứu SP" as UC02
+    usecase "UC-03\nChi tiết SP" as UC03
+    usecase "UC-04\nSP khuyến mãi" as UC04
+    usecase "UC-05\nĐăng ký" as UC05
+    usecase "UC-06\nĐăng nhập" as UC06
+    usecase "UC-07\nĐổi mật khẩu" as UC07
+    usecase "UC-08\nGiỏ hàng" as UC08
+    usecase "UC-09\nĐặt hàng" as UC09
+    usecase "UC-10\nTT online (demo)" as UC10
+    usecase "UC-11\nTheo dõi/hủy đơn" as UC11
+    usecase "UC-12\nĐánh giá SP" as UC12
+    usecase "UC-13\nLiên hệ" as UC13
+    usecase "UC-14\nThu cũ" as UC14
+    usecase "UC-15\nTin tức & chính sách" as UC15
+    usecase "UC-16\nƯu đãi HS/SV/GV" as UC16
+  }
+
+  package "Quản trị" #F5F5F5 {
+
+    usecase "UC-17\nDashboard" as UC17
+    usecase "UC-18\nBáo cáo DT" as UC18
+    usecase "UC-19\nQL sản phẩm" as UC19
+    usecase "UC-20\nQL biến thể" as UC20
+    usecase "UC-21\nQL danh mục/hãng" as UC21
+    usecase "UC-22\nQL đơn hàng" as UC22
+    usecase "UC-23\nĐơn tại quầy" as UC23
+    usecase "UC-24\nQL voucher" as UC24
+    usecase "UC-25\nQL tài khoản" as UC25
+    usecase "UC-26\nCấu hình HT" as UC26
+    usecase "UC-27\nMedia" as UC27
+    usecase "UC-28\nChi nhánh" as UC28
+    usecase "UC-29\nBanner" as UC29
+    usecase "UC-30\nFAQ" as UC30
+    usecase "UC-31\nHộp thư LH" as UC31
+    usecase "UC-32\nTin tức CMS" as UC32
+    usecase "UC-33\nDuyệt thu cũ" as UC33
+  }
+
+  package "Hệ thống" #EEEEEE {
+    usecase "UC-34\nMigration/Seed\nBảo trì" as UC34
+  }
+}
+
+' --- Actor links (cửa hàng) ---
+A1 --> UC01
+A1 --> UC02
+A1 --> UC03
+A1 --> UC04
+A1 --> UC05
+A1 --> UC06
+A1 --> UC13
+A1 --> UC15
+
+A2 --> UC01
+A2 --> UC02
+A2 --> UC03
+A2 --> UC04
+A2 --> UC06
+A2 --> UC07
+A2 --> UC08
+A2 --> UC09
+A2 --> UC11
+A2 --> UC12
+A2 --> UC13
+A2 --> UC14
+A2 --> UC15
+A2 --> UC16
+
+' --- Admin / Staff ---
+A3 --> UC06
+A3 --> UC17
+A3 --> UC19
+A3 --> UC20
+A3 --> UC22
+A3 --> UC23
+A3 --> UC33
+
+A4 --> UC06
+A4 --> UC17
+A4 --> UC18
+A4 --> UC19
+A4 --> UC20
+A4 --> UC21
+A4 --> UC22
+A4 --> UC23
+A4 --> UC24
+A4 --> UC25
+A4 --> UC26
+A4 --> UC27
+A4 --> UC28
+A4 --> UC29
+A4 --> UC30
+A4 --> UC31
+A4 --> UC32
+A4 --> UC33
+
+A5 --> UC34
+A4 --> UC34
+
+' --- Include / Extend ---
+UC09 ..> UC10 : <<include>>\n(PTTT online)
+UC19 ..> UC20 : <<include>>
+UC08 .> UC06 : <<extend>>
+UC09 .> UC06 : <<extend>>
+UC11 .> UC06 : <<extend>>
+UC12 .> UC06 : <<extend>>
+UC14 .> UC06 : <<extend>>
+UC16 .> UC06 : <<extend>>
+
+note right of UC10
+  Mô phỏng QR/chuyển khoản
+  (chưa tích hợp VNPay thật)
+end note
+
+note bottom of A3
+  Staff: chỉ QL SP
+  danh mục Điện thoại
+end note
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml PhoneStore_State_CMS
+' Biểu đồ trạng thái — Tin liên hệ, Banner, Bài viết
+
+skinparam shadowing false
+
+title Biểu đồ trạng thái — CMS (Liên hệ, Banner, Bài viết)
+
+state "TinNhanLienHe" as TN {
+  state "Chưa đọc" as TN1
+  state "Đang xử lý" as TN2
+  state "Đã xử lý" as TN3
+  [*] --> TN1 : Form Contact
+  TN1 --> TN2 : Admin đọc
+  TN2 --> TN3 : Xử lý xong
+  TN3 --> [*]
+}
+
+state "BannerQC" as BN {
+  state "Nháp" as BN1
+  state "Đang chạy" as BN2
+  state "Tắt" as BN3
+  [*] --> BN1
+  BN1 --> BN2 : Admin publish\n+ có ảnh + trong ngày
+  BN2 --> BN3 : Tắt thủ công
+  BN1 --> BN3
+  BN2 --> BN1 : Chuyển nháp
+}
+
+state "BaiViet" as BV {
+  state "Nháp" as BV1
+  state "Đăng" as BV2
+  [*] --> BV1
+  BV1 --> BV2 : Xuất bản\n(NgayXuatBanUtc)
+  BV2 --> BV1 : Chuyển nháp
+}
+
+note bottom of BN2
+  Hiển thị storefront khi:
+  ViTri = HOME_TOP | HOME_SUB | CATEGORY
+  và trong [TuNgay, DenNgay]
+end note
+
+@enduml

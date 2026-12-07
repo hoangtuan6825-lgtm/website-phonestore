@@ -1,0 +1,47 @@
+@startuml PhoneStore_Activity_DangNhap
+' Luồng hoạt động — Đăng nhập / phân quyền
+
+skinparam shadowing false
+
+title Biểu đồ hoạt động — Đăng nhập (UC-06)
+
+start
+:Nhập username, password;
+:Submit form Login;
+
+if (Username tồn tại?) then (không)
+  :Thông báo sai tài khoản/MK;
+  stop
+else (có)
+endif
+
+if (TrangThai tài khoản?) then (khóa)
+  :Từ chối đăng nhập;
+  stop
+else (hoạt động)
+endif
+
+if (BCrypt.Verify mật khẩu?) then (sai)
+  :Thông báo lỗi;
+  stop
+else (đúng)
+endif
+
+:Ghi Session\n(MaTK, Role, Username);
+
+if (Role?) then (Customer)
+  :Ghi MaKH;
+  if (returnUrl?) then (có)
+    :Redirect returnUrl;
+  else (không)
+    :Về trang chủ;
+  endif
+elseif (Staff) then
+  :Redirect Admin Dashboard;
+elseif (Admin) then
+  :Redirect Admin Dashboard;
+endif
+
+stop
+
+@enduml

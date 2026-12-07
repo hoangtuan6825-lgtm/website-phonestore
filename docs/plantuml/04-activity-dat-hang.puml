@@ -1,0 +1,60 @@
+@startuml PhoneStore_Activity_DatHang
+' Luồng hoạt động — Đặt hàng (Checkout)
+
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #FFF8F8
+  BorderColor #D70018
+}
+
+title Biểu đồ hoạt động — Đặt hàng (UC-08, UC-09, UC-10)
+
+|Khách hàng|
+start
+:Đăng nhập;
+if (Giỏ hàng trống?) then (có)
+  :Thêm sản phẩm vào giỏ;
+else (không)
+endif
+:Mở trang Checkout;
+:Nhập họ tên, SĐT, địa chỉ;
+:Chọn khu vực giao hàng\n(Nội thành / Toàn quốc);
+:Nhập mã giảm giá (tùy chọn);
+:Chọn phương thức thanh toán;
+
+|Hệ thống|
+:Tính tạm tính hàng;
+:Tính phí vận chuyển;
+:Kiểm tra voucher;
+if (Dữ liệu hợp lệ?) then (không)
+  :Hiển thị lỗi;
+  stop
+else (có)
+endif
+
+if (PTTT?) then (COD)
+  :Tạo DonHang\n(Chờ xác nhận);
+  :Trừ tồn kho;
+  |Khách hàng|
+  :Xem trang OrderConfirmed;
+  stop
+else (Chuyển khoản / Ví)
+  :Lưu PendingCheckout\nvào Session;
+  |Khách hàng|
+  :Màn hình PaymentSimulation\n(QR demo);
+  if (Xác nhận thanh toán?) then (có)
+    |Hệ thống|
+    :Tạo DonHang;
+    :Trừ tồn kho;
+    :Xóa PendingCheckout;
+    |Khách hàng|
+    :OrderConfirmed;
+    stop
+  else (Hủy)
+    |Khách hàng|
+    :Quay lại Checkout;
+    stop
+  endif
+endif
+
+@enduml

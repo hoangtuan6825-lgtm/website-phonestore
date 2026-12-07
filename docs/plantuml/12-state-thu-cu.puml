@@ -1,0 +1,25 @@
+@startuml PhoneStore_State_ThuCu
+' Biểu đồ trạng thái — Thu cũ đổi mới
+
+skinparam shadowing false
+
+title Biểu đồ trạng thái — Yêu cầu thu cũ (YeuCauThuCu.TrangThai)
+
+[*] --> ChoXacNhan : Khách gửi form\nTradeIn\n+ GiaUocTinhTam
+
+state "Chờ xác nhận" as Cho
+state "Đã duyệt" as Duyet
+state "Từ chối" as TuChoi
+
+Cho --> Duyet : Staff/Admin\nTradeInApprove\n+ GiaThuXacNhan
+Cho --> TuChoi : Staff/Admin\nTradeInReject\n+ lý do
+
+Duyet --> [*]
+TuChoi --> [*]
+
+note right of Cho
+  HangMay: Apple/Samsung/Khác
+  TinhTrang: Tốt / TB / Kém
+end note
+
+@enduml

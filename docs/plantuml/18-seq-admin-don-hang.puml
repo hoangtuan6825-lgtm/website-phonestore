@@ -1,0 +1,42 @@
+@startuml PhoneStore_Seq_AdminDonHang
+' Biểu đồ tuần tự — Admin cập nhật trạng thái đơn
+
+skinparam shadowing false
+
+title Biểu đồ tuần tự — Quản lý đơn hàng (UC-22, UC-27)
+
+actor "Admin/Staff" as AD
+participant "AdminController" as ADC
+participant "OrderBLL" as OBLL
+participant "OrderDAL" as ODAL
+database "SQL Server" as DB
+
+AD -> ADC : GET /Admin/OrdersList?st=...
+ADC -> OBLL : GetAll / filter
+OBLL -> DB : SELECT DonHang
+DB --> ADC : danh sách
+ADC --> AD : View OrdersList
+
+AD -> ADC : GET OrderDetail(id)
+ADC -> DB : SELECT DonHang + ChiTiet + SP
+DB --> ADC : chi tiết
+ADC --> AD : View OrderDetail
+
+AD -> ADC : POST OrderStatus(id, status mới)
+ADC -> ADC : [StaffOrAdmin] filter
+ADC -> OBLL : UpdateOrderStatus(maDH, status)
+OBLL -> ODAL : UpdateStatus
+activate ODAL
+ODAL -> DB : SELECT DonHang + ChiTiet
+alt Chuyển sang «Đã hủy» từ Chờ/Đang giao
+  ODAL -> DB : Hoàn SoLuong SanPham
+  ODAL -> DB : Hoàn SoLanDaDung voucher
+end
+ODAL -> DB : UPDATE DonHang.TrangThai
+ODAL -> DB : COMMIT
+deactivate ODAL
+ODAL --> OBLL : OK
+OBLL --> ADC : OK
+ADC --> AD : Redirect OrderDetail\n+ TempData thành công
+
+@enduml

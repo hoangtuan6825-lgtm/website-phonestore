@@ -1,0 +1,37 @@
+@startuml PhoneStore_Activity_ThuCu
+' Luồng hoạt động — Thu cũ đổi mới
+
+skinparam shadowing false
+
+title Biểu đồ hoạt động — Thu cũ đổi mới (UC-14, UC-33)
+
+|Khách hàng|
+start
+:Đăng nhập;
+:Điền form TradeIn\n(model, hãng, tình trạng);
+:Gửi yêu cầu;
+
+|Hệ thống|
+:Tính GiaUocTinhTam;
+:Lưu YeuCauThuCu\n(Chờ xác nhận);
+:Thông báo đã tiếp nhận;
+
+|Nhân viên / Admin|
+:Mở TradeInManage;
+:Xem chi tiết yêu cầu;
+
+if (Quyết định?) then (Duyệt)
+  :Nhập giá thu xác nhận\n+ ghi chú;
+  |Hệ thống|
+  :Cập nhật Đã duyệt\nGiaThuXacNhan;
+else (Từ chối)
+  :Nhập lý do;
+  |Hệ thống|
+  :Cập nhật Từ chối;
+endif
+
+|Khách hàng|
+:Theo dõi trạng thái\n(trên website);
+stop
+
+@enduml

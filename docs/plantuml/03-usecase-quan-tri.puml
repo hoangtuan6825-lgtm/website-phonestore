@@ -1,0 +1,85 @@
+@startuml PhoneStore_UseCase_QuanTri
+' Use case chi tiết — Quản trị
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+title Use case — Quản trị (UC-17 … UC-33)
+
+left to right direction
+
+actor "Nhân viên" as Staff #LightGreen
+actor "Quản trị viên" as Admin #Gold
+
+rectangle "PhoneStore — Admin Panel" {
+
+  package "Tổng quan & báo cáo" {
+    usecase "UC-17\nDashboard" as UC17
+    usecase "UC-18\nBáo cáo doanh thu" as UC18
+  }
+
+  package "Hàng hóa" {
+    usecase "UC-19\nCRUD sản phẩm" as UC19
+    usecase "UC-20\nQL biến thể" as UC20
+    usecase "UC-21\nQL danh mục & hãng" as UC21
+  }
+
+  package "Đơn hàng & KM" {
+    usecase "UC-22\nQL đơn hàng\n(cập nhật TT)" as UC22
+    usecase "UC-23\nĐơn tại quầy" as UC23
+    usecase "UC-24\nQL mã giảm giá" as UC24
+    usecase "UC-33\nDuyệt thu cũ" as UC33
+  }
+
+  package "CMS & hệ thống" {
+    usecase "UC-25\nQL tài khoản" as UC25
+    usecase "UC-26\nCấu hình HT" as UC26
+    usecase "UC-27\nThư viện Media" as UC27
+    usecase "UC-28\nQL chi nhánh" as UC28
+    usecase "UC-29\nQL Banner" as UC29
+    usecase "UC-30\nQL FAQ" as UC30
+    usecase "UC-31\nHộp thư liên hệ" as UC31
+    usecase "UC-32\nQL tin tức" as UC32
+  }
+}
+
+Staff --> UC17
+Staff --> UC19
+Staff --> UC20
+Staff --> UC22
+Staff --> UC23
+Staff --> UC33
+
+Admin --> UC17
+Admin --> UC18
+Admin --> UC19
+Admin --> UC20
+Admin --> UC21
+Admin --> UC22
+Admin --> UC23
+Admin --> UC24
+Admin --> UC25
+Admin --> UC26
+Admin --> UC27
+Admin --> UC28
+Admin --> UC29
+Admin --> UC30
+Admin --> UC31
+Admin --> UC32
+Admin --> UC33
+
+UC19 ..> UC20 : <<include>>
+
+note right of Staff
+  **Staff** không được:
+  UC-18, UC-21, UC-24…UC-32
+  (chỉ Admin)
+end note
+
+note right of UC19
+  Staff chỉ sửa SP
+  danh mục **Điện thoại**
+end note
+
+@enduml
