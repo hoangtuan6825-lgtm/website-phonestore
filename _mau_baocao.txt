@@ -1,0 +1,122 @@
+
+left-1752600TRƯỜNG ĐẠI HỌC CÔNG NGHỆ ĐÔNG Á
+220218025272900KHOA CÔNG NGHỆ THÔNG TIN
+BÀI TẬP LỚN
+HỌC PHẦN: KIỂM THỬ PHẦN MỀM
+ MÃ ĐỀ THI: ....
+ KIỂM THỬ ….
+LỚP TÍN CHỈ: .... 
+ Giảng viên hướng dẫn: Th.S Lê Tuấn Anh
+Danh sách sinh viên thực hiện: Nhóm……
+TT
+Mã sinh viên
+Sinh viên thực hiện
+Lớp hành chính
+1
+Mã sv1
+Sinh viên 1
+……………….
+2
+Mã sv2
+Sinh viên 2
+………………..
+3
+Mã sv3
+Sinh viên 3
+……………….
+4
+Mã sv4
+Sinh viên 4
+………………..
+5
+Mã sv5
+Sinh viên 5
+……………….
+Bắc Ninh – 2026
+MỤC LỤC
+DANH MỤC CÁC TỪ VIẾT TẮT
+STT 
+Chữ viết tắt
+Giải thích
+DANH MỤC HÌNH ẢNH, BẢNG BIỂU VÀ SƠ ĐỒ
+Số hiệu
+Tên
+Trang
+LỜI MỞ ĐẦU
+CHƯƠNG 1: TỔNG QUAN BÀI TOÁN
+1.1 Giới thiệu đề tài
+Mục tiêu: Trình bày bài toán thực tế mà nhóm lựa chọn để kiểm thử phần mềm.
+Nội dung cụ thể:
+Nêu rõ tên đề tài, bối cảnh ứng dụng.
+Thu thập yêu cầu/đặc tả từ đầu bài được giao hoặc từ hệ thống thực tế.
+Mô tả bài toán cần giải quyết: hệ thống cần làm gì, cho ai sử dụng, giải quyết vấn đề gì.
+1.2 Đặc tả yêu cầu
+1.2.1 Các luồng nghiệp vụ chính
+Nội dung:
+Mô tả luồng nghiệp vụ từ đầu đến cuối (E2E): Người dùng tương tác với hệ thống như thế nào, dữ liệu đi qua những bước nào, và kết quả là gì.
+Có thể dùng sơ đồ (flowchart, activity diagram) để minh họa trực quan.
+1.2.2 Các màn hình chức năng chính
+Wireframe:
+Phác thảo giao diện các màn hình chức năng chính.
+Có thể sử dụng các công cụ như Balsamiq, Figma, hoặc vẽ tay.
+Mô tả các trường trên màn hình:
+Tên trường, kiểu dữ liệu (string, int, date,…), độ dài tối đa.
+Trạng thái: bắt buộc nhập hay không? Có default value không?
+Các điều kiện ràng buộc:
+Ràng buộc logic, ràng buộc dữ liệu (regex, điều kiện liên trường, phạm vi giá trị…).
+1.2.3 Các module chính của chương trình
+Input:
+Dữ liệu đầu vào cho module (từ người dùng, hệ thống, hoặc các module khác).
+Output:
+Dữ liệu đầu ra (hiển thị, lưu trữ, gửi đi nơi khác...).
+Mô tả chức năng:
+Nêu chức năng chính của từng module (ví dụ: Đăng nhập, Xử lý đơn hàng, Thống kê,…).
+Có thể mô tả theo dạng "Module A nhận Input X, xử lý Y, trả về Output Z".
+CHƯƠNG 2: PHÂN TÍCH VÀ THIẾT KẾ TEST
+2.1 Unit Test Case
+2.1.1 Phương pháp, kỹ thuật
+Nêu rõ bạn áp dụng kỹ thuật nào: Equivalence Partitioning, Boundary Value Analysis, Statement Coverage, v.v.
+2.1.2 Danh sách các test case
+Tạo bảng test case: gồm tên, mô tả, dữ liệu đầu vào, bước thực hiện, kết quả mong đợi.
+2.2 Integration Test Case
+2.2.1 Phương pháp, kỹ thuật
+Trình bày kỹ thuật kiểm thử tích hợp: Top-down, Bottom-up, Big Bang, Incremental,…
+2.2.2 Danh sách các test case
+Tập trung kiểm thử giao tiếp giữa các module.
+Ghi rõ các module được tích hợp, dữ liệu truyền giữa chúng, các điều kiện và kết quả mong đợi.
+2.3 System Test Case
+2.3.1 Phương pháp, kỹ thuật
+Nêu cách kiểm thử tổng thể dựa trên yêu cầu hệ thống: kiểm thử chức năng, phi chức năng, hiệu năng, bảo mật,…
+2.3.2 Danh sách các test case
+Kiểm thử hệ thống như người dùng cuối: bao trùm toàn bộ hệ thống, gồm các trường hợp đặc biệt.
+CHƯƠNG 3: THỰC THI TEST VÀ BÁO CÁO KẾT QUẢ TEST
+3.1 Kết quả thực hiện Integration Test
+Trình kết quả thực tế khi chạy các test case tích hợp.
+Danh sách lỗi (nếu có): mô tả lỗi, bước tái hiện, mức độ nghiêm trọng (Severity), trạng thái lỗi.
+3.2 Kết quả thực hiện System Test
+Như mục trên, nhưng ở cấp độ hệ thống.
+Có thể dùng bảng tổng hợp các test case đạt/không đạt.
+CHƯƠNG 4: AUTOMATION TEST
+4.1 Công cụ sử dụng
+Nêu tên và lý do chọn công cụ: ví dụ Selenium, JMeter, JUnit, Postman (cho API),...
+Cấu hình, môi trường test, ngôn ngữ lập trình kèm theo.
+4.2 Kết quả đạt được
+Mô tả kịch bản test đã được tự động hóa.
+Đưa vào ảnh chụp kết quả, log chạy, tỷ lệ test case tự động, thời gian thực thi.
+So sánh hiệu quả test manual và test automation (nếu có).
+ 
+KẾT LUẬN
+1. Những nội dung đã đạt được
+2. Hạn chế
+3. Hướng phát triển
+PHỤ LỤC
+DANH MỤC TÀI LIỆU THAM KHẢO 
+(Viết theo mẫu dưới đây)
+Sách:
+[1] Calfee, R. C., &amp; Valencia, R. R. (1991). APA guide to preparing manuscripts for journal publication. Washington, DC: American Psychological Association.
+[2] Đinh Văn Đức (2001). Ngữ pháp tiếng Việt – Từ loại. Hà Nội: Nxb Đại học Quốc gia Hà Nội.
+[3] Nguyễn Thiện Giáp (2008). Giáo trình Ngôn ngữ học. Hà Nội: Nxb Đại học Quốc gia Hà Nội.
+[4]....
+Tài liệu truy cập trên mạng:
+[5]An Ngọc (2013). Nghề biên - phiên dịch thiếu chuẩn mực nghề nghiệp, truy cập ngày 12/11/2023 từ trang web http://www.vietnamplus.vn/nghe-bienphien-dich-thieu-chuan-muc-nghe-nghiep/234990.vnp.
+[6] Čepon, S. (2005). Business English in practical terms. Retrieved December 1, 2015 from http://espeap.junis.ni.ac.rs/index.php/espeap/article/view/165/100
