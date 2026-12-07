@@ -1,0 +1,26 @@
+@model List<FaqMuc>
+@if (Model == null || Model.Count == 0)
+{
+    return;
+}
+
+<h2 class="h5 fw-bold mt-5 mb-3">Câu hỏi thường gặp</h2>
+<div class="accordion shadow-sm rounded-3 overflow-hidden border" id="supportFaqAccordion">
+    @{ var idx = 0; }
+    @foreach (var f in Model)
+    {
+        idx++;
+        var headingId = "supportFaqH" + f.MaFAQ;
+        var collapseId = "supportFaqC" + f.MaFAQ;
+        <div class="accordion-item border-0 border-bottom">
+            <h3 class="accordion-header" id="@headingId">
+                <button class="accordion-button @(idx == 1 ? "" : "collapsed") small fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId" aria-expanded="@(idx == 1 ? "true" : "false")" aria-controls="@collapseId">
+                    @f.CauHoi
+                </button>
+            </h3>
+            <div id="@collapseId" class="accordion-collapse collapse @(idx == 1 ? "show" : "")" aria-labelledby="@headingId" data-bs-parent="#supportFaqAccordion">
+                <div class="accordion-body small text-secondary">@f.TraLoi</div>
+            </div>
+        </div>
+    }
+</div>

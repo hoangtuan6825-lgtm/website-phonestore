@@ -1,0 +1,45 @@
+@model PaymentResultViewModel
+@{
+    ViewData["Title"] = Model.Success ? "Thanh toán thành công" : "Thanh toán chưa hoàn tất";
+    var order = Model.Order;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        @if (Model.Success && order != null)
+        {
+            var unpaid = OrderWorkflow.IsUnpaidGateway(order.TrangThai);
+            ViewBag.PaymentHint = CheckoutShipping.Payments.ConfirmedHint(order.PhuongThucThanhToan, unpaid);
+
+            <partial name="_OrderThankYouDetails" model="order" />
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+                <a class="btn btn-primary" asp-controller="Order" asp-action="MyOrderDetail" asp-route-id="@order.MaDH">Xem đơn hàng</a>
+                <a class="btn btn-outline-secondary" asp-controller="Order" asp-action="MyOrders">Đơn của tôi</a>
+                <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+            </div>
+        }
+        else
+        {
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-5 px-4">
+                    <div class="display-6 mb-3 @(Model.Success ? "text-success" : "text-warning")">@(Model.Success ? "✓" : "!")</div>
+                    <h1 class="h4 fw-bold mb-2">@(Model.Success ? "Đã nhận thanh toán" : "Chưa ghi nhận thanh toán")</h1>
+                    @if (Model.MaDh is int ma)
+                    {
+                        <p class="text-muted">Mã đơn: <strong class="text-dark">#@ma</strong></p>
+                    }
+                    <p class="small text-secondary mb-4">@Model.Message</p>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                        @if (Model.MaDh is int id)
+                        {
+                            <a class="btn btn-primary" asp-controller="Order" asp-action="MyOrderDetail" asp-route-id="@id">Xem đơn hàng</a>
+                        }
+                        <a class="btn btn-outline-secondary" asp-controller="Order" asp-action="MyOrders">Đơn của tôi</a>
+                        <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

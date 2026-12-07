@@ -1,0 +1,99 @@
+@model PaymentSimulationViewModel
+@{
+    ViewData["Title"] = "Thanh toán online";
+}
+
+<nav aria-label="Tiến trình đặt hàng" class="checkout-steps mb-4">
+    <ol class="list-unstyled d-flex flex-wrap gap-3 gap-md-4 mb-0 small fw-semibold text-muted align-items-center">
+        <li><a asp-controller="Cart" asp-action="Index" class="text-decoration-none text-muted">① Giỏ hàng</a></li>
+        <li><a asp-action="Checkout" class="text-decoration-none text-muted">② Thông tin</a></li>
+        <li class="text-primary fw-bold">③ Quét QR &amp; xác nhận</li>
+        <li>④ Hoàn tất</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-bold py-3">
+                Quét mã QR để thanh toán
+            </div>
+            <div class="card-body text-center">
+                <p class="text-muted small mb-3">
+                    @CheckoutShipping.Payments.Label(Model.Pending.PaymentMethod)<br />
+                    Quét mã VietQR Techcombank bên dưới, rồi bấm <strong>Xác nhận đã thanh toán</strong> để hoàn tất đặt hàng.
+                </p>
+                <div class="d-inline-block p-3 bg-white border rounded-3 shadow-sm mb-3">
+                    <img src="@Model.QrImageUrl" width="280" height="280" class="img-fluid d-block mx-auto" alt="Mã QR VietQR Techcombank" />
+                </div>
+                <div class="small text-start bg-light border rounded p-3 mb-0">
+                    <div class="mb-1"><strong>Ngân hàng:</strong> @PaymentQrDemo.BankName</div>
+                    <div class="mb-1"><strong>Chủ TK:</strong> @PaymentQrDemo.AccountHolder</div>
+                    <div class="mb-1"><strong>Số TK:</strong> <code>@PaymentQrDemo.AccountNumber</code></div>
+                    <div class="mb-0 font-monospace" style="white-space:pre-wrap; font-size:0.8rem;">@Model.QrPayloadText</div>
+                </div>
+                <p class="small text-muted mt-3 mb-0">Chỉ thanh toán đúng số tiền và nội dung hiển thị trên đơn của bạn.</p>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <form asp-action="ConfirmOnlinePayment" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-success btn-lg px-4">Xác nhận đã thanh toán</button>
+            </form>
+            <form asp-action="CancelOnlinePayment" method="post" class="d-inline" onsubmit="return confirm('Huỷ thanh toán online và quay lại chọn phương thức khác?');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-secondary btn-lg">Huỷ / Quay lại</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm checkout-summary-card sticky-lg-top">
+            <div class="card-header bg-white fw-bold py-3">Sản phẩm trong đơn</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width:72px"></th>
+                                <th>Sản phẩm</th>
+                                <th class="text-center">SL</th>
+                                <th class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var line in Model.CartLines)
+                            {
+                                var sp = line.SanPham!;
+                                var lineTotal = sp.Gia * line.SoLuong;
+                                <tr>
+                                    <td>
+                                        <img src="@(string.IsNullOrEmpty(sp.HinhAnh) ? "/images/products/product-general.png" : sp.HinhAnh)" alt="" width="56" height="56" class="rounded border bg-white object-fit-contain p-1" loading="lazy" />
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold small">@sp.TenSP</div>
+                                        <div class="text-muted small">@sp.Gia.ToString("N0") đ / SP</div>
+                                    </td>
+                                    <td class="text-center">@line.SoLuong</td>
+                                    <td class="text-end fw-bold text-nowrap">@lineTotal.ToString("N0") đ</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top bg-light">
+                    <div class="d-flex justify-content-between mb-2"><span>Tạm tính</span><span>@Model.TamTinhHang.ToString("N0") đ</span></div>
+                    @if (Model.TienGiamGia > 0)
+                    {
+                        <div class="d-flex justify-content-between mb-2 text-success"><span>Giảm giá</span><span>−@Model.TienGiamGia.ToString("N0") đ</span></div>
+                    }
+                    <div class="d-flex justify-content-between mb-2"><span>Phí vận chuyển</span><span>@(Model.PhiVanChuyen == 0 ? "Miễn phí" : Model.PhiVanChuyen.ToString("N0") + " đ")</span></div>
+                    <hr class="my-2" />
+                    <div class="d-flex justify-content-between"><span class="fw-bold">Tổng thanh toán</span><span class="h5 mb-0 text-danger">@Model.TongThanhToan.ToString("N0") đ</span></div>
+                    <p class="small text-muted mt-2 mb-0">Mã giao dịch tham chiếu: <code>@Model.Pending.PaymentReference:N</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

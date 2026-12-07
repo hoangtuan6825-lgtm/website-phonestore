@@ -1,0 +1,355 @@
+@model AdminDashboardViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var pieLabels = new List<string>();
+    var pieValues = new List<double>();
+    if (Model.IsAdmin && Model.MonthlyRevenue.Count > 0)
+    {
+        foreach (var r in Model.MonthlyRevenue.Take(8))
+        {
+            pieLabels.Add($"Tháng {r.PeriodLabel}");
+            pieValues.Add((double)r.DoanhThu);
+        }
+    }
+    else
+    {
+        pieLabels.Add("Chờ xử lý");
+        pieLabels.Add("Đang giao");
+        pieLabels.Add("Hoàn thành");
+        pieValues.Add((double)Model.DonCho);
+        pieValues.Add((double)Model.DonDangGiao);
+        pieValues.Add((double)Model.DonHoanThanh);
+    }
+
+    var pieTotal = pieValues.Sum();
+    var pieUnit = Model.IsAdmin && Model.MonthlyRevenue.Count > 0 ? "money" : "count";
+    var piePayload = JsonSerializer.Serialize(new { labels = pieLabels, values = pieValues, unit = pieUnit });
+}
+
+<div class="admin-page">
+    <div class="admin-page-header mb-4">
+        <div>
+            <h1 class="admin-pro-page-title mb-1">Tổng quan</h1>
+            <p class="text-muted mb-0 small">
+                @(Model.IsAdmin ? "KPI và biểu đồ đầy đủ — Admin chỉnh toàn hệ thống." : "Nhân viên bán máy: đơn hàng, thu cũ đổi mới và sản phẩm danh mục Điện thoại.")
+            </p>
+        </div>
+    </div>
+
+    <section id="sec-overview" class="admin-section">
+        <div class="row g-3 mb-4 admin-overview-kpis">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="admin-stat-card admin-stat-warn h-100">
+                    <span class="admin-stat-label">Đơn chờ xử lý</span>
+                    <span class="admin-stat-value">@Model.DonCho</span>
+                    <span class="small text-muted d-block mt-2 mb-0">«Chờ xác nhận»</span>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="admin-stat-card admin-stat-accent h-100">
+                    <span class="admin-stat-label">Đơn đang giao</span>
+                    <span class="admin-stat-value">@Model.DonDangGiao</span>
+                    <span class="small text-muted d-block mt-2 mb-0">Đang vận chuyển</span>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="admin-stat-card admin-stat-ok h-100">
+                    <span class="admin-stat-label">Đơn hoàn thành</span>
+                    <span class="admin-stat-value">@Model.DonHoanThanh</span>
+                    <span class="small text-muted d-block mt-2 mb-0">Đã giao / đã thanh toán</span>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                @if (Model.IsAdmin)
+                {
+                    <div class="admin-stat-card admin-stat-primary h-100">
+                        <span class="admin-stat-label">Doanh thu tháng @DateTime.UtcNow.Month/@DateTime.UtcNow.Year</span>
+                        <span class="admin-stat-value admin-stat-money">@Model.TongDoanhThuThang.ToString("N0") đ</span>
+                        <span class="small text-muted d-block mt-2 mb-0">Đơn Hoàn thành trong tháng</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="admin-stat-card admin-stat-primary h-100">
+                        <span class="admin-stat-label">Thu cũ chờ xử lý</span>
+                        <span class="admin-stat-value">@Model.ThuCuChoXacNhan</span>
+                        <span class="small text-muted d-block mt-2 mb-0"><a asp-action="TradeInManage" class="small fw-semibold admin-pro-inline-link">Xử lý →</a></span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (Model.IsAdmin)
+        {
+            <div class="row g-3 mb-4 admin-overview-secondary">
+                <div class="col-12 col-lg-5">
+                    <div class="admin-stat-card admin-stat-primary h-100 py-4">
+                        <span class="admin-stat-label">Doanh thu năm @DateTime.UtcNow.Year</span>
+                        <span class="admin-stat-value admin-stat-money admin-stat-money-lg">@Model.TongDoanhThuNam.ToString("N0") đ</span>
+                        <span class="small text-muted d-block mt-2 mb-0">Đơn Hoàn thành trong năm.</span>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-7">
+                    <div class="row g-3 h-100">
+                        <div class="col-sm-4">
+                            <div class="admin-stat-card admin-stat-catalog h-100">
+                                <span class="admin-stat-label">Khách hàng</span>
+                                <span class="admin-stat-value">@Model.TongKhachHang</span>
+                                <span class="small text-muted d-block mt-2 mb-0"><a asp-action="CustomerAccounts" class="small fw-semibold admin-pro-inline-link">Quản lý →</a></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="admin-stat-card admin-stat-catalog h-100">
+                                <span class="admin-stat-label">Sản phẩm</span>
+                                <span class="admin-stat-value">@Model.TongSanPham</span>
+                                <span class="small text-muted d-block mt-2 mb-0"><a asp-action="ProductList" class="small fw-semibold admin-pro-inline-link">Danh sách →</a></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="admin-stat-card admin-stat-catalog h-100">
+                                <span class="admin-stat-label">Danh mục · Hãng</span>
+                                <div class="d-flex flex-wrap gap-3 mt-1 align-items-baseline">
+                                    <div>
+                                        <span class="admin-stat-value fs-4 mb-0">@Model.TongDanhMuc</span>
+                                        <span class="small text-muted d-block">Danh mục</span>
+                                    </div>
+                                    <div>
+                                        <span class="admin-stat-value fs-4 mb-0">@Model.TongHangSx</span>
+                                        <span class="small text-muted d-block">Hãng SX</span>
+                                    </div>
+                                </div>
+                                <span class="small text-muted d-block mt-2 mb-0"><a asp-action="CatalogManage" class="small fw-semibold admin-pro-inline-link">Cấu hình →</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (pieTotal > 0)
+        {
+            <script type="application/json" id="admin-pie-json">@Html.Raw(piePayload)</script>
+            <div class="admin-overview-chart-card rounded-3 border bg-white overflow-hidden shadow-sm">
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-lg-5 admin-overview-chart-visual">
+                        <div class="admin-pie-canvas-wrap">
+                            <canvas id="adminSalesPie" aria-label="Biểu đồ phân bổ"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 p-4">
+                        <h3 class="h6 fw-bold mb-2">Phân bổ trực quan</h3>
+                        @if (Model.IsAdmin && Model.MonthlyRevenue.Count > 0)
+                        {
+                            <p class="small text-muted mb-3">
+                                Tỉ trọng doanh thu đơn Hoàn thành (tối đa 8 kỳ). Chi tiết bảng số liệu tại <a asp-action="RevenueReport">Báo cáo doanh thu</a>.
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="small text-muted mb-3">
+                                Tỉ trọng số đơn theo ba trạng thái vận hành hiện tại.
+                            </p>
+                        }
+                        <ul class="small text-muted ps-3 mb-0 admin-overview-chart-hints">
+                            <li class="mb-1">Di chuột vào từng phần để xem giá trị và %.</li>
+                            <li class="mb-0">Chú giả màu dưới biểu đồ hoặc bên phải (desktop).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted small mb-0">Chưa có dữ liệu để vẽ biểu đồ.</p>
+        }
+    </section>
+
+    @if (Model.IsAdmin)
+    {
+        <section class="admin-section mt-5 pt-2 border-top">
+            <h2 class="h5 fw-bold mb-3">Lối tắt quản trị</h2>
+            <div class="row g-3">
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="ProductList" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Sản phẩm</div>
+                            <p class="small text-muted mb-0">Danh sách, phiên bản ROM/Màu, SKU.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="CatalogManage" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Danh mục &amp; hãng</div>
+                            <p class="small text-muted mb-0">Nhóm hàng và thương hiệu.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="OrdersList" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Đơn hàng</div>
+                            <p class="small text-muted mb-0">Lọc trạng thái, chi tiết đơn.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="ContactInbox" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Hộp thư liên hệ</div>
+                            <p class="small text-muted mb-0">Form liên hệ từ khách.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="CustomerAccounts" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Khách hàng</div>
+                            <p class="small text-muted mb-0">Tài khoản Customer.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="Administrators" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Quản trị viên</div>
+                            <p class="small text-muted mb-0">Admin &amp; nhân viên.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="VoucherList" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Mã giảm giá</div>
+                            <p class="small text-muted mb-0">Tạo và bật/tắt voucher.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="RevenueReport" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Báo cáo doanh thu</div>
+                            <p class="small text-muted mb-0">Theo tháng, đơn hoàn thành.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="BannerManage" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Banner</div>
+                            <p class="small text-muted mb-0">Slide &amp; vị trí hiển thị.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl-4">
+                    <a asp-action="PostsManage" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body">
+                            <div class="fw-bold text-dark mb-1">Bài viết</div>
+                            <p class="small text-muted mb-0">CMS tin tức.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="admin-section mt-5 pt-2 border-top">
+            <h2 class="h5 fw-bold mb-3">Nghiệp vụ &amp; hàng cho khách</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-4">
+                    <a asp-action="OrdersList" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body py-4">
+                            <div class="fw-bold text-dark mb-1">Đơn hàng</div>
+                            <p class="small text-muted mb-0">Xử lý và cập nhật trạng thái giao.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <a asp-action="TradeInManage" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body py-4">
+                            <div class="fw-bold text-dark mb-1">Thu cũ đổi mới</div>
+                            <p class="small text-muted mb-0">Duyệt giá thu máy cũ.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <a asp-action="ProductList" class="card border-0 shadow-sm text-decoration-none admin-shortcut-card h-100">
+                        <div class="card-body py-4">
+                            <div class="fw-bold text-dark mb-1">Sản phẩm</div>
+                            <p class="small text-muted mb-0">Thêm / sửa / xóa mặt hàng khách xem trên cửa hàng.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    }
+</div>
+
+@section Scripts {
+    @if (pieTotal > 0)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+        <script>
+            (function () {
+                var payloadEl = document.getElementById('admin-pie-json');
+                var canvas = document.getElementById('adminSalesPie');
+                if (!payloadEl || !canvas || typeof Chart === 'undefined') return;
+                try {
+                    var payload = JSON.parse(payloadEl.textContent);
+                    var labels = payload.labels || [];
+                    var values = payload.values || [];
+                    var unit = payload.unit || 'count';
+                    var hues = labels.map(function (_, i) { return (i * 47 + 210) % 360; });
+                    var bg = hues.map(function (h) { return 'hsla(' + h + ', 72%, 52%, 0.72)'; });
+                    var border = hues.map(function (h) { return 'hsla(' + h + ', 72%, 38%, 1)'; });
+                    var ctx = canvas.getContext('2d');
+                    var legendRight = typeof window.matchMedia !== 'undefined' && window.matchMedia('(min-width: 992px)').matches;
+                    var totalVal = values.reduce(function (a, b) { return a + b; }, 0);
+                    new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                backgroundColor: bg,
+                                borderColor: border,
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: legendRight ? 'right' : 'bottom',
+                                    labels: {
+                                        boxWidth: 11,
+                                        padding: 14,
+                                        font: { size: 11 },
+                                        usePointStyle: true,
+                                        pointStyle: 'circle'
+                                    }
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function (ctx) {
+                                            var raw = ctx.raw;
+                                            var pct = totalVal ? ((Number(raw) / totalVal) * 100).toFixed(1) : '0';
+                                            if (unit === 'money') {
+                                                return ' ' + (Number(raw)).toLocaleString('vi-VN') + ' đ (' + pct + '%)';
+                                            }
+                                            return ' ' + raw + ' đơn (' + pct + '%)';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } catch (e) { console.warn(e); }
+            })();
+        </script>
+    }
+}

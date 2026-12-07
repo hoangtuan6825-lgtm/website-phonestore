@@ -1,0 +1,91 @@
+@model AdminOrdersViewModel
+@{
+    ViewData["Title"] = "Đơn hàng";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Đơn hàng</li>
+    </ol>
+</nav>
+
+<div class="mb-4 d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <div>
+        <h1 class="admin-pro-page-title mb-1">Đơn hàng</h1>
+        <p class="text-muted small mb-0">Theo dõi và cập nhật trạng thái giao vận.</p>
+    </div>
+    <a class="btn admin-pro-btn-primary btn-sm fw-semibold" asp-action="StaffOrderCreate">+ Tạo đơn</a>
+</div>
+
+<div class="card admin-pro-filter-card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <form method="get" asp-action="OrdersList" class="row g-3 align-items-end">
+            <div class="col-md-4 col-lg-3">
+                <label class="form-label small fw-bold text-uppercase text-muted mb-1">Trạng thái</label>
+                <select name="st" class="form-select">
+                    @foreach (var opt in Model.StatusOptions)
+                    {
+                        var label = string.IsNullOrEmpty(opt) ? "Tất cả trạng thái" : opt;
+                        var sel = string.Equals(Model.FilterStatus, opt, StringComparison.Ordinal);
+                        if (sel)
+                        {
+                            <option value="@opt" selected>@label</option>
+                        }
+                        else
+                        {
+                            <option value="@opt">@label</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 col-lg-4 d-flex gap-2">
+                <button type="submit" class="btn admin-pro-btn-primary flex-grow-1 fw-semibold">Lọc dữ liệu</button>
+                <a class="btn btn-outline-secondary" asp-action="OrdersList" title="Reset">↻</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="card-header bg-white border-bottom py-3">
+        <span class="fw-bold">Danh sách đơn</span>
+        <span class="small text-muted ms-2">@Model.Orders.Count đơn (sau lọc)</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 admin-pro-variant-table">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>Mã</th>
+                    <th>Khách</th>
+                    <th>Ngày đặt</th>
+                    <th class="text-end">Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end pe-4"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.Orders)
+                {
+                    <tr>
+                        <td class="text-muted">#@d.MaDH</td>
+                        <td>@d.KhachHang?.HoTen</td>
+                        <td class="text-nowrap small">@d.NgayDat.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="text-end fw-semibold text-danger">@d.TongTien.ToString("N0") đ</td>
+                        <td class="small text-muted">@(string.IsNullOrWhiteSpace(d.PhuongThucThanhToan) ? "—" : CheckoutShipping.Payments.Label(d.PhuongThucThanhToan))</td>
+                        <td><span class="badge rounded-pill bg-light text-dark border">@d.TrangThai</span></td>
+                        <td class="text-end pe-4"><a class="btn btn-sm admin-pro-btn-primary px-3" asp-action="OrderDetail" asp-route-id="@d.MaDH">Chi tiết</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Orders.Any())
+    {
+        <div class="card-body text-center text-muted py-5">
+            Không có đơn khớp bộ lọc.
+            <a asp-action="OrdersList">Xóa lọc</a>
+        </div>
+    }
+</div>

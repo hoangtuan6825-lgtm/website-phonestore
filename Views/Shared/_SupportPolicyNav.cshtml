@@ -1,0 +1,16 @@
+@model string
+@{
+    var k = Model ?? "";
+}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body py-3">
+        <div class="fw-semibold small text-muted text-uppercase mb-2">Chính sách hỗ trợ</div>
+        <div class="list-group list-group-flush rounded-3 overflow-hidden border">
+            <a asp-controller="Home" asp-action="GiaoHang" class="list-group-item list-group-item-action @(k == "giao-hang" ? "active" : "")">Giao hàng</a>
+            <a asp-controller="Home" asp-action="DoiTra" class="list-group-item list-group-item-action @(k == "doi-tra" ? "active" : "")">Đổi / trả hàng</a>
+            <a asp-controller="Home" asp-action="BaoHanh" class="list-group-item list-group-item-action @(k == "bao-hanh" ? "active" : "")">Bảo hành</a>
+            <a asp-controller="Home" asp-action="Stores" class="list-group-item list-group-item-action">Hệ thống cửa hàng</a>
+            <a asp-controller="Home" asp-action="Contact" class="list-group-item list-group-item-action">Liên hệ</a>
+        </div>
+    </div>
+</div>

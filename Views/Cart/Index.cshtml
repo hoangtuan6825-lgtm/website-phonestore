@@ -1,0 +1,61 @@
+@model List<GioHang>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    decimal tong = Model.Sum(x => x.SanPham!.Gia * x.SoLuong);
+}
+
+<h2>Giỏ hàng</h2>
+@if (!Model.Any())
+{
+    <p class="text-muted">Giỏ hàng trống. <a asp-controller="Product" asp-action="Index">Tiếp tục mua sắm</a></p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th style="width:140px">Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var line in Model)
+                {
+                    var sp = line.SanPham!;
+                    <tr>
+                        <td style="width:80px">
+                            <img src="@(string.IsNullOrEmpty(sp.HinhAnh) ? "/images/products/product-general.png" : sp.HinhAnh)" class="img-thumbnail" style="height:64px;width:64px;object-fit:contain;" alt="" />
+                        </td>
+                        <td>@sp.TenSP</td>
+                        <td>@sp.Gia.ToString("N0") đ</td>
+                        <td>
+                            <form asp-action="Update" method="post" class="d-flex gap-1">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@sp.MaSP" />
+                                <input type="number" name="qty" value="@line.SoLuong" min="1" max="@sp.SoLuong" class="form-control form-control-sm" />
+                                <button class="btn btn-sm btn-outline-primary" type="submit">Lưu</button>
+                            </form>
+                        </td>
+                        <td class="fw-semibold">@((sp.Gia * line.SoLuong).ToString("N0")) đ</td>
+                        <td>
+                            <form asp-action="Remove" method="post" onsubmit="return confirm('Xóa sản phẩm khỏi giỏ?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@sp.MaSP" />
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <h4>Tổng: <span class="text-danger">@tong.ToString("N0") đ</span></h4>
+        <a class="btn btn-success btn-lg" asp-controller="Order" asp-action="Checkout">Thanh toán / Đặt hàng</a>
+    </div>
+}

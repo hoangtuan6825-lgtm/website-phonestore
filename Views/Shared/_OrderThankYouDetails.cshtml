@@ -1,0 +1,112 @@
+@model DonHang
+@{
+    var tamTinh = Model.ChiTietDonHangs.Sum(c => c.DonGia * c.SoLuong);
+    var isBank = string.Equals(Model.PhuongThucThanhToan, CheckoutShipping.Payments.BankTransfer, StringComparison.Ordinal);
+    var isGateway = CheckoutShipping.IsGatewayPayment(Model.PhuongThucThanhToan);
+    var unpaid = OrderWorkflow.IsUnpaidGateway(Model.TrangThai);
+    var paymentHint = ViewBag.PaymentHint as string
+        ?? CheckoutShipping.Payments.ConfirmedHint(Model.PhuongThucThanhToan, unpaid);
+    var showPaidBadge = CheckoutShipping.IsOnlinePayment(Model.PhuongThucThanhToan) && !unpaid;
+}
+
+@functions {
+    static string TenSanPhamConfirm(ChiTietDonHang c) =>
+        string.IsNullOrWhiteSpace(c.SanPham?.TenSP) ? $"Sản phẩm #{c.MaSP}" : c.SanPham!.TenSP!;
+}
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body text-center py-5">
+        <div class="display-6 text-success mb-3">✓</div>
+        <h1 class="h4 fw-bold mb-2">Cảm ơn bạn đã đặt hàng!</h1>
+        <p class="text-muted mb-0">Mã đơn: <strong class="text-dark">#@Model.MaDH</strong></p>
+        <p class="small text-muted mt-2 mb-0">Thời gian: @Model.NgayDat.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+        @if (showPaidBadge)
+        {
+            <p class="mt-3 mb-0"><span class="badge text-bg-success">Đã thanh toán online</span></p>
+        }
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">Thanh toán &amp; giao hàng</div>
+    <div class="card-body">
+        <p class="mb-2"><strong>Phương thức:</strong> @CheckoutShipping.Payments.Label(Model.PhuongThucThanhToan)</p>
+        <p class="small text-muted mb-3">@paymentHint</p>
+
+        @if (isBank)
+        {
+            <div class="alert alert-info small text-start mb-0">
+                <div class="row g-3 align-items-center">
+                    <div class="col-sm-auto text-center">
+                        <img src="@PaymentQrDemo.StaticQrImageUrl" alt="VietQR Techcombank" width="160" height="160" class="img-fluid rounded border bg-white p-2" />
+                    </div>
+                    <div class="col-sm">
+                        <strong>Thông tin chuyển khoản</strong><br />
+                        Ngân hàng: <strong>@PaymentQrDemo.BankName</strong><br />
+                        Số TK: <strong>@PaymentQrDemo.AccountNumber</strong> — Chủ TK: <strong>@PaymentQrDemo.AccountHolder</strong><br />
+                        Nội dung CK: <code>DH @Model.MaDH</code><br />
+                        Số tiền: <strong class="text-danger">@Model.TongTien.ToString("N0") đ</strong>
+                    </div>
+                </div>
+            </div>
+        }
+        else if (isGateway && unpaid)
+        {
+            <div class="alert alert-warning small text-start mb-0">
+                Đơn đang chờ cổng thanh toán xác nhận. Nếu bạn đã thanh toán, vui lòng đợi vài giây rồi tải lại trang; hoặc thanh toán lại từ chi tiết đơn.
+            </div>
+        }
+        else if (isGateway)
+        {
+            <div class="alert alert-success small text-start mb-0">
+                Đã nhận xác nhận từ cổng thanh toán. Tổng đã thanh toán: <strong>@Model.TongTien.ToString("N0") đ</strong>.
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">Người nhận</div>
+    <div class="card-body small">
+        <p class="mb-1"><strong>Họ tên:</strong> @Model.HoTenNhan</p>
+        <p class="mb-1"><strong>SĐT:</strong> @Model.SDTNhan</p>
+        <p class="mb-1"><strong>Địa chỉ:</strong> @Model.DiaChiNhan</p>
+        @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+        {
+            <p class="mb-0"><strong>Ghi chú:</strong> @Model.GhiChu</p>
+        }
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">Chi tiết &amp; tổng tiền</div>
+    <div class="table-responsive">
+        <table class="table mb-0 align-middle">
+            <thead class="table-light"><tr><th style="width:56px"></th><th>Sản phẩm</th><th class="text-center">SL</th><th class="text-end">Thành tiền</th></tr></thead>
+            <tbody>
+                @foreach (var c in Model.ChiTietDonHangs)
+                {
+                    var img = string.IsNullOrEmpty(c.SanPham?.HinhAnh) ? "/images/products/product-general.png" : c.SanPham!.HinhAnh!;
+                    <tr>
+                        <td><img src="@img" alt="@TenSanPhamConfirm(c)" width="48" height="48" class="rounded border bg-white object-fit-contain p-1" /></td>
+                        <td>
+                            <a class="fw-semibold text-dark text-decoration-none" asp-controller="Product" asp-action="Details" asp-route-id="@c.MaSP">@TenSanPhamConfirm(c)</a>
+                        </td>
+                        <td class="text-center">@c.SoLuong</td>
+                        <td class="text-end">@((c.DonGia * c.SoLuong).ToString("N0")) đ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-body bg-light border-top small">
+        <div class="d-flex justify-content-between"><span>Tạm tính</span><span>@tamTinh.ToString("N0") đ</span></div>
+        @if (Model.TienGiamGia > 0)
+        {
+            <div class="d-flex justify-content-between text-success"><span>Giảm (@Model.MaCodeGiamGia)</span><span>−@Model.TienGiamGia.ToString("N0") đ</span></div>
+        }
+        <div class="d-flex justify-content-between"><span>Phí vận chuyển</span><span>@(Model.PhiVanChuyen == 0 ? "Miễn phí" : Model.PhiVanChuyen.ToString("N0") + " đ")</span></div>
+        <hr class="my-2" />
+        <div class="d-flex justify-content-between fw-bold"><span>Tổng cộng</span><span class="text-danger">@Model.TongTien.ToString("N0") đ</span></div>
+    </div>
+</div>

@@ -1,0 +1,82 @@
+@model AdminFaqPageVm
+@{
+    ViewData["Title"] = "Quản lý FAQ";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">FAQ</li>
+    </ol>
+</nav>
+
+<h1 class="admin-pro-page-title mb-4">FAQ</h1>
+
+<div class="card border-0 shadow-sm admin-pro-filter-card mb-4">
+    <div class="card-header bg-white fw-semibold py-3 border-bottom">Thêm / sửa</div>
+    <div class="card-body p-4">
+        <form asp-action="FaqSave" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Form.MaFAQ" />
+            <div class="mb-3">
+                <label asp-for="Form.CauHoi" class="form-label"></label>
+                <input asp-for="Form.CauHoi" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Form.TraLoi" class="form-label"></label>
+                <textarea asp-for="Form.TraLoi" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Form.ThuTu" class="form-label"></label>
+                    <input asp-for="Form.ThuTu" type="number" class="form-control" />
+                </div>
+                <div class="col-md-8 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input asp-for="Form.HienThi" class="form-check-input admin-pro-switch" />
+                        <label asp-for="Form.HienThi" class="form-check-label"></label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn admin-pro-btn-primary">Lưu</button>
+            <a asp-action="FaqManage" class="btn btn-outline-secondary">Form mới</a>
+        </form>
+    </div>
+</div>
+
+<div class="accordion shadow-sm rounded-3 overflow-hidden border" id="faqAcc">
+    @{ var idx = 0; }
+    @foreach (var f in Model.Items.OrderBy(x => x.ThuTu))
+    {
+        idx++;
+        var id = "faq" + f.MaFAQ;
+        <div class="accordion-item border-0 border-bottom">
+            <h2 class="accordion-header">
+                <button class="accordion-button @(idx > 1 ? "collapsed" : "") fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#@id">
+                    @f.CauHoi
+                    @if (f.HienThi)
+                    {
+                        <span class="badge bg-success-subtle text-success-emphasis border ms-2 small">Hiển thị</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary-subtle border ms-2 small">Ẩn</span>
+                    }
+                </button>
+            </h2>
+            <div id="@id" class="accordion-collapse collapse @(idx == 1 ? "show" : "")" data-bs-parent="#faqAcc">
+                <div class="accordion-body small text-muted">
+                    @f.TraLoi
+                    <div class="mt-3">
+                        <a class="btn btn-sm btn-outline-primary me-1" asp-action="FaqManage" asp-route-edit="@f.MaFAQ">Sửa</a>
+                        <form asp-action="FaqDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa FAQ?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@f.MaFAQ" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

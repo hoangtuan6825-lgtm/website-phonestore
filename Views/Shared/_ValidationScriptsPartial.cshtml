@@ -1,0 +1,17 @@
+﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+<script>
+(function ($) {
+    if (!$ || !$.validator || !$.validator.unobtrusive) return;
+    $.validator.addMethod('vnphone', function (value, element, allowEmpty) {
+        var empty = !value || !String(value).trim();
+        if (empty) return allowEmpty === true || allowEmpty === 'true' || this.optional(element);
+        var digits = String(value).replace(/[\s.\-]/g, '');
+        return /^0[35789]\d{8}$/.test(digits);
+    });
+    $.validator.unobtrusive.adapters.add('vnphone', ['allowempty'], function (options) {
+        options.rules.vnphone = options.params.allowempty;
+        options.messages.vnphone = options.message;
+    });
+})(window.jQuery);
+</script>

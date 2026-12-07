@@ -1,0 +1,23 @@
+@model BaiViet
+@{
+    ViewData["Title"] = Model.TieuDe;
+}
+
+<article class="cps-detail-box p-4 p-md-5 mb-4">
+    <p class="small text-muted mb-2">
+        @((Model.NgayXuatBanUtc ?? Model.NgayTaoUtc).ToLocalTime().ToString("dd/MM/yyyy HH:mm"))
+        @if (Model.DanhMucBaiViet != null)
+        {
+            <span> · @Model.DanhMucBaiViet.TenDanhMuc</span>
+        }
+    </p>
+    <h1 class="h4 fw-bold mb-3">@Model.TieuDe</h1>
+    @if (!string.IsNullOrWhiteSpace(Model.TomTat))
+    {
+        <p class="lead small text-secondary">@Model.TomTat</p>
+    }
+    <div class="cms-post-body mt-4">
+        @Html.Raw(Model.NoiDung)
+    </div>
+    <p class="mt-4 mb-0"><a asp-action="Index" class="small">&larr; Danh sách tin</a></p>
+</article>

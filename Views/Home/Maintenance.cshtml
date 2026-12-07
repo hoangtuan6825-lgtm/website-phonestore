@@ -1,0 +1,10 @@
+@model CauHinhSite
+@{
+    ViewData["Title"] = "Đang bảo trì";
+}
+
+<div class="cps-detail-box p-5 text-center">
+    <h1 class="h4 fw-bold mb-3">Website đang bảo trì</h1>
+    <p class="text-secondary mb-4">Vui lòng quay lại sau. Hotline: <strong class="text-danger">@(Model.Hotline ?? "—")</strong></p>
+    <p class="small text-muted mb-0">@Model.TenHienThi · @Model.EmailLienHe</p>
+</div>

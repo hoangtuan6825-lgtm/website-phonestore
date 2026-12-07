@@ -1,0 +1,25 @@
+@model DonHang
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+    var unpaid = OrderWorkflow.IsUnpaidGateway(Model.TrangThai);
+    ViewBag.PaymentHint = CheckoutShipping.Payments.ConfirmedHint(Model.PhuongThucThanhToan, unpaid);
+}
+
+<nav aria-label="Tiến trình đặt hàng" class="checkout-steps mb-4">
+    <ol class="list-unstyled d-flex flex-wrap gap-3 gap-md-4 mb-0 small fw-semibold align-items-center">
+        <li><span class="text-muted">① Giỏ hàng</span></li>
+        <li><span class="text-muted">② Thanh toán</span></li>
+        <li class="text-success fw-bold">③ Hoàn tất</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <partial name="_OrderThankYouDetails" model="Model" />
+
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a class="btn btn-primary" asp-action="MyOrders">Xem đơn hàng của tôi</a>
+            <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</div>

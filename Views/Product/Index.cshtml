@@ -1,0 +1,128 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = Model.CategoryTitle ?? "Sản phẩm";
+    var totalPages = (int)Math.Ceiling(Model.Total / (double)Model.PageSize);
+    var gridCol = Model.HideCatalogFilters ? "col-12" : "col-lg-9";
+}
+
+<div class="cps-section-title mb-3">@Model.CategoryTitle <small class="text-muted">— @Model.Total sản phẩm</small></div>
+
+@if (Model.CatalogBanners != null && Model.CatalogBanners.Count > 0)
+{
+    ViewData["BannerStripVariant"] = "catalog-body";
+    <partial name="_PublicBannerStrip" model="Model.CatalogBanners" />
+    ViewData.Remove("BannerStripVariant");
+}
+
+@if (Model.HideCatalogFilters && ViewData["EduDiscountActive"] as bool? == true)
+{
+    var eduLbl = ViewData["EduDiscountRoleLabel"] as string ?? "HS/SV/GV";
+    <div class="alert alert-success border-0 shadow-sm mb-4" role="status">
+        <strong>Đã xác nhận @eduLbl.</strong>
+        Mã xác nhận hợp lệ — ưu đãi giáo dục đang được áp dụng trên các sản phẩm khuyến mãi hiển thị bên dưới.
+    </div>
+}
+
+<div class="row">
+    @if (!Model.HideCatalogFilters)
+    {
+        <aside class="col-lg-3 mb-4">
+            <div class="card cps-filter-card mb-4">
+                <div class="card-header">Bộ lọc tìm kiếm</div>
+                <div class="card-body">
+                    <form method="get" class="vstack gap-3">
+                        <input type="hidden" name="Search" value="@Model.Search" />
+                        <input type="hidden" name="MaDm" value="@Model.MaDm" />
+                        <div>
+                            <label class="form-label">Hãng</label>
+                            <select name="MaHang" class="form-select">
+                                <option value="">Tất cả</option>
+                                @foreach (var h in Model.Brands)
+                                {
+                                    if (Model.MaHang == h.MaHang)
+                                    {
+                                        <option value="@h.MaHang" selected="selected">@h.TenHang</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@h.MaHang">@h.TenHang</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label">Giá từ</label>
+                                <input type="number" name="GiaMin" class="form-control" value="@Model.GiaMin" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Đến</label>
+                                <input type="number" name="GiaMax" class="form-control" value="@Model.GiaMax" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">RAM</label>
+                            <select name="RAM" class="form-select">
+                                <option value="">Tất cả</option>
+                                @foreach (var r in Model.RamOptions)
+                                {
+                                    if (Model.RAM == r)
+                                    {
+                                        <option value="@r" selected="selected">@r</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@r">@r</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">ROM</label>
+                            <select name="ROM" class="form-select">
+                                <option value="">Tất cả</option>
+                                @foreach (var r in Model.RomOptions)
+                                {
+                                    if (Model.ROM == r)
+                                    {
+                                        <option value="@r" selected="selected">@r</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@r">@r</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <button class="btn btn-primary w-100" type="submit">Áp dụng</button>
+                        <a class="btn btn-outline-secondary w-100" asp-action="Index">Xóa bộ lọc</a>
+                    </form>
+                </div>
+            </div>
+        </aside>
+    }
+    <section class="@gridCol">
+        <div class="row row-cols-2 row-cols-md-2 row-cols-xl-3 g-3">
+            @foreach (var p in Model.Products)
+            {
+                Model.VariantOptionsByProductId.TryGetValue(p.MaSP, out var vars);
+                <div class="col">
+                    <partial name="_ProductCard" model="new ProductCardViewModel { Product = p, VariantOptions = vars ?? new List<SanPham>() }" />
+                </div>
+            }
+        </div>
+        @if (totalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    @for (var i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.Page ? "active" : null)">
+                            <a class="page-link" asp-action="@(Model.HideCatalogFilters ? "Promotion" : "Index")" asp-route-page="@i" asp-route-MaDm="@Model.MaDm" asp-route-MaHang="@Model.MaHang" asp-route-GiaMin="@Model.GiaMin" asp-route-GiaMax="@Model.GiaMax" asp-route-RAM="@Model.RAM" asp-route-ROM="@Model.ROM" asp-route-Search="@Model.Search">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </section>
+</div>

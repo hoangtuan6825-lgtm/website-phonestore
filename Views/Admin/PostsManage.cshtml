@@ -1,0 +1,126 @@
+@model AdminPostsPageVm
+@using PhoneStore.Models.Entities
+@using System.Globalization
+@{
+    ViewData["Title"] = "Bài viết & tin tức";
+    var stOpts = ViewBag.TrangThaiOpts as string[] ?? Array.Empty<string>();
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Bài viết</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="admin-pro-page-title mb-1">Danh sách bài viết</h1>
+        <p class="text-muted small mb-0">Tin tức hiển thị shop khi trạng thái là «Đăng» và đến giờ xuất bản.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="PostCategoriesManage" class="btn btn-outline-secondary rounded-pill">Danh mục</a>
+        <a asp-action="PostEdit" class="btn admin-pro-btn-primary rounded-pill">+ Viết bài mới</a>
+    </div>
+</div>
+
+<form method="get" class="card admin-pro-filter-card border-0 shadow-sm mb-4">
+    <div class="card-body p-4 row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Từ khóa</label>
+            <input type="search" name="q" value="@Model.Q" class="form-control" placeholder="Tiêu đề, slug, tóm tắt…" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Danh mục</label>
+            <select name="cat" class="form-select">
+                <option value="">Tất cả</option>
+                @foreach (var c in Model.Categories.OrderBy(x => x.ThuTu))
+                {
+                    if (Model.Cat == c.MaDMBV)
+                    {
+                        <option value="@c.MaDMBV" selected>@c.TenDanhMuc</option>
+                    }
+                    else
+                    {
+                        <option value="@c.MaDMBV">@c.TenDanhMuc</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Trạng thái</label>
+            <select name="st" class="form-select">
+                <option value="">Tất cả</option>
+                @foreach (var s in stOpts)
+                {
+                    if (Model.St == s)
+                    {
+                        <option value="@s" selected>@s</option>
+                    }
+                    else
+                    {
+                        <option value="@s">@s</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn admin-pro-btn-primary w-100">Lọc</button>
+        </div>
+    </div>
+</form>
+
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 admin-pro-variant-table">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>#</th>
+                    <th>Tiêu đề</th>
+                    <th>Danh mục</th>
+                    <th>TT</th>
+                    <th>Ngày tạo</th>
+                    <th>Xuất bản</th>
+                    <th class="text-end pe-4"></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var p in Model.Items)
+            {
+                var catName = p.DanhMucBaiViet?.TenDanhMuc ?? "—";
+                var pub = p.NgayXuatBanUtc.HasValue
+                    ? p.NgayXuatBanUtc.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture)
+                    : "—";
+                <tr>
+                    <td class="text-muted">@p.MaBV</td>
+                    <td>
+                        <div class="fw-semibold">@p.TieuDe</div>
+                        <div class="small text-muted"><code>@p.Slug</code></div>
+                    </td>
+                    <td><span class="badge admin-pro-tag rounded-pill">@catName</span></td>
+                    <td>
+                        @if (p.TrangThai == "Đăng")
+                        {
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">@p.TrangThai</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary-subtle text-secondary border rounded-pill">@p.TrangThai</span>
+                        }
+                    </td>
+                    <td class="small text-nowrap">@p.NgayTaoUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture)</td>
+                    <td class="small text-nowrap">@pub</td>
+                    <td class="text-end text-nowrap pe-4">
+                        <a class="btn btn-sm btn-outline-primary rounded-pill" asp-action="PostEdit" asp-route-id="@p.MaBV">Sửa</a>
+                        <form asp-action="PostDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa bài viết này?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@p.MaBV" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill ms-1">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

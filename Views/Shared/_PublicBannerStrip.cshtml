@@ -1,0 +1,125 @@
+@model List<BannerQC>
+@using PhoneStore.Infrastructure
+@{
+    var variant = ViewData["BannerStripVariant"] as string ?? "default";
+    var innerClass = variant == "catalog"
+        ? "container"
+        : variant == "catalog-body"
+            ? "px-0"
+            : "cps-head-inner mx-auto px-3 px-xl-4";
+
+    var items = Model?
+        .Where(b => !string.IsNullOrWhiteSpace(b.UrlAnh))
+        .ToList() ?? new List<BannerQC>();
+
+    if (items.Count == 0)
+    {
+        return;
+    }
+
+    var sectionTitle = variant switch
+    {
+        "home-sub" => "Ưu đãi & chương trình",
+        "catalog-body" or "catalog" => "Khuyến mãi nổi bật",
+        _ => "Quảng cáo"
+    };
+
+    var layoutClass = items.Count switch
+    {
+        1 => "cps-pub-banner-layout--single",
+        2 => "cps-pub-banner-layout--duo",
+        _ => "cps-pub-banner-layout--scroll"
+    };
+
+    var firstLink = items.Select(b => BannerLink.ResolveHref(b.UrlLienKet)).FirstOrDefault(h => h != null);
+    var uid = "cpsPubBanner-" + variant + "-" + Guid.NewGuid().ToString("N")[..8];
+}
+
+<section class="cps-pub-banner-strip cps-pub-banner-strip--@(variant) @layoutClass" aria-labelledby="@(uid)-title">
+    <div class="@innerClass cps-pub-banner-inner">
+        <div class="cps-pub-banner-head d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+            <div>
+                <p class="cps-pub-banner-eyebrow mb-1">PhoneStore</p>
+                <h2 class="cps-pub-banner-title mb-0" id="@(uid)-title">@sectionTitle</h2>
+            </div>
+            @if (firstLink != null)
+            {
+                <a href="@firstLink" class="cps-pub-banner-head-link small fw-semibold text-decoration-none">
+                    Xem tất cả
+                    <span class="cps-pub-banner-head-arrow" aria-hidden="true">→</span>
+                </a>
+            }
+        </div>
+
+        <div class="cps-pub-banner-track-wrap" data-cps-pub-banner-scroll="@(items.Count > 2 ? "true" : null)">
+            @if (items.Count > 2)
+            {
+                <button type="button" class="cps-pub-banner-nav cps-pub-banner-nav--prev" data-cps-banner-nav="-1" aria-label="Banner trước" hidden>
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>
+                </button>
+            }
+
+            <div class="cps-pub-banner-scroll" id="@uid-track" tabindex="0">
+                @foreach (var b in items)
+                {
+                    var img = b.UrlAnh!.Trim();
+                    var href = BannerLink.ResolveHref(b.UrlLienKet);
+                    var ext = BannerLink.IsExternal(b.UrlLienKet);
+                    var alt = string.IsNullOrWhiteSpace(b.TieuDe) ? sectionTitle : b.TieuDe.Trim();
+                    var hasTitle = !string.IsNullOrWhiteSpace(b.TieuDe);
+
+                    <article class="cps-pub-banner-card">
+                        @if (href != null && ext)
+                        {
+                            <a href="@href" class="cps-pub-banner-hit" target="_blank" rel="noopener noreferrer">
+                                <img src="@img" alt="@alt" class="cps-pub-banner-img" loading="lazy" decoding="async" />
+                                <span class="cps-pub-banner-shade" aria-hidden="true"></span>
+                                @if (hasTitle)
+                                {
+                                    <span class="cps-pub-banner-cap">
+                                        <span class="cps-pub-banner-cap-title">@b.TieuDe</span>
+                                        <span class="cps-pub-banner-cap-cta">Khám phá</span>
+                                    </span>
+                                }
+                            </a>
+                        }
+                        else if (href != null)
+                        {
+                            <a href="@href" class="cps-pub-banner-hit">
+                                <img src="@img" alt="@alt" class="cps-pub-banner-img" loading="lazy" decoding="async" />
+                                <span class="cps-pub-banner-shade" aria-hidden="true"></span>
+                                @if (hasTitle)
+                                {
+                                    <span class="cps-pub-banner-cap">
+                                        <span class="cps-pub-banner-cap-title">@b.TieuDe</span>
+                                        <span class="cps-pub-banner-cap-cta">Khám phá</span>
+                                    </span>
+                                }
+                            </a>
+                        }
+                        else
+                        {
+                            <div class="cps-pub-banner-hit">
+                                <img src="@img" alt="@alt" class="cps-pub-banner-img" loading="lazy" decoding="async" />
+                                <span class="cps-pub-banner-shade" aria-hidden="true"></span>
+                                @if (hasTitle)
+                                {
+                                    <span class="cps-pub-banner-cap">
+                                        <span class="cps-pub-banner-cap-title">@b.TieuDe</span>
+                                    </span>
+                                }
+                            </div>
+                        }
+                    </article>
+                }
+            </div>
+
+            @if (items.Count > 2)
+            {
+                <button type="button" class="cps-pub-banner-nav cps-pub-banner-nav--next" data-cps-banner-nav="1" aria-label="Banner sau">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>
+                </button>
+            }
+        </div>
+    </div>
+</section>

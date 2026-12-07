@@ -1,0 +1,215 @@
+@model AdminBannerPageVm
+@using PhoneStore.Models.Entities
+@{
+    ViewData["Title"] = "Quản lý banner";
+    var vitris = ViewBag.ViTriOpts as string[] ?? Array.Empty<string>();
+    var ttOpts = ViewBag.TrangThaiOpts as string[] ?? Array.Empty<string>();
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Banner</li>
+    </ol>
+</nav>
+
+<h1 class="admin-pro-page-title mb-4">Banner</h1>
+
+<form method="get" class="card admin-pro-filter-card border-0 shadow-sm mb-4">
+    <div class="card-body p-4 row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Vị trí</label>
+            <select name="viTri" class="form-select">
+                <option value="">Tất cả</option>
+                @foreach (var v in vitris)
+                {
+                    if (Model.ViTriLoc == v)
+                    {
+                        <option value="@v" selected>@v</option>
+                    }
+                    else
+                    {
+                        <option value="@v">@v</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Trạng thái</label>
+            <select name="tt" class="form-select">
+                <option value="">Tất cả</option>
+                @foreach (var t in ttOpts)
+                {
+                    if (Model.TrangThaiLoc == t)
+                    {
+                        <option value="@t" selected>@t</option>
+                    }
+                    else
+                    {
+                        <option value="@t">@t</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn admin-pro-btn-primary w-100">Lọc</button>
+        </div>
+    </div>
+</form>
+
+<div class="card border-0 shadow-sm admin-pro-filter-card mb-4">
+    <div class="card-body py-3 small text-muted border-bottom bg-light">
+        <strong class="text-dark">Vị trí trên web (chỉ hiện khi <code>Đang chạy</code> + có ảnh + trong khung ngày):</strong>
+        <ul class="mb-2 ps-3">
+            <li><code>HOME_TOP</code> — slideshow lớn đầu trang chủ (tối đa 5 ô theo <strong>Thứ tự</strong> 1…5; giữ chữ/nút slide cố định).</li>
+            <li><code>HOME_SUB</code> — <strong>3 ô nhỏ</strong> dưới slideshow (Ưu đãi / Galaxy A / Linh kiện): <strong>Thứ tự 1, 2, 3</strong> = ảnh nền từng ô. Không có ảnh thì giữ màu mặc định.</li>
+            <li><code>CATEGORY</code> — hàng banner <strong>đầu trang danh sách sản phẩm</strong> (<code>/Product</code>, khuyến mãi — <code>Views/Product/Index.cshtml</code>).</li>
+        </ul>
+        <span class="d-block mt-2"><strong>Gợi ý kích ảnh:</strong> HOME_TOP ~<strong>1920×640 px</strong>. HOME_SUB (3 ô mini) ~<strong>480×160 px</strong> hoặc <strong>16:9</strong> ngang. CATEGORY ~<strong>640×360 px</strong>.</span>
+        <span class="d-block mt-2"><strong>URL liên kết:</strong> hoặc đường dẫn site (<code>/Product/Promotion</code>) hoặc <code>https://...</code>. HOME_TOP: kèm nút «Xem thêm» trên slide khi có URL.</span>
+        <span class="d-block mt-2 text-dark"><strong>Thêm / sửa / xóa:</strong> dùng form bên dưới và bảng danh sách (nút <em>Sửa</em>, <em>Xóa</em>).</span>
+    </div>
+    <div class="card-header bg-white fw-semibold py-3 border-bottom">Thêm / sửa banner</div>
+    <div class="card-body p-4">
+        <form asp-action="BannerSave" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Form.MaBanner" />
+            <div class="col-md-4">
+                <label asp-for="Form.ViTri" class="form-label"></label>
+                <select asp-for="Form.ViTri" class="form-select">
+                    @foreach (var v in vitris)
+                    {
+                        <option value="@v">@v</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-8">
+                <label asp-for="Form.TieuDe" class="form-label"></label>
+                <input asp-for="Form.TieuDe" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Form.TrangThai" class="form-label"></label>
+                <select asp-for="Form.TrangThai" class="form-select">
+                    @foreach (var t in ttOpts)
+                    {
+                        <option value="@t">@t</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Form.ThuTu" class="form-label"></label>
+                <input asp-for="Form.ThuTu" type="number" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.TuNgayUtc" class="form-label"></label>
+                <input asp-for="Form.TuNgayUtc" class="form-control" type="datetime-local" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.DenNgayUtc" class="form-label"></label>
+                <input asp-for="Form.DenNgayUtc" class="form-control" type="datetime-local" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.UrlAnh" class="form-label">Ảnh banner</label>
+                <div class="input-group mb-2">
+                    <input asp-for="Form.UrlAnh" id="bannerUrlAnhInput" class="form-control" placeholder="/uploads/media/..." autocomplete="off" />
+                    <button type="button" class="btn btn-outline-secondary" id="bannerPickMediaBtn" title="Mở thư viện trong cửa sổ mới" data-media-picker-url="@Url.Action("MediaLibrary", "Admin", new { pick = true, loai = "image" })">Chọn từ thư viện</button>
+                </div>
+                <div class="d-flex align-items-start gap-3 flex-wrap">
+                    <div id="bannerUrlPreviewWrap" class="border rounded-2 bg-light p-2 @(string.IsNullOrWhiteSpace(Model.Form.UrlAnh) ? "d-none" : "")" style="max-width: 280px;">
+                        <img id="bannerUrlPreviewImg" src="@Model.Form.UrlAnh" alt="Xem trước" class="img-fluid rounded object-fit-contain" style="max-height:120px;" />
+                    </div>
+                    <div class="small text-muted flex-grow-1" style="min-width: 180px;">
+                        <a asp-action="MediaLibrary" target="_blank" rel="noopener">Mở thư viện đầy đủ</a> để upload hoặc quản lý file.
+                        <span class="d-block mt-1">Hoặc dán URL ảnh thủ công.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Form.UrlLienKet" class="form-label"></label>
+                <input asp-for="Form.UrlLienKet" class="form-control" />
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn admin-pro-btn-primary">Lưu</button>
+                <a asp-action="BannerManage" class="btn btn-outline-secondary">Form mới</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>Vị trí</th>
+                    <th>Tiêu đề</th>
+                    <th>TT</th>
+                    <th>Lịch</th>
+                    <th class="text-end pe-4"></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model.Items)
+            {
+                <tr>
+                    <td><span class="badge admin-pro-tag rounded-pill">@r.ViTri</span></td>
+                    <td class="fw-medium">@r.TieuDe</td>
+                    <td>@r.TrangThai</td>
+                    <td class="small text-muted">
+                        @(r.TuNgayUtc.HasValue ? r.TuNgayUtc.Value.ToLocalTime().ToString("dd/MM/yy") : "—")
+                        → @(r.DenNgayUtc.HasValue ? r.DenNgayUtc.Value.ToLocalTime().ToString("dd/MM/yy") : "—")
+                    </td>
+                    <td class="text-end pe-4">
+                        <a class="btn btn-sm btn-outline-secondary rounded-pill" asp-action="BannerManage" asp-route-viTri="@Model.ViTriLoc" asp-route-tt="@Model.TrangThaiLoc" asp-route-edit="@r.MaBanner">Sửa</a>
+                        <form asp-action="BannerDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa banner?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@r.MaBanner" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var inp = document.getElementById('bannerUrlAnhInput');
+            var btn = document.getElementById('bannerPickMediaBtn');
+            var wrap = document.getElementById('bannerUrlPreviewWrap');
+            var img = document.getElementById('bannerUrlPreviewImg');
+
+            function syncPreview() {
+                if (!inp || !wrap || !img) return;
+                var v = (inp.value || '').trim();
+                if (!v) {
+                    wrap.classList.add('d-none');
+                    img.removeAttribute('src');
+                    return;
+                }
+                wrap.classList.remove('d-none');
+                img.src = v;
+            }
+
+            if (inp) {
+                inp.addEventListener('input', syncPreview);
+                inp.addEventListener('change', syncPreview);
+            }
+
+            if (btn && inp) {
+                btn.addEventListener('click', function () {
+                    var pickUrl = btn.getAttribute('data-media-picker-url');
+                    if (!pickUrl) return;
+                    var w = window.open(pickUrl, 'mediaPickerPhoneStore', 'width=980,height=720,scrollbars=yes,resizable=yes');
+                    if (!w) alert('Trình duyệt đã chặn cửa sổ mới — hãy cho phép popup cho trang quản trị.');
+                });
+            }
+
+            window.addEventListener('focus', syncPreview);
+            syncPreview();
+        })();
+    </script>
+}

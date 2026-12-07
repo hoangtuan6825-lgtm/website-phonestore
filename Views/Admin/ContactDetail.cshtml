@@ -1,0 +1,27 @@
+@model TinNhanLienHe
+@{
+    ViewData["Title"] = "Tin #" + Model.MaTN;
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="ContactInbox">Liên hệ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">#@Model.MaTN</li>
+    </ol>
+</nav>
+
+<div class="card border-0 shadow-sm admin-pro-filter-card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+                <h1 class="h5 fw-bold mb-1">@Model.TieuDe</h1>
+                <div class="small text-muted">@Model.HoTen · @Model.Email</div>
+                <div class="small text-muted">@Model.NgayGuiUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm") · @Model.TrangThai</div>
+            </div>
+            <a class="btn btn-outline-secondary btn-sm" asp-action="ContactInbox">&larr; Danh sách</a>
+        </div>
+        <hr />
+        <p class="mb-0" style="white-space: pre-wrap;">@Model.NoiDung</p>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@model StaffOrderEditorVm
+@{
+    ViewData["Title"] = "Tạo đơn";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="OrdersList">Đơn hàng</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Tạo đơn</li>
+    </ol>
+</nav>
+
+<div class="mb-4 d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <div>
+        <h1 class="admin-pro-page-title mb-1">Tạo đơn thủ công</h1>
+        <p class="text-muted small mb-0">Đơn mới ở trạng thái « Chờ xác nhận », đã trừ tồn kho và áp dụng mã giảm giá như khách đặt online.</p>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" asp-action="OrdersList">← Danh sách đơn</a>
+</div>
+
+<form asp-action="StaffOrderCreate" method="post" class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <partial name="_StaffOrderEditorFields" />
+        <button type="submit" class="btn admin-pro-btn-primary px-4 fw-semibold">Tạo đơn</button>
+    </div>
+</form>

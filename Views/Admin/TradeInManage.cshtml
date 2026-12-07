@@ -1,0 +1,113 @@
+@model List<YeuCauThuCu>
+@{
+    ViewData["Title"] = "Thu cũ đổi mới";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Thu cũ đổi mới</li>
+    </ol>
+</nav>
+
+<div class="mb-4">
+    <h1 class="admin-pro-page-title mb-1">Thu cũ đổi mới</h1>
+    <p class="text-muted small mb-0">
+        Duyệt giá thu hoặc từ chối yêu cầu «Chờ xác nhận». Khách đã xem <strong>giá ước tính tạm</strong> khi gửi.
+    </p>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 admin-pro-variant-table">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>#</th>
+                    <th>Ngày gửi</th>
+                    <th>Khách</th>
+                    <th>Máy</th>
+                    <th>Hãng</th>
+                    <th>Tình trạng</th>
+                    <th class="text-end">Giá tạm</th>
+                    <th>TT</th>
+                    <th style="min-width:220px;">Xử lý</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    var pending = string.Equals(r.TrangThai, "Chờ xác nhận", StringComparison.OrdinalIgnoreCase);
+                    var badge = r.TrangThai switch
+                    {
+                        "Đã duyệt" => "bg-success-subtle text-success-emphasis border",
+                        "Từ chối" => "bg-danger-subtle text-danger-emphasis border",
+                        _ => "bg-warning-subtle text-warning-emphasis border"
+                    };
+                    <tr class="@(pending ? "table-light" : null)">
+                        <td class="text-muted">@r.MaYC</td>
+                        <td class="small text-nowrap">@r.NgayGuiUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="fw-medium">@(r.KhachHang?.HoTen ?? "—")</td>
+                        <td class="small">@r.TenMayCu</td>
+                        <td>@r.HangMay</td>
+                        <td>@r.TinhTrang</td>
+                        <td class="text-end fw-semibold text-danger">@r.GiaUocTinhTam.ToString("N0") đ</td>
+                        <td><span class="badge rounded-pill @badge">@r.TrangThai</span></td>
+                        <td>
+                            @if (pending)
+                            {
+                                <div class="d-flex flex-column gap-2">
+                                    <form asp-action="TradeInApprove" method="post" class="row g-1 align-items-center">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="maYc" value="@r.MaYC" />
+                                        <div class="col-12">
+                                            <label class="form-label small text-muted mb-0">Giá thu xác nhận (đ)</label>
+                                            <input type="number" name="giaThu" class="form-control form-control-sm" step="50000" min="0"
+                                                   value="@r.GiaUocTinhTam.ToString(System.Globalization.CultureInfo.InvariantCulture)" required />
+                                        </div>
+                                        <div class="col-12">
+                                            <input type="text" name="ghiChuAdmin" class="form-control form-control-sm" maxlength="500" placeholder="Ghi chú (tuỳ chọn)" />
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-sm btn-success w-100">Duyệt giá</button>
+                                        </div>
+                                    </form>
+                                    <form asp-action="TradeInReject" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="maYc" value="@r.MaYC" />
+                                        <input type="text" name="lyDo" class="form-control form-control-sm mb-1" maxlength="500" placeholder="Lý do từ chối" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger w-100" onclick="return confirm('Từ chối yêu cầu #@r.MaYC?');">Từ chối</button>
+                                    </form>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="small">
+                                    @if (r.GiaThuXacNhan.HasValue)
+                                    {
+                                        <span class="fw-bold text-success">Đã duyệt: @r.GiaThuXacNhan.Value.ToString("N0") đ</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Không áp giá thu.</span>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(r.GhiChuAdmin))
+                                    {
+                                        <div class="text-muted mt-1">@r.GhiChuAdmin</div>
+                                    }
+                                    @if (r.NgayXuLyUtc.HasValue)
+                                    {
+                                        <div class="text-muted mt-1">Xử lý: @r.NgayXuLyUtc.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
+                                    }
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="card-body text-center text-muted py-5">Chưa có yêu cầu thu cũ.</div>
+    }
+</div>

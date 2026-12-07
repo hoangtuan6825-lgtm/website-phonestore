@@ -1,0 +1,89 @@
+@model BaiViet
+@using PhoneStore.Models.Entities
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.MaBV > 0 ? "Sửa bài viết" : "Viết bài mới";
+    var cats = ViewBag.Categories as IList<DanhMucBaiViet> ?? Array.Empty<DanhMucBaiViet>();
+    var stOpts = ViewBag.TrangThaiOpts as string[] ?? Array.Empty<string>();
+    string? pubLocal = Model.NgayXuatBanUtc.HasValue
+        ? Model.NgayXuatBanUtc.Value.ToLocalTime().ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture)
+        : null;
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="PostsManage">Bài viết</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@(Model.MaBV > 0 ? "#" + Model.MaBV : "Mới")</li>
+    </ol>
+</nav>
+
+<h1 class="admin-pro-page-title mb-4">@ViewData["Title"]</h1>
+
+<div class="card border-0 shadow-sm admin-pro-filter-card">
+    <div class="card-body p-4">
+        <form asp-action="PostEdit" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MaBV" />
+
+            <div class="col-md-8">
+                <label asp-for="TieuDe" class="form-label">Tiêu đề</label>
+                <input asp-for="TieuDe" class="form-control" />
+                <span asp-validation-for="TieuDe" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="MaDMBV" class="form-label">Danh mục</label>
+                <select asp-for="MaDMBV" class="form-select">
+                    @foreach (var c in cats.OrderBy(x => x.ThuTu))
+                    {
+                        <option value="@c.MaDMBV">@c.TenDanhMuc</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Slug" class="form-label">Slug (URL)</label>
+                <input asp-for="Slug" class="form-control" placeholder="Để trống → theo tiêu đề (bài mới)" />
+                <span asp-validation-for="Slug" class="text-danger small"></span>
+                <div class="form-text small">URL thân thiện, không trùng khoảng trắng.</div>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="TrangThai" class="form-label">Trạng thái</label>
+                <select asp-for="TrangThai" class="form-select">
+                    @foreach (var s in stOpts)
+                    {
+                        <option value="@s">@s</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="NgayXuatBanUtcLocal">Ngày giờ xuất bản</label>
+                <input type="datetime-local"
+                       id="NgayXuatBanUtcLocal"
+                       name="NgayXuatBanUtc"
+                       value="@pubLocal"
+                       step="60"
+                       class="form-control" />
+                <div class="form-text small">Để trống — giữ hoặc gán khi «Đăng» (theo logic lưu).</div>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="TomTat" class="form-label">Tóm tắt</label>
+                <textarea asp-for="TomTat" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="NoiDung" class="form-label">Nội dung</label>
+                <textarea asp-for="NoiDung" class="form-control font-monospace small" rows="16"></textarea>
+                <span asp-validation-for="NoiDung" class="text-danger small"></span>
+                <div class="form-text small">Cho phép HTML (tin hiển thị shop dùng Html.Raw).</div>
+            </div>
+
+            <div class="col-12 d-flex flex-wrap gap-2">
+                <button type="submit" class="btn admin-pro-btn-primary">Lưu</button>
+                <a asp-action="PostsManage" class="btn btn-outline-secondary">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>

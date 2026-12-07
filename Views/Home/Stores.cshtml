@@ -1,0 +1,43 @@
+@model List<ChiNhanh>
+@using PhoneStore.Models.Entities
+@{
+    ViewData["Title"] = "Hệ thống cửa hàng";
+}
+
+<div class="cps-detail-box p-4 p-md-5 mb-4">
+    <h1 class="h3 fw-bold mb-3">Cửa hàng</h1>
+    <p class="text-secondary mb-4">Danh sách showroom được cập nhật thường xuyên. Giờ mở cửa có thể thay đổi trong dịp lễ.</p>
+
+    <div class="table-responsive rounded-3 border bg-white mb-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã</th>
+                    <th>Showroom</th>
+                    <th>Khu vực / giờ</th>
+                    <th>TT</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model.OrderBy(x => x.MaChiNhanh))
+            {
+                <tr>
+                    <td><code class="small">@r.MaChiNhanh</code></td>
+                    <td class="fw-semibold">@r.TenChiNhanh</td>
+                    <td class="small">@(r.KhuVuc ?? "—")</td>
+                    <td>
+                        @if (r.HoatDong)
+                        {
+                            <span class="badge bg-success-subtle text-success-emphasis border rounded-pill">Mở</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary-subtle border rounded-pill">Đóng</span>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

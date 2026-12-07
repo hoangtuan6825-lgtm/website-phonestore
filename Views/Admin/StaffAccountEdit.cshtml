@@ -1,0 +1,56 @@
+@model TaiKhoan
+@{
+    ViewData["Title"] = "Sửa nhân viên";
+    var hoTen = ViewBag.HoTenNv as string;
+    var sdt = ViewBag.SdtNv as string;
+    var chucVu = ViewBag.ChucVuNv as string;
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="StaffAccounts">Nhân viên</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Username</li>
+    </ol>
+</nav>
+
+<h1 class="admin-pro-page-title mb-4">Sửa nhân viên — @Model.Username</h1>
+
+<div class="card border-0 shadow-sm admin-pro-filter-card">
+    <div class="card-body p-4">
+        <form asp-action="StaffAccountEdit" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.MaTK" />
+            <div class="col-md-6">
+                <label class="form-label text-muted small">Username</label>
+                <input type="text" class="form-control" value="@Model.Username" disabled />
+            </div>
+            <div class="col-md-6">
+                <div class="form-check form-switch mt-4 pt-2">
+                    <input class="form-check-input admin-pro-switch" type="checkbox" name="trangThi" value="true" id="ttNv" @(Model.TrangThai ? "checked" : null) />
+                    <label class="form-check-label" for="ttNv">Cho phép đăng nhập</label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Họ tên</label>
+                <input name="hoTen" class="form-control" maxlength="100" value="@hoTen" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">SĐT</label>
+                <input name="sdt" class="form-control" maxlength="15" value="@sdt" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Chức vụ</label>
+                <input name="chucVu" class="form-control" maxlength="50" value="@chucVu" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Mật khẩu mới <span class="text-muted fw-normal">(để trống nếu giữ)</span></label>
+                <input name="newPassword" type="password" class="form-control" minlength="6" autocomplete="new-password" />
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn admin-pro-btn-primary">Lưu</button>
+                <a asp-action="StaffAccounts" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>

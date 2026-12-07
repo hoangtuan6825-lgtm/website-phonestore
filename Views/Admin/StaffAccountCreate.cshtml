@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Thêm nhân viên";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="StaffAccounts">Nhân viên</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Thêm</li>
+    </ol>
+</nav>
+
+<h1 class="admin-pro-page-title mb-4">Thêm tài khoản nhân viên</h1>
+
+<div class="card border-0 shadow-sm admin-pro-filter-card">
+    <div class="card-body p-4">
+        <form asp-action="StaffAccountCreate" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Tên đăng nhập</label>
+                <input name="username" class="form-control" required maxlength="50" autocomplete="off" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Mật khẩu</label>
+                <input name="password" type="password" class="form-control" required minlength="6" autocomplete="new-password" />
+                <div class="form-text">Tối thiểu 6 ký tự.</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Họ tên hiển thị</label>
+                <input name="hoTen" class="form-control" maxlength="100" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">SĐT</label>
+                <input name="sdt" class="form-control" maxlength="15" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Chức vụ</label>
+                <input name="chucVu" class="form-control" maxlength="50" placeholder="Nhân viên bán hàng" />
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn admin-pro-btn-primary">Tạo tài khoản</button>
+                <a asp-action="StaffAccounts" class="btn btn-outline-secondary">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>

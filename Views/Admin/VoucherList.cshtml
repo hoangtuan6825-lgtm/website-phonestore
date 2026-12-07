@@ -1,0 +1,121 @@
+@model AdminVouchersPageViewModel
+@{
+    ViewData["Title"] = "Mã giảm giá";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Mã giảm giá</li>
+    </ol>
+</nav>
+
+<div class="mb-4">
+    <h1 class="admin-pro-page-title mb-1">Mã giảm giá</h1>
+    <p class="text-muted small mb-0">
+        Áp vào <strong>tổng tạm tính sản phẩm trong giỏ</strong> (không trừ phí ship). Mã không phân biệt hoa thường. Khi hủy đơn trước hoàn thành, lượt dùng được hoàn lại.
+    </p>
+</div>
+
+<div class="rounded-3 border bg-white mb-4 overflow-hidden shadow-sm admin-pro-filter-card">
+    <div class="px-3 py-2 bg-light border-bottom small fw-semibold">Thêm mã</div>
+    <div class="p-3">
+        <form asp-action="VoucherSave" method="post" class="admin-voucher-add-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="MaGG" value="0" />
+            <div class="admin-voucher-add-grid">
+                <div class="admin-voucher-add-field">
+                    <label class="form-label small mb-1" for="nwMaCode">Mã</label>
+                    <input id="nwMaCode" name="MaCode" class="form-control form-control-sm" placeholder="VIP10" maxlength="40" required autocomplete="off" />
+                </div>
+                <div class="admin-voucher-add-field">
+                    <span class="form-label small mb-1 d-block" id="nwLaPtHdr">Loại giảm</span>
+                    <div class="admin-voucher-type-toggle" role="group" aria-labelledby="nwLaPtHdr">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="LaPhanTram" id="nwLaPt" value="true" checked />
+                            <label class="form-check-label small" for="nwLaPt">Theo %</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-voucher-add-field">
+                    <label class="form-label small mb-1" for="nwGiaTri">Giá trị</label>
+                    <input id="nwGiaTri" name="GiaTri" class="form-control form-control-sm" type="number" step="0.01" min="0.01" required />
+                </div>
+                <div class="admin-voucher-add-field">
+                    <label class="form-label small mb-1" for="nwDonToiThieu">Đơn tối thiểu</label>
+                    <input id="nwDonToiThieu" name="DonToiThieu" class="form-control form-control-sm" type="number" step="1" min="0" value="0" />
+                </div>
+                <div class="admin-voucher-add-field">
+                    <label class="form-label small mb-1" for="nwSoLan">Giới hạn lượt</label>
+                    <input id="nwSoLan" name="SoLanToiDa" class="form-control form-control-sm" type="number" min="1" placeholder="∞" />
+                </div>
+                <div class="admin-voucher-add-field admin-voucher-add-field--action">
+                    <span class="form-label small mb-1 d-block user-select-none" aria-hidden="true">&nbsp;</span>
+                    <button type="submit" class="btn admin-pro-btn-primary btn-sm w-100 fw-bold text-nowrap">Thêm</button>
+                </div>
+            </div>
+        </form>
+        <p class="small text-muted mb-0 mt-2">Thời hạn thêm nhanh: <strong>từ hôm nay đến 2 năm</strong>.</p>
+    </div>
+</div>
+
+<div class="table-responsive rounded-3 border bg-white shadow-sm">
+    <table class="table table-sm table-hover align-middle mb-0 admin-voucher-table">
+        <colgroup>
+            <col style="width:12%" />
+            <col style="width:7%" />
+            <col style="width:12%" />
+            <col style="width:12%" />
+            <col style="width:10%" />
+            <col style="width:27%" />
+            <col style="width:20%" />
+        </colgroup>
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Mã</th>
+                <th scope="col" class="text-center">Loại</th>
+                <th scope="col" class="text-end">Giá trị</th>
+                <th scope="col" class="text-end">Đơn tối thiểu</th>
+                <th scope="col" class="text-center">Lượt</th>
+                <th scope="col">Hiệu lực <span class="text-muted fw-normal">(UTC)</span></th>
+                <th scope="col" class="text-end text-nowrap">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model.Vouchers)
+            {
+                <tr>
+                    <td class="fw-semibold text-danger text-break">@v.MaCode</td>
+                    <td class="small text-center">@(v.LaPhanTram ? "%" : "VND")</td>
+                    <td class="text-end small text-nowrap">@(v.LaPhanTram ? $"{v.GiaTri:n0} %" : v.GiaTri.ToString("N0") + " đ")</td>
+                    <td class="text-end small text-nowrap">@v.DonToiThieu.ToString("N0") đ</td>
+                    <td class="small text-center text-nowrap">@(v.SoLanToiDa.HasValue ? $"{v.SoLanDaDung}/{v.SoLanToiDa}" : $"{v.SoLanDaDung}/∞")</td>
+                    <td class="small admin-voucher-valid-cell">
+                        <span class="text-nowrap">@v.NgayBatDauUtc.ToString("yyyy-MM-dd")</span>
+                        <span class="text-muted px-1">→</span>
+                        <span class="text-nowrap">@v.NgayKetThucUtc.ToString("yyyy-MM-dd")</span>
+                    </td>
+                    <td class="text-end">
+                        <div class="d-flex flex-wrap align-items-center justify-content-end gap-2 admin-voucher-actions">
+                            <span class="badge rounded-pill @(v.HoatDong ? "bg-success" : "bg-secondary")">@(v.HoatDong ? "Bật" : "Tắt")</span>
+                            <form asp-action="VoucherToggle" method="post" class="d-inline m-0">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@v.MaGG" />
+                                <button type="submit" class="btn btn-sm btn-link p-0 small text-decoration-none">Đảo</button>
+                            </form>
+                            <form asp-action="VoucherDelete" method="post" class="d-inline m-0" onsubmit="return confirm('Xóa mã @v.MaCode?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@v.MaGG" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (!Model.Vouchers.Any())
+{
+    <p class="text-muted small mt-3 mb-0">Chưa có mã.</p>
+}

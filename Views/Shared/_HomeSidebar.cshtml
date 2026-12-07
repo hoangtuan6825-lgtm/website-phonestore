@@ -1,0 +1,75 @@
+@model IReadOnlyList<PhoneStore.Models.Entities.DanhMuc>
+@{
+    int? NavDm(string ten) => Model.FirstOrDefault(c => string.Equals(c.TenDM, ten, StringComparison.Ordinal))?.MaDM;
+
+    var dt = NavDm("Điện thoại");
+    var lk = NavDm("Linh kiện điện thoại");
+    var dtHref = Url.Action("Index", "Product", new { maDm = dt }) ?? "#";
+    var lkHref = Url.Action("Index", "Product", new { maDm = lk }) ?? "#";
+}
+<nav class="cps-home-sidebar shadow-sm" aria-label="Danh mục sản phẩm">
+    @{
+        void Row(string line1, string? line2, string href, int iconKind)
+        {
+            <a class="cps-side-row" href="@href">
+                <span class="cps-side-ico">
+                    @switch (iconKind)
+                    {
+                        case 1:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 3h8a2 2 0 012 2v14l-6-3-6 3V5a2 2 0 012-2z"/></svg>
+                            break;
+                        case 2:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 6h16v10H4V6zm2 12h12v2H6v-2z"/></svg>
+                            break;
+                        case 3:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 108 17V7h4V3h-4zm2 13a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            break;
+                        case 4:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm1-13h-2v6l5.25 3.15.75-1.23-4-2.42V7z"/></svg>
+                            break;
+                        case 5:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M10 2v2h4V2h2v2h3v18H5V4h3V2h2zm1 9h2v7h-2v-7zm-4 3h2v4H7v-4zm8 1h2v3h-2v-3z"/></svg>
+                            break;
+                        case 6:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2l4 4h-3v7H9V6H6l6-6zm6 12v8H6v-8h12zm-8 2v4h6v-4h-6z"/></svg>
+                            break;
+                        case 7:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16v4H4V4zm0 6h10v10H4V10zm12 6h6v10h-6V16z"/></svg>
+                            break;
+                        case 8:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M5 4h14v16H5V4zm2 14h10V6H7v12zm2-9h6v2H9V9zm0 4h6v2H9v-2z"/></svg>
+                            break;
+                        case 9:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 6V3L8 7l4 4V8c2.76 0 5 2.24 5 5 0 1.38-.56 2.64-1.47 3.54l1.42 1.42C17.96 16.41 19 14.31 19 12c0-3.87-3.13-7-7-7zm-6 6c0-1.38.56-2.64 1.47-3.54L6.05 7.04C6.04 7.03 6 12 6c0 3.87 3.13 7 7 7v3l4-4-4-4v3c-2.76 0-5-2.24-5-5z"/></svg>
+                            break;
+                        case 10:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16zm-10-9l6 3.46v6L11 17v-10z"/></svg>
+                            break;
+                        case 11:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm2.07-7.75l-.9.92c-.72.73-1.17 1.33-1.17 2.83h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+                            break;
+                        case 12:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19 3H5a2 2 0 00-2 2v14l4-4h14a2 2 0 002-2V5a2 2 0 00-2-2zm0 12H8l-2 2V5h13v10z"/></svg>
+                            break;
+                        default:
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2l10 20H2L12 2zm0 4.5L6.5 18h11L12 6.5z"/></svg>
+                            break;
+                    }
+                </span>
+                <span class="cps-side-txt">
+                    <span class="cps-side-line1">@line1</span>
+                    @if (!string.IsNullOrEmpty(line2))
+                    {
+                        <span class="cps-side-line2">@line2</span>
+                    }
+                </span>
+                <span class="cps-side-chev" aria-hidden="true">›</span>
+            </a>
+        }
+
+        Row("Điện thoại", "iPhone · Samsung · Xiaomi", dtHref, 1);
+        Row("Linh kiện điện thoại", "Ốp, sạc, cáp, kính…", lkHref, 6);
+        Row("Thu cũ đổi mới", null, Url.Action("TradeIn", "Home") ?? "#", 9);
+        Row("Khuyến mãi", null, Url.Action("Promotion", "Product") ?? "#", 11);
+    }
+</nav>

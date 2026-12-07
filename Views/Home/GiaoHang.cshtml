@@ -1,0 +1,80 @@
+@model SupportPolicyPageVm
+@{
+    ViewData["Title"] = "Chính sách giao hàng";
+}
+
+<div class="container py-4 py-md-5">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Giao hàng</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="cps-detail-box p-4 p-md-5 mb-4">
+                <h1 class="h3 fw-bold mb-3">Chính sách giao hàng</h1>
+                <p class="lead text-secondary small mb-4">
+                    PhoneStore giao hàng toàn quốc qua đối tác vận chuyển uy tín. Thời gian và phí được hiển thị khi đặt hàng theo khu vực bạn chọn.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">1. Phạm vi &amp; thời gian</h2>
+                <ul class="small text-secondary">
+                    <li><strong>Nội thành TP.HCM / Hà Nội:</strong> Giao trong <strong>24–48 giờ</strong> làm việc kể từ khi đơn được xác nhận (trừ ngày lễ, cao điểm).</li>
+                    <li><strong>Tỉnh thành khác:</strong> <strong>2–5 ngày</strong> làm việc tùy địa phương và điều kiện thời tiết / vận hành đơn vị vận chuyển.</li>
+                    <li>Hàng đặt trước / phiên bản giới hạn có thể có lịch giao riêng — nhân viên sẽ gọi xác nhận.</li>
+                </ul>
+
+                <h2 class="h5 fw-bold mt-4">2. Phí vận chuyển</h2>
+                <div class="table-responsive rounded-3 border mb-3">
+                    <table class="table table-sm mb-0 align-middle">
+                        <thead class="table-light"><tr><th>Khu vực</th><th>Miễn phí</th><th>Phí áp dụng</th></tr></thead>
+                        <tbody class="small">
+                            <tr>
+                                <td>Nội thành TP.HCM / Hà Nội</td>
+                                <td>Đơn từ <strong>300.000 đ</strong></td>
+                                <td><strong>29.000 đ</strong> nếu dưới ngưỡng</td>
+                            </tr>
+                            <tr>
+                                <td>Toàn quốc (ngoại thành, tỉnh khác)</td>
+                                <td>Đơn từ <strong>500.000 đ</strong></td>
+                                <td><strong>39.000 đ</strong> nếu dưới ngưỡng</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small text-secondary mb-0">Mức phí có thể điều chỉnh theo chương trình khuyến mãi; giá cuối hiển thị tại bước thanh toán là giá áp dụng cho đơn của bạn.</p>
+
+                <h2 class="h5 fw-bold mt-4">3. Kiểm tra khi nhận hàng</h2>
+                <ul class="small text-secondary">
+                    <li>Vui lòng <strong>quay video / chụp ảnh</strong> khui thùng khi nhận để thuận tiện xử lý nếu phát hiện sai sót.</li>
+                    <li>Kiểm tra seal, phụ kiện và ngoại hình máy trước khi ký nhận.</li>
+                    <li>Với đơn <strong>COD</strong>, có thể kiểm tra ngoại quan và khởi động máy tại chỗ theo hướng dẫn shipper.</li>
+                </ul>
+
+                <h2 class="h5 fw-bold mt-4">4. Hoãn / không nhận hàng</h2>
+                <p class="small text-secondary mb-0">
+                    Nếu không liên lạc được sau nhiều lần gọi, đơn có thể được hoàn kho. Bạn có thể liên hệ hotline để sắp xếp giao lại. Trường hợp từ chối nhận không có lý do chính đáng sau khi đã giao tới có thể phát sinh phí hoàn/chuyển hoàn theo quy định đơn vị vận chuyển.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">5. Liên hệ</h2>
+                <p class="small text-secondary mb-0">
+                    Hotline mua hàng &amp; giao hàng: <a href="tel:18002097" class="fw-semibold text-danger text-decoration-none">1800 2097</a> (7h30–22h). Cập nhật trạng thái đơn tại mục <a asp-controller="Order" asp-action="MyOrders">Đơn hàng của tôi</a> sau khi đăng nhập.
+                </p>
+            </div>
+
+            <partial name="_SupportFaqAccordion" model="Model.Faqs" />
+        </div>
+        <div class="col-lg-4">
+            <partial name="_SupportPolicyNav" model="Model.ActiveKey" />
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body small">
+                    <div class="fw-bold mb-2">Cần hỗ trợ gấp?</div>
+                    <p class="text-secondary mb-2">Đội ngũ PhoneStore hỗ trợ đổi lịch giao, đổi địa chỉ trước khi đơn rời kho.</p>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-danger btn-sm fw-semibold">Gửi yêu cầu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

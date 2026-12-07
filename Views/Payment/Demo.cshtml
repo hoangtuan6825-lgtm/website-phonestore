@@ -1,0 +1,81 @@
+@model PaymentDemoViewModel
+@{
+    ViewData["Title"] = "Thanh toán " + Model.ProviderLabel;
+    var isMoMo = string.Equals(Model.Provider, CheckoutShipping.Payments.MoMo, StringComparison.Ordinal);
+    var accent = isMoMo ? "#d82d8b" : "#c31e2c";
+    var brand = isMoMo ? "MoMo" : "VNPAY";
+}
+
+<style>
+    .pay-demo-wrap { max-width: 520px; margin: 0 auto; }
+    .pay-demo-card { border: 0; border-radius: 1rem; overflow: hidden; box-shadow: 0 12px 40px rgba(15,23,42,.12); }
+    .pay-demo-head { background: @accent; color: #fff; padding: 1.25rem 1.5rem; }
+    .pay-demo-head .brand { letter-spacing: .12em; font-weight: 800; font-size: .8rem; }
+    .pay-demo-amt { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
+</style>
+
+<div class="pay-demo-wrap py-3">
+    <div class="pay-demo-card card">
+        <div class="pay-demo-head">
+            <div class="brand">@brand SANDBOX</div>
+            <h1 class="h5 fw-bold mb-0 mt-1">Xác nhận thanh toán</h1>
+        </div>
+        <div class="card-body p-4">
+            <p class="text-muted small mb-4">Đây là cổng demo chạy ngay trên PhoneStore (localhost). Điền khóa merchant thật và tắt UseHostedDemo khi muốn gọi VNPay/MoMo sandbox.</p>
+
+            <div class="text-center mb-4">
+                <div class="text-muted small text-uppercase">Số tiền</div>
+                <div class="pay-demo-amt text-dark">@Model.Amount.ToString("N0") <span class="fs-6 fw-semibold">đ</span></div>
+            </div>
+
+            <div class="text-center mb-4">
+                <p class="small text-muted mb-2">Quét mã QR để thanh toán qua @(isMoMo ? "MoMo" : "VNPay") / ngân hàng</p>
+                <div class="d-inline-block p-3 bg-white border rounded-3 shadow-sm">
+                    <img src="@PaymentQrDemo.StaticQrImageUrl" width="240" height="240" class="img-fluid d-block mx-auto" alt="Mã QR thanh toán @brand" />
+                </div>
+                <p class="small text-muted mt-2 mb-0">
+                    @PaymentQrDemo.BankName — @PaymentQrDemo.AccountHolder<br />
+                    STK: <code>@PaymentQrDemo.AccountNumber</code>
+                </p>
+            </div>
+
+            <ul class="list-unstyled small vstack gap-2 mb-4">
+                <li class="d-flex justify-content-between"><span class="text-muted">Đơn hàng</span><span class="fw-semibold">#@Model.MaDh</span></li>
+                <li class="d-flex justify-content-between"><span class="text-muted">Cổng</span><span class="fw-semibold">@Model.ProviderLabel</span></li>
+                <li class="d-flex justify-content-between gap-3"><span class="text-muted">Mã GD</span><span class="fw-semibold text-break text-end">@Model.OrderRef</span></li>
+                @if (Model.Order != null)
+                {
+                    <li class="d-flex justify-content-between"><span class="text-muted">Người nhận</span><span class="fw-semibold text-end">@Model.Order.HoTenNhan</span></li>
+                    <li class="d-flex justify-content-between"><span class="text-muted">SĐT</span><span class="fw-semibold">@Model.Order.SDTNhan</span></li>
+                }
+            </ul>
+
+            @if (Model.Order?.ChiTietDonHangs?.Any() == true)
+            {
+                <div class="border rounded-3 mb-4 overflow-hidden">
+                    <div class="bg-light px-3 py-2 small fw-semibold">Sản phẩm</div>
+                    <ul class="list-unstyled mb-0 small px-3 py-2">
+                        @foreach (var c in Model.Order.ChiTietDonHangs)
+                        {
+                            var ten = string.IsNullOrWhiteSpace(c.SanPham?.TenSP) ? $"SP #{c.MaSP}" : c.SanPham!.TenSP;
+                            <li class="d-flex justify-content-between py-1">
+                                <span>@ten × @c.SoLuong</span>
+                                <span>@((c.DonGia * c.SoLuong).ToString("N0")) đ</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <form asp-action="DemoConfirm" method="post" class="d-grid gap-2">
+                <input type="hidden" name="provider" value="@Model.Provider" />
+                <input type="hidden" name="orderRef" value="@Model.OrderRef" />
+                <input type="hidden" name="amount" value="@Model.Amount.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" />
+                <input type="hidden" name="exp" value="@Model.Exp" />
+                <input type="hidden" name="sig" value="@Model.Sig" />
+                <button type="submit" name="paid" value="true" class="btn btn-lg text-white fw-semibold" style="background:@accent;">Thanh toán thành công</button>
+                <button type="submit" name="paid" value="false" class="btn btn-outline-secondary">Hủy thanh toán</button>
+            </form>
+        </div>
+    </div>
+</div>

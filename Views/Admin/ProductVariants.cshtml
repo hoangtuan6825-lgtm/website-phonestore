@@ -1,0 +1,186 @@
+@model AdminProductVariantsViewModel
+@using PhoneStore.Models.Entities
+@functions {
+    static string DisplaySku(SanPham v) =>
+        string.IsNullOrWhiteSpace(v.Sku) ? $"PRD-{v.MaSP:D6}" : v.Sku!;
+}
+@{
+    ViewData["Title"] = "Phiên bản sản phẩm";
+    var productsUrl = Url.Action("ProductList", "Admin") ?? "";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a href="@productsUrl">Sản phẩm</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.SeriesTitle</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <h1 class="admin-pro-page-title mb-1">Phiên bản sản phẩm</h1>
+        <p class="text-muted small mb-0">Dòng: <strong>@Model.SeriesTitle</strong> · Mã neo #@Model.AnchorMaSp</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <form asp-action="ProductVariantAddNew" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="anchorId" value="@Model.AnchorMaSp" />
+            <button type="submit" class="btn admin-pro-btn-primary fw-semibold px-3">+ Thêm phiên bản mới</button>
+        </form>
+        <a class="btn btn-outline-secondary rounded-pill px-3" href="@productsUrl">← Danh sách SP</a>
+    </div>
+</div>
+
+<div class="card admin-pro-filter-card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <form method="get" asp-action="ProductVariants" asp-route-id="@Model.AnchorMaSp" class="row g-3 align-items-end">
+            <div class="col-md-4 col-lg-3">
+                <label class="form-label small fw-bold text-uppercase text-muted mb-1">Từ khóa</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted">⌕</span>
+                    <input type="search" name="q" value="@Model.Keyword" class="form-control border-start-0" placeholder="Tên phiên bản, SKU…" />
+                </div>
+            </div>
+            <div class="col-md-3 col-lg-2">
+                <label class="form-label small fw-bold text-uppercase text-muted mb-1">Dung lượng (ROM)</label>
+                <select name="rom" class="form-select">
+                    <option value="">Tất cả</option>
+                    @foreach (var r in Model.RomOptions)
+                    {
+                        if (Model.FilterRom == r)
+                        {
+                            <option value="@r" selected>@r</option>
+                        }
+                        else
+                        {
+                            <option value="@r">@r</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 col-lg-2">
+                <label class="form-label small fw-bold text-uppercase text-muted mb-1">Màu sắc</label>
+                <select name="mau" class="form-select">
+                    <option value="">Tất cả màu</option>
+                    @foreach (var m in Model.MauOptions)
+                    {
+                        if (Model.FilterMau == m)
+                        {
+                            <option value="@m" selected>@m</option>
+                        }
+                        else
+                        {
+                            <option value="@m">@m</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 col-lg-2">
+                <label class="form-label small fw-bold text-uppercase text-muted mb-1">Hiển thị</label>
+                <select name="tt" class="form-select">
+                    @foreach (var opt in new[] { ("", "Tất cả trạng thái"), ("on", "Đang hiển thị"), ("off", "Đang ẩn") })
+                    {
+                        if (Model.FilterTrangThai == opt.Item1)
+                        {
+                            <option value="@opt.Item1" selected>@opt.Item2</option>
+                        }
+                        else
+                        {
+                            <option value="@opt.Item1">@opt.Item2</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 col-lg-3 d-flex gap-2">
+                <button type="submit" class="btn admin-pro-btn-primary flex-grow-1 fw-semibold">Lọc dữ liệu</button>
+                <a class="btn btn-outline-secondary" asp-action="ProductVariants" asp-route-id="@Model.AnchorMaSp" title="Reset">↻</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="fw-bold">Danh sách biến thể của sản phẩm</span>
+        <span class="small text-muted">@Model.Variants.Count phiên bản (sau lọc)</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 admin-pro-variant-table">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th style="width:72px">Ảnh</th>
+                    <th>Thông tin phiên bản</th>
+                    <th>Thuộc tính biến thể</th>
+                    <th>SKU</th>
+                    <th class="text-end">Giá bán</th>
+                    <th class="text-center">Hiển thị</th>
+                    <th class="text-end pe-4">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model.Variants)
+                {
+                    var img = string.IsNullOrEmpty(v.HinhAnh) ? "/images/products/product-general.png" : v.HinhAnh;
+                    <tr>
+                        <td>
+                            <img src="@img" alt="" width="44" height="44" class="rounded border bg-white object-fit-contain p-1" loading="lazy" />
+                        </td>
+                        <td>
+                            <div class="fw-bold">@v.TenSP</div>
+                            <div class="small text-muted">ID: #@v.MaSP</div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                @if (!string.IsNullOrWhiteSpace(v.ROM) && v.ROM != "-")
+                                {
+                                    <span class="badge rounded-pill admin-pro-tag">Dung lượng: @v.ROM</span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(v.MauSac) && v.MauSac != "-")
+                                {
+                                    <span class="badge rounded-pill admin-pro-tag">Màu sắc: @v.MauSac</span>
+                                }
+                                @if ((!string.IsNullOrWhiteSpace(v.RAM) && v.RAM != "-") && string.IsNullOrWhiteSpace(v.ROM))
+                                {
+                                    <span class="badge rounded-pill admin-pro-tag">RAM: @v.RAM</span>
+                                }
+                            </div>
+                        </td>
+                        <td><code class="small admin-pro-sku">@DisplaySku(v)</code></td>
+                        <td class="text-end fw-bold text-danger">@v.Gia.ToString("N0") đ</td>
+                        <td class="text-center">
+                            <form asp-action="ProductVariantToggle" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@v.MaSP" />
+                                <input type="hidden" name="anchorId" value="@Model.AnchorMaSp" />
+                                <div class="form-check form-switch d-inline-flex justify-content-center">
+                                    <input class="form-check-input admin-pro-switch" type="checkbox" name="hienThi" value="true" @(v.HienThi ? "checked" : null) onchange="this.form.submit()" />
+                                </div>
+                            </form>
+                        </td>
+                        <td class="text-end text-nowrap pe-4">
+                            <form asp-action="ProductVariantDuplicate" method="post" class="d-inline" onsubmit="return confirm('Nhân bản phiên bản #@v.MaSP?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@v.MaSP" />
+                                <input type="hidden" name="anchorId" value="@Model.AnchorMaSp" />
+                                <button type="submit" class="btn btn-link btn-sm text-secondary p-1" title="Nhân bản">⎘</button>
+                            </form>
+                            <a class="btn btn-link btn-sm text-primary p-1" asp-action="ProductEdit" asp-route-id="@v.MaSP" title="Sửa">✎</a>
+                            <form asp-action="ProductDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa phiên bản #@v.MaSP?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@v.MaSP" />
+                                <button type="submit" class="btn btn-link btn-sm text-danger p-1" title="Xóa">🗑</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Variants.Any())
+    {
+        <div class="card-body text-center text-muted py-5">
+            Không có phiên bản khớp bộ lọc.
+            <a asp-action="ProductVariants" asp-route-id="@Model.AnchorMaSp">Xóa lọc</a>
+        </div>
+    }
+</div>

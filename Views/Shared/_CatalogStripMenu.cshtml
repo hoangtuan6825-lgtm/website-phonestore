@@ -1,0 +1,372 @@
+@model List<CatalogStripTabVm>
+@using System.Globalization
+@using PhoneStore.Models.Entities
+@using PhoneStore.Models.ViewModels
+@using PhoneStore.Services
+@{
+    var tplPrefix = ViewData["CatalogTplPrefix"] as string ?? "";
+    var mobile = ViewData["CatalogStripMobile"] as bool? == true;
+    var stackClass = mobile ? " cps-cat-split--stack" : "";
+    var categoryTabs = Model.Where(t => t.Kind == CatalogStripTabKind.Category).ToList();
+    var promoTab = Model.FirstOrDefault(t => t.Kind == CatalogStripTabKind.Promotion);
+    var tradeTab = Model.FirstOrDefault(t => t.Kind == CatalogStripTabKind.TradeIn);
+    var allTab = Model.FirstOrDefault(t => t.Kind == CatalogStripTabKind.AllProducts);
+}
+
+<div class="cps-cat-split@stackClass" data-cps-cat-root data-cps-mobile="@(mobile ? "true" : "false")" data-cps-variant-url="@Url.Action("VariantChips", "Product")">
+    <div class="cps-cat-vertical-scroll">
+        <p class="cps-cat-vgrp-label mb-1 px-1">Danh mục</p>
+        @foreach (var tab in categoryTabs)
+        {
+            var tid = $"{tplPrefix}cps-tpl-dm-{tab.MaDm}";
+            var catUrl = Url.Action("Index", "Product", new { maDm = tab.MaDm })!;
+            <a href="@catUrl"
+               class="cps-cat-category-only"
+               data-cps-cat-trigger="category"
+               data-template-id="@tid"
+               data-view-url="@catUrl">
+                @tab.Label
+            </a>
+        }
+
+        <p class="cps-cat-vgrp-label mb-1 px-1 mt-2">Khác</p>
+        @if (promoTab != null)
+        {
+            var promoUrl = Url.Action("Promotion", "Product")!;
+            <a href="@promoUrl"
+               class="cps-cat-category-only"
+               data-cps-cat-trigger="category"
+               data-template-id="@($"{tplPrefix}cps-tpl-promo")"
+               data-view-url="@promoUrl">
+                @promoTab.Label
+            </a>
+        }
+        @if (tradeTab != null)
+        {
+            var tradeUrl = Url.Action("TradeIn", "Home")!;
+            <a href="@tradeUrl"
+               class="cps-cat-category-only"
+               data-cps-cat-trigger="tradein"
+               data-view-url="@tradeUrl">
+                @tradeTab.Label
+            </a>
+        }
+        @if (allTab != null)
+        {
+            var allUrl = Url.Action("Index", "Product")!;
+            <a href="@allUrl"
+               class="cps-cat-category-only"
+               data-cps-cat-trigger="category"
+               data-template-id="@($"{tplPrefix}cps-tpl-all")"
+               data-view-url="@allUrl">
+                @allTab.Label
+            </a>
+        }
+    </div>
+
+    <div class="cps-cat-detail-pane">
+        <div class="cps-cat-detail-main">
+            <div class="cps-cat-products-host-wrap">
+                <div class="cps-cat-products-host d-none"></div>
+            </div>
+            <div class="cps-cat-detail-product d-none">
+                <div class="cps-cat-detail-img-wrap mb-2">
+                    <img class="cps-cat-detail-img" src="@ProductCatalogImages.DefaultPlaceholder" alt="" loading="lazy" />
+                </div>
+                <h3 class="h6 fw-bold mb-1 cps-cat-detail-title">—</h3>
+                <p class="text-danger fw-bold mb-2 cps-cat-detail-price">—</p>
+                <div class="cps-cat-detail-variants-wrap d-none">
+                    <p class="small fw-bold mb-1 text-muted text-uppercase cps-cat-variant-heading">Phiên bản</p>
+                    <div class="cps-cat-detail-variants d-flex flex-wrap gap-1 mb-2"></div>
+                </div>
+                <a class="btn btn-danger btn-sm w-100 fw-bold cps-cat-detail-link" href="#">Xem chi tiết sản phẩm</a>
+            </div>
+            <div class="cps-cat-detail-tradein d-none small">
+                <h3 class="h6 fw-bold mb-2">Thu cũ đổi mới</h3>
+                <p class="text-muted mb-3">Mang máy cũ đến cửa hàng để được báo giá thu và hỗ trợ lên đời máy mới.</p>
+                <a class="btn btn-outline-danger btn-sm fw-bold w-100 mb-2" asp-controller="Home" asp-action="TradeIn">Chương trình thu cũ</a>
+                <a class="btn btn-outline-secondary btn-sm w-100" asp-controller="Product" asp-action="Promotion">Khuyến mãi lên đời</a>
+            </div>
+        </div>
+        <div class="cps-cat-detail-foot">
+            <div class="cps-cat-detail-empty text-muted small mb-0">Di chuột hoặc chọn <strong>danh mục</strong> bên trái — danh sách gợi ý hiển thị <strong>bên phải</strong>. Bấm tên danh mục để vào trang đầy đủ.</div>
+            <div class="cps-cat-detail-pick-hint text-muted small d-none mb-0 mt-1">Chọn một sản phẩm trong lưới bên phải để xem nhanh chi tiết.</div>
+        </div>
+    </div>
+</div>
+
+@foreach (var tab in categoryTabs)
+{
+    var tid = $"{tplPrefix}cps-tpl-dm-{tab.MaDm}";
+    <template id="@tid">
+        @if (tab.Products.Any())
+        {
+            foreach (var p in tab.Products)
+            {
+                <button type="button"
+                        class="cps-cat-vrow cps-cat-vrow--pick"
+                        data-has-detail="true"
+                        data-kind="product"
+                        data-ma-sp="@p.MaSP"
+                        data-img="@p.HinhAnh"
+                        data-title="@p.TenSP"
+                        data-price="@p.Gia.ToString(CultureInfo.InvariantCulture)"
+                        data-url="@Url.Action("Details", "Product", new { id = p.MaSP })">
+                    <span class="cps-cat-vrow-thumb"><img src="@(p.HinhAnh ?? ProductCatalogImages.UrlForProductName(p.TenSP))" alt="" loading="lazy" /></span>
+                    <span class="cps-cat-vrow-text">
+                        <span class="cps-cat-vrow-name fw-semibold small">@p.TenSP</span>
+                        <span class="cps-cat-vrow-price small text-danger fw-bold">@p.Gia.ToString("N0") đ</span>
+                    </span>
+                </button>
+            }
+        }
+        else
+        {
+            <a class="cps-cat-vrow cps-cat-vrow--link" href="@Url.Action("Index", "Product", new { maDm = tab.MaDm })">
+                <span class="cps-cat-vrow-text"><span class="small">Chưa có SP trong danh mục — xem trang danh mục</span></span>
+            </a>
+        }
+    </template>
+}
+
+@if (promoTab != null)
+{
+    <template id="@($"{tplPrefix}cps-tpl-promo")">
+        @if (promoTab.Products.Any())
+        {
+            foreach (var p in promoTab.Products)
+            {
+                <button type="button"
+                        class="cps-cat-vrow cps-cat-vrow--pick"
+                        data-has-detail="true"
+                        data-kind="product"
+                        data-ma-sp="@p.MaSP"
+                        data-img="@p.HinhAnh"
+                        data-title="@p.TenSP"
+                        data-price="@p.Gia.ToString(CultureInfo.InvariantCulture)"
+                        data-url="@Url.Action("Details", "Product", new { id = p.MaSP })">
+                    <span class="cps-cat-vrow-thumb"><img src="@(p.HinhAnh ?? ProductCatalogImages.UrlForProductName(p.TenSP))" alt="" loading="lazy" /></span>
+                    <span class="cps-cat-vrow-text">
+                        <span class="cps-cat-vrow-name fw-semibold small">@p.TenSP</span>
+                        <span class="cps-cat-vrow-price small text-danger fw-bold">@p.Gia.ToString("N0") đ</span>
+                    </span>
+                </button>
+            }
+        }
+        else
+        {
+            <a class="cps-cat-vrow cps-cat-vrow--link text-danger" asp-controller="Product" asp-action="Promotion">Chưa có KM — xem trang khuyến mãi</a>
+        }
+    </template>
+}
+
+@if (allTab != null)
+{
+    <template id="@($"{tplPrefix}cps-tpl-all")">
+        @foreach (var p in allTab.Products.Take(24))
+        {
+            <button type="button"
+                    class="cps-cat-vrow cps-cat-vrow--pick"
+                    data-has-detail="true"
+                    data-kind="product"
+                    data-ma-sp="@p.MaSP"
+                    data-img="@p.HinhAnh"
+                    data-title="@p.TenSP"
+                    data-price="@p.Gia.ToString(CultureInfo.InvariantCulture)"
+                    data-url="@Url.Action("Details", "Product", new { id = p.MaSP })">
+                <span class="cps-cat-vrow-thumb"><img src="@(p.HinhAnh ?? ProductCatalogImages.UrlForProductName(p.TenSP))" alt="" loading="lazy" /></span>
+                <span class="cps-cat-vrow-text">
+                    <span class="cps-cat-vrow-name fw-semibold small">@p.TenSP</span>
+                    <span class="cps-cat-vrow-price small text-danger fw-bold">@p.Gia.ToString("N0") đ</span>
+                </span>
+            </button>
+        }
+    </template>
+}
+
+<script>
+(function () {
+    function fmtMoney(v) {
+        try {
+            var n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.'));
+            if (isNaN(n)) return '—';
+            return new Intl.NumberFormat('vi-VN').format(Math.round(n)) + ' đ';
+        } catch (e) {
+            return '—';
+        }
+    }
+
+    function bind(root) {
+        if (!root || root.dataset.cpsCatBound === '1') return;
+        root.dataset.cpsCatBound = '1';
+
+        var mobile = root.getAttribute('data-cps-mobile') === 'true';
+        var scrollEl = root.querySelector('.cps-cat-vertical-scroll');
+        var hostWrap = root.querySelector('.cps-cat-products-host-wrap');
+        var host = root.querySelector('.cps-cat-products-host');
+        var paneProduct = root.querySelector('.cps-cat-detail-product');
+        var paneTradeIn = root.querySelector('.cps-cat-detail-tradein');
+        var paneEmpty = root.querySelector('.cps-cat-detail-empty');
+        var panePickHint = root.querySelector('.cps-cat-detail-pick-hint');
+        var imgEl = root.querySelector('.cps-cat-detail-img');
+        var titleEl = root.querySelector('.cps-cat-detail-title');
+        var priceEl = root.querySelector('.cps-cat-detail-price');
+        var linkEl = root.querySelector('.cps-cat-detail-link');
+        var variantsWrap = root.querySelector('.cps-cat-detail-variants-wrap');
+        var variantsInner = root.querySelector('.cps-cat-detail-variants');
+        var variantUrlBase = root.getAttribute('data-cps-variant-url');
+
+        function fetchVariantChips(maSp) {
+            if (!variantsWrap || !variantsInner || !variantUrlBase || !maSp) return;
+            variantsInner.innerHTML = '';
+            variantsWrap.classList.add('d-none');
+            fetch(variantUrlBase + '?id=' + encodeURIComponent(maSp), { headers: { 'Accept': 'application/json' } })
+                .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+                .then(function (data) {
+                    var items = (data && data.variants) ? data.variants : [];
+                    if (!items.length) return;
+                    variantsWrap.classList.remove('d-none');
+                    items.forEach(function (v) {
+                        var b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'cps-cat-variant-chip' + (v.current ? ' is-active' : '');
+                        b.setAttribute('data-has-detail', 'true');
+                        b.setAttribute('data-kind', 'product');
+                        b.setAttribute('data-ma-sp', String(v.id));
+                        b.setAttribute('data-img', v.img || '');
+                        b.setAttribute('data-title', v.tenSp || '');
+                        b.setAttribute('data-price', String(v.price));
+                        b.setAttribute('data-url', v.url || '#');
+                        b.textContent = v.label || '';
+                        b.addEventListener('click', function () {
+                            showProduct(b);
+                        });
+                        variantsInner.appendChild(b);
+                    });
+                })
+                .catch(function () { });
+        }
+
+        function syncProductsToMenuRow(btn) {
+            if (mobile || !scrollEl || !hostWrap || !btn) return;
+            var sr = scrollEl.getBoundingClientRect();
+            var br = btn.getBoundingClientRect();
+            var top = Math.round(br.top - sr.top);
+            top = Math.max(0, top);
+            hostWrap.style.paddingTop = top + 'px';
+        }
+
+        function resetProductsRowAlign() {
+            if (hostWrap) hostWrap.style.paddingTop = '0';
+        }
+
+        if (!mobile && scrollEl && !scrollEl.dataset.cpsCatScrollAlign) {
+            scrollEl.dataset.cpsCatScrollAlign = '1';
+            scrollEl.addEventListener('scroll', function () {
+                var a = root.querySelector('.cps-cat-category-only.is-active[data-cps-cat-trigger="category"]');
+                if (a) syncProductsToMenuRow(a);
+            });
+        }
+
+        function clearActiveCats() {
+            root.querySelectorAll('.cps-cat-category-only').forEach(function (x) { x.classList.remove('is-active'); });
+        }
+
+        function clearProductPick() {
+            root.querySelectorAll('.cps-cat-vrow--pick').forEach(function (x) { x.classList.remove('is-active'); });
+        }
+
+        function showProduct(btn) {
+            paneTradeIn.classList.add('d-none');
+            paneEmpty.classList.add('d-none');
+            panePickHint.classList.remove('d-none');
+            paneProduct.classList.remove('d-none');
+
+            var src = btn.getAttribute('data-img') || '/images/products/product-general.png';
+            imgEl.src = src;
+            imgEl.alt = btn.getAttribute('data-title') || '';
+            titleEl.textContent = btn.getAttribute('data-title') || '—';
+            priceEl.textContent = fmtMoney(btn.getAttribute('data-price'));
+            linkEl.href = btn.getAttribute('data-url') || '#';
+
+            clearProductPick();
+            btn.classList.add('is-active');
+
+            var maSp = btn.getAttribute('data-ma-sp');
+            fetchVariantChips(maSp);
+        }
+
+        function showTradeIn(btn) {
+            host.innerHTML = '';
+            host.classList.add('d-none');
+            resetProductsRowAlign();
+            paneProduct.classList.add('d-none');
+            panePickHint.classList.add('d-none');
+            paneEmpty.classList.add('d-none');
+            paneTradeIn.classList.remove('d-none');
+            if (variantsInner) variantsInner.innerHTML = '';
+            if (variantsWrap) variantsWrap.classList.add('d-none');
+
+            clearActiveCats();
+            btn.classList.add('is-active');
+        }
+
+        function loadCategoryTemplate(btn, tplId) {
+            var tpl = document.getElementById(tplId);
+            paneTradeIn.classList.add('d-none');
+            if (variantsInner) variantsInner.innerHTML = '';
+            if (variantsWrap) variantsWrap.classList.add('d-none');
+
+            host.innerHTML = '';
+            if (!tpl || !tpl.content) {
+                host.classList.add('d-none');
+                paneProduct.classList.add('d-none');
+                panePickHint.classList.add('d-none');
+                paneEmpty.classList.remove('d-none');
+                paneEmpty.textContent = 'Không tải được danh sách sản phẩm.';
+                resetProductsRowAlign();
+                return;
+            }
+
+            host.appendChild(document.importNode(tpl.content, true));
+            host.classList.remove('d-none');
+
+            paneProduct.classList.add('d-none');
+            panePickHint.classList.add('d-none');
+            paneEmpty.classList.remove('d-none');
+            var vu = btn.getAttribute('data-view-url') || btn.getAttribute('href') || '#';
+            paneEmpty.innerHTML = '<span class="d-block mb-2">Đang xem <strong>' + (btn.textContent || '').trim() + '</strong>.</span><a href="' + vu + '" class="btn btn-danger btn-sm fw-bold w-100">Xem tất cả trên trang danh mục</a>';
+
+            host.querySelectorAll('.cps-cat-vrow--pick[data-has-detail="true"]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var k = b.getAttribute('data-kind');
+                    if (k !== 'tradein') showProduct(b);
+                });
+            });
+
+            clearActiveCats();
+            btn.classList.add('is-active');
+            syncProductsToMenuRow(btn);
+        }
+
+        function wireCategory(el, tplId) {
+            function go() { loadCategoryTemplate(el, tplId); }
+            el.addEventListener('mouseenter', go);
+            el.addEventListener('focus', go);
+        }
+
+        root.querySelectorAll('.cps-cat-category-only[data-cps-cat-trigger="category"]').forEach(function (btn) {
+            var tid = btn.getAttribute('data-template-id');
+            if (tid) wireCategory(btn, tid);
+        });
+
+        root.querySelectorAll('.cps-cat-category-only[data-cps-cat-trigger="tradein"]').forEach(function (btn) {
+            function goTrade() { showTradeIn(btn); }
+            btn.addEventListener('mouseenter', goTrade);
+            btn.addEventListener('focus', goTrade);
+        });
+    }
+
+    document.querySelectorAll('[data-cps-cat-root]').forEach(bind);
+})();
+</script>

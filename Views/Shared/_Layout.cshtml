@@ -1,0 +1,345 @@
+﻿@inject PhoneStore.BLL.CartBLL CartBll
+@inject PhoneStore.BLL.CategoryBLL CategoryBll
+@inject PhoneStore.BLL.ProductBLL ProductBll
+@inject PhoneStore.BLL.AdminSiteBLL SiteCfg
+@using PhoneStore.Infrastructure
+@using PhoneStore.Models.Entities
+@using PhoneStore.Models.ViewModels
+@{
+    var cartCount = 0;
+    var maKh = Context.Session.GetString(PhoneStore.Infrastructure.SessionKeys.MaKH);
+    if (!string.IsNullOrEmpty(maKh) && int.TryParse(maKh, out var kh))
+    {
+        cartCount = CartBll.GetCartByUser(kh).Sum(x => x.SoLuong);
+    }
+
+    var pubSite = SiteCfg.GetPublicSettingsCached();
+    var navCats = CategoryBll.GetAll();
+    int? NavDm(string ten) => navCats.FirstOrDefault(c => string.Equals(c.TenDM, ten, StringComparison.Ordinal))?.MaDM;
+    var isHome = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Index", StringComparison.OrdinalIgnoreCase);
+
+    var navOrdered = CategoryNavOrder.Sort(navCats).ToList();
+    var stripTabs = new List<CatalogStripTabVm>();
+    foreach (var c in navOrdered)
+    {
+        stripTabs.Add(new CatalogStripTabVm
+        {
+            Id = "dm-" + c.MaDM,
+            Label = c.TenDM ?? "",
+            MaDm = c.MaDM,
+            Kind = CatalogStripTabKind.Category,
+            Products = ProductBll.GetTopByCategory(c.MaDM, 10)
+        });
+    }
+
+    stripTabs.Add(new CatalogStripTabVm
+    {
+        Id = "promo",
+        Label = "Khuyến mãi",
+        Kind = CatalogStripTabKind.Promotion,
+        Products = ProductBll.GetPromotionProducts(1, 8, out _)
+    });
+    stripTabs.Add(new CatalogStripTabVm
+    {
+        Id = "tradein",
+        Label = "Thu cũ đổi mới",
+        Kind = CatalogStripTabKind.TradeIn,
+        Products = new List<SanPham>()
+    });
+    stripTabs.Add(new CatalogStripTabVm
+    {
+        Id = "all",
+        Label = "Toàn bộ SP",
+        Kind = CatalogStripTabKind.AllProducts,
+        Products = ProductBll.GetLatest(10)
+    });
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PhoneStore — điện thoại và phụ kiện chính hãng. Giao nhanh, trả góp, chính sách giao hàng và bảo hành rõ ràng." />
+    <title>@ViewData["Title"] - PhoneStore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PhoneStore.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100 cps-body">
+    <div class="cps-sticky-head sticky-top shadow">
+        <div class="cps-head-wrap position-relative">
+            <div class="cps-head-red">
+                @if (!string.IsNullOrWhiteSpace(pubSite.ThongBaoBanner))
+                {
+                    <div class="text-center py-1 small fw-semibold bg-warning text-dark border-bottom border-dark border-opacity-10">@pubSite.ThongBaoBanner</div>
+                }
+                <div class="cps-head-strip border-bottom border-white border-opacity-25">
+                    <div class="cps-head-inner mx-auto px-3 px-xl-4 py-1">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-white">
+                            <div class="d-flex flex-wrap gap-2 gap-lg-4 align-items-center">
+                                <span>Sản phẩm <strong>Chính hãng</strong> · Xuất VAT đầy đủ</span>
+                                <span class="opacity-50 d-none d-sm-inline">|</span>
+                                <span class="d-none d-sm-inline"><strong>Giao nhanh</strong> · Miễn phí đơn <strong>300k</strong></span>
+                                <span class="opacity-50 d-none d-md-inline">|</span>
+                                <span class="d-none d-md-inline"><strong>Thu cũ</strong> giá ngon · <strong>Lên đời</strong> tiết kiệm</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3 align-items-center">
+                                <div class="dropdown d-none d-md-inline-block">
+                                    <button type="button" id="cpsLocToggle" class="btn btn-link text-white text-decoration-none dropdown-toggle d-inline-flex align-items-center gap-1 px-1 py-0 small cps-loc-pin border-0" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 002 6c0 4.314 6 10 6 10zm0-7a3 3 0 110-6 3 3 0 010 6z"/></svg>
+                                        <span id="cpsLocLabel">Hà Nội</span>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-1" id="cpsLocMenu">
+                                        <li><span class="dropdown-item-text small text-muted">Chọn khu vực</span></li>
+                                        <li><button type="button" class="dropdown-item" data-cps-city="Hà Nội">Hà Nội</button></li>
+                                        <li><button type="button" class="dropdown-item" data-cps-city="TP. Hồ Chí Minh">TP. Hồ Chí Minh</button></li>
+                                        <li><button type="button" class="dropdown-item" data-cps-city="Đà Nẵng">Đà Nẵng</button></li>
+                                        <li><button type="button" class="dropdown-item" data-cps-city="Cần Thơ">Cần Thơ</button></li>
+                                    </ul>
+                                </div>
+                                <span class="opacity-50 d-none d-md-inline">|</span>
+                                <a asp-controller="Home" asp-action="Stores" class="link-light link-underline-opacity-0">Cửa hàng gần bạn</a>
+                                @if (!string.IsNullOrEmpty(maKh))
+                                {
+                                    <a class="link-light link-underline-opacity-0" asp-controller="Order" asp-action="MyOrders">Tra cứu đơn hàng</a>
+                                }
+                                else
+                                {
+                                    <a class="link-light link-underline-opacity-0" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("MyOrders", "Order")">Tra cứu đơn hàng</a>
+                                }
+                                <a href="tel:18002097" class="cps-hotline text-white fw-bold text-decoration-none">1800 2097</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cps-head-toolbar mx-auto px-3 px-xl-4 py-2">
+                    <div class="cps-head-toolbar-left">
+                        <div class="d-flex align-items-center flex-nowrap gap-2 gap-md-3">
+                            <a class="cps-logo-white text-decoration-none" asp-controller="Home" asp-action="Index" aria-label="PhoneStore">
+                                <span class="cps-logo-phone">phone</span><span class="cps-logo-store">Store</span>
+                            </a>
+                            <div class="cps-strip-cat-anchor cps-toolbar-cat-anchor">
+                                <button type="button" class="btn btn-link text-white text-decoration-none px-1 py-0 small fw-semibold d-inline-flex align-items-center gap-1 border-0 cps-strip-cat-btn cps-strip-cat-open" data-bs-toggle="offcanvas" data-bs-target="#cpsCatOffcanvas" aria-controls="cpsCatOffcanvas" title="Danh mục và gợi ý sản phẩm">
+                                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/></svg>
+                                    <span class="text-nowrap">Danh mục</span>
+                                </button>
+                                <span class="cps-strip-cat-hover-label cps-strip-cat-hover-trigger d-none align-items-center gap-1 px-2 py-1 small fw-semibold text-white rounded-2 user-select-none" tabindex="0" role="button" aria-haspopup="true" aria-controls="cpsStripCatFlyout">
+                                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/></svg>
+                                    <span class="text-nowrap">Danh mục</span>
+                                </span>
+                                <div class="cps-strip-cat-flyout" id="cpsStripCatFlyout" role="region" aria-label="Danh mục và gợi ý sản phẩm">
+                                    <div class="cps-cat-strip-shell px-3 py-2 bg-white rounded-3 border shadow-lg">
+                                        @{ ViewData["CatalogTplPrefix"] = "strip-"; }
+                                        <partial name="_CatalogStripMenu" model="stripTabs" />
+                                        @{ ViewData.Remove("CatalogTplPrefix"); }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cps-head-toolbar-center">
+                        <div class="position-relative w-100 cps-search-wrap"
+                             id="cpsSearchWrap"
+                             data-suggest-url="@Url.Action("SearchSuggest", "Product")">
+                            <form class="cps-search-cps cps-search-on-red w-100" asp-controller="Product" asp-action="Index" method="get" role="search" autocomplete="off">
+                                <span class="cps-search-cps-icon text-secondary" aria-hidden="true">
+                                    <svg width="17" height="17" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398h-.001l3.85 3.85a1 1 0 001.415-1.414l-3.85-3.85a1.007 1.007 0 00-.115-.1zM12 6.5a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg>
+                                </span>
+                                <input id="cpsGlobalSearchInput" class="form-control cps-search-cps-input" type="search" name="Search" placeholder="Bạn muốn mua gì hôm nay?" autocomplete="off" value="@Context.Request.Query["Search"]" maxlength="120" />
+                                <button type="submit" class="btn cps-search-cps-innerbtn d-inline-flex align-items-center justify-content-center" aria-label="Tìm kiếm">
+                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398h-.001l3.85 3.85a1 1 0 001.415-1.414l-3.85-3.85a1.007 1.007 0 00-.115-.1zM12 6.5a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg>
+                                </button>
+                            </form>
+                            <div id="cpsSearchSuggest" class="cps-search-suggest shadow-sm rounded-3 border bg-white py-0" hidden></div>
+                        </div>
+                    </div>
+
+                    <div class="cps-head-toolbar-right">
+                        <div class="d-flex align-items-center justify-content-end gap-1 gap-sm-2 flex-wrap">
+                            @if (!string.IsNullOrEmpty(maKh))
+                            {
+                                <a class="cps-head-pair text-decoration-none link-light" asp-controller="Cart" asp-action="Index">
+                                    <span class="cps-head-pair-ico position-relative">
+                                        <svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 01.5 1H2a.5.5 0 01.485.379L2.89 3H14.5a.5.5 0 01.491.592l-1.5 8A.5.5 0 0113 12H4a.5.5 0 01-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 01-.5-.5zM5 12a2 2 0 100 4 2 2 0 000-4zm7 0a2 2 0 100 4 2 2 0 000-4zM5 11a1 1 0 100 2 1 1 0 000-2zm7 0a1 1 0 001 1h1a1 1 0 100-2h-1z"/></svg>
+                                        @if (cartCount > 0)
+                                        {
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark cps-cart-n">@cartCount</span>
+                                        }
+                                    </span>
+                                    <span class="cps-head-pair-cap text-white">Giỏ hàng</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="cps-head-pair text-decoration-none link-light" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Index", "Cart")">
+                                    <span class="cps-head-pair-ico"><svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 01.5 1H2a.5.5 0 01.485.379L2.89 3H14.5a.5.5 0 01.491.592l-1.5 8A.5.5 0 0113 12H4a.5.5 0 01-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 01-.5-.5z"/></svg></span>
+                                    <span class="cps-head-pair-cap text-white">Giỏ hàng</span>
+                                </a>
+                            }
+
+                            @{
+                                var role = Context.Session.GetString(PhoneStore.Infrastructure.SessionKeys.Role);
+                                var user = Context.Session.GetString(PhoneStore.Infrastructure.SessionKeys.Username);
+                            }
+                            @if (role is "Admin" or "Staff")
+                            {
+                                <a class="cps-head-pair text-decoration-none link-warning" asp-controller="Admin" asp-action="Index">
+                                    <span class="cps-head-pair-ico"><svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zm2-3a2 2 0 11-4 0 2 2 0 014 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg></span>
+                                    <span class="cps-head-pair-cap">Admin</span>
+                                </a>
+                            }
+                            @if (user != null)
+                            {
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-link link-light dropdown-toggle text-decoration-none p-1 d-inline-flex align-items-center gap-1" data-bs-toggle="dropdown">
+                                        <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zm2-3a2 2 0 11-4 0 2 2 0 014 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg>
+                                        <span class="small fw-semibold text-truncate d-none d-md-inline text-white" style="max-width:6rem">@user</span>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                        <li><a class="dropdown-item" asp-controller="Order" asp-action="MyOrders">Đơn hàng</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">Đổi mật khẩu</a></li>
+                                        <li><hr class="dropdown-divider" /></li>
+                                        <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Đăng xuất</a></li>
+                                    </ul>
+                                </div>
+                            }
+                            else
+                            {
+                                <a class="cps-head-pair text-decoration-none link-light" asp-controller="Account" asp-action="Login">
+                                    <span class="cps-head-pair-ico"><svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zm2-3a2 2 0 11-4 0 2 2 0 014 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg></span>
+                                    <span class="cps-head-pair-cap text-white">Đăng nhập</span>
+                                </a>
+                                <a class="btn btn-light btn-sm fw-semibold rounded-pill px-3 d-none d-md-inline-flex" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (!isHome)
+        {
+            <nav class="cps-subnav border-bottom bg-white">
+                <div class="cps-head-inner mx-auto px-3 px-xl-4">
+                    <ul class="nav flex-wrap py-1 mb-0 align-items-center">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Điện thoại")">Điện thoại</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Linh kiện điện thoại")">Linh kiện</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Promotion">Khuyến mãi</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="TradeIn">Thu cũ đổi mới</a></li>
+                    </ul>
+                </div>
+            </nav>
+        }
+    </div>
+
+    <div class="offcanvas offcanvas-start cps-cat-offcanvas" tabindex="-1" id="cpsCatOffcanvas" aria-labelledby="cpsCatOffcanvasLabel">
+        <div class="offcanvas-header border-bottom py-3">
+            <h5 class="offcanvas-title fw-bold" id="cpsCatOffcanvasLabel">Danh mục &amp; sản phẩm</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+        </div>
+        <div class="offcanvas-body pt-3">
+            @{
+                ViewData["CatalogTplPrefix"] = "cv-";
+            }
+            <partial name="_CatalogStripMenu" model="stripTabs" />
+            @{ ViewData.Remove("CatalogTplPrefix"); }
+        </div>
+    </div>
+
+    @RenderSection("Hero", required: false)
+    <main class="flex-grow-1 py-3 py-md-4 @(isHome ? "cps-main-home" : "")">
+        <div class="container">
+            <partial name="_Alerts" />
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="cps-footer cps-footer-cps pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 mb-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-4 text-center text-lg-start">
+                    <h6 class="text-white mb-2">Tải ứng dụng PhoneStore</h6>
+                    <p class="small text-muted mb-3">Quét QR để tải ứng dụng PhoneStore.</p>
+                    <div class="d-inline-block p-2 bg-white rounded-3 shadow-sm">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fphonestore.vn%2Fapp" width="120" height="120" class="rounded-2" alt="QR tải ứng dụng PhoneStore" loading="lazy" />
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h6 class="text-white mb-3">Đăng ký nhận tin khuyến mãi</h6>
+                            <p class="small text-muted mb-3">Đăng ký nhận ưu đãi và tin mới qua email.</p>
+                            <form class="row g-2" onsubmit="return false;">
+                                <div class="col-sm-8">
+                                    <input type="email" class="form-control form-control-sm rounded-pill border-secondary bg-transparent text-white" placeholder="Email của bạn" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <button type="button" class="btn btn-danger btn-sm rounded-pill w-100 fw-bold">Đăng ký</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <h6>Mua hàng</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><a asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Điện thoại")">Điện thoại</a></li>
+                                        <li class="mb-2"><a asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Linh kiện điện thoại")">Linh kiện điện thoại</a></li>
+                                        <li class="mb-2"><a asp-controller="Product" asp-action="Promotion">Khuyến mãi</a></li>
+                                        <li class="mb-2"><a asp-controller="Home" asp-action="TradeIn">Thu cũ đổi mới</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-6">
+                                    <h6>Hỗ trợ</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><a asp-controller="Home" asp-action="Stores">Hệ thống cửa hàng</a></li>
+                                        <li class="mb-2"><a asp-controller="TinTuc" asp-action="Index">Tin tức</a></li>
+                                        <li class="mb-2"><a asp-controller="Home" asp-action="Contact">Liên hệ</a></li>
+                                        <li class="mb-2"><a asp-controller="Home" asp-action="GiaoHang">Giao hàng</a></li>
+                                        <li class="mb-2"><a asp-controller="Home" asp-action="DoiTra">Đổi trả</a></li>
+                                        <li class="mb-2"><a asp-controller="Home" asp-action="BaoHanh">Bảo hành</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-12">
+                                    <h6>Tổng đài</h6>
+                                    <ul class="list-unstyled small mb-0">
+                                        <li class="mb-2">Mua hàng · BH · <span class="cps-hotline">@(pubSite.Hotline ?? "1800 2097")</span></li>
+                                        <li class="mb-2 text-muted">7h30 — 22h00</li>
+                                        <li class="mb-2">Khiếu nại · <span class="cps-hotline">1800 2063</span></li>
+                                        <li class="text-muted">8h — 21h30</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cps-footer-pay mb-4">
+                <h6 class="small mb-2 text-white-50 text-uppercase">Phương thức thanh toán</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="cps-pay-chip">VNPay</span>
+                    <span class="cps-pay-chip">MoMo</span>
+                    <span class="cps-pay-chip">ZaloPay</span>
+                    <span class="cps-pay-chip">Apple Pay</span>
+                    <span class="cps-pay-chip">COD</span>
+                </div>
+            </div>
+
+            <div class="cps-footer-bottom text-center small">
+                © @DateTime.Now.Year PhoneStore — Điện thoại &amp; phụ kiện chính hãng. <a asp-controller="Home" asp-action="Privacy" class="text-white-50">Quyền riêng tư</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/cps-storefront.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

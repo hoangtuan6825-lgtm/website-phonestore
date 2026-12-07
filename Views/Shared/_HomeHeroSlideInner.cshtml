@@ -1,0 +1,55 @@
+@model (PhoneStore.Models.ViewModels.HomeIndexViewModel Vm, int K)
+
+@{
+    int? NavDm(string ten) =>
+        Model.Vm.AllCategories.FirstOrDefault(c => string.Equals(c.TenDM, ten, StringComparison.Ordinal))?.MaDM;
+}
+
+@switch (Model.K)
+{
+    case 0:
+        <p class="small text-white-50 mb-1 text-uppercase fw-semibold">Tuần lễ thương hiệu</p>
+        <h2 class="h4 mb-2">Điện thoại — Deal chạm nóc</h2>
+        <p class="small mb-0">Chính hãng · Trả góp 0% thẻ liên kết · Giao nhanh.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-light btn-sm fw-semibold" asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Điện thoại")">Mua điện thoại</a>
+            <a class="btn btn-outline-light btn-sm fw-semibold" asp-controller="Product" asp-action="Promotion">Khuyến mãi</a>
+        </div>
+        break;
+    case 1:
+        <p class="small text-white-50 mb-1 text-uppercase fw-semibold">Ưu đãi Galaxy</p>
+        <h2 class="h4 mb-2">Samsung Galaxy — Giá mềm</h2>
+        <p class="small mb-0">Miễn phí ship đơn từ 300k.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-light btn-sm fw-semibold" asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Điện thoại")">Xem điện thoại</a>
+            <a class="btn btn-outline-light btn-sm fw-semibold" asp-controller="Home" asp-action="TradeIn">Thu cũ đổi mới</a>
+        </div>
+        break;
+    case 2:
+        <p class="small text-white-50 mb-1 text-uppercase fw-semibold">Phụ kiện hot</p>
+        <h2 class="h4 mb-2">Linh kiện đầy đủ</h2>
+        <p class="small mb-0">Sạc, cáp, ốp — giao trong 24–48h nội thành.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-light btn-sm fw-semibold" asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Linh kiện điện thoại")">Mua linh kiện</a>
+            <a class="btn btn-outline-light btn-sm fw-semibold" asp-controller="Product" asp-action="Promotion">Deal linh kiện</a>
+        </div>
+        break;
+    case 3:
+        <p class="small text-white-50 mb-1 text-uppercase fw-semibold">iPhone zone</p>
+        <h2 class="h4 mb-2">iPhone — Trả góp linh hoạt</h2>
+        <p class="small mb-0">Chính hãng · Đổi trả trong 7 ngày với máy nguyên seal.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-light btn-sm fw-semibold" asp-controller="Product" asp-action="Index" asp-route-maDm="@NavDm("Điện thoại")">Chọn iPhone</a>
+            <a class="btn btn-outline-light btn-sm fw-semibold" asp-controller="Product" asp-action="Promotion">Giảm thêm</a>
+        </div>
+        break;
+    default:
+        <p class="small text-white-50 mb-1 text-uppercase fw-semibold">Flash sale</p>
+        <h2 class="h4 mb-2">Deal mỗi ngày</h2>
+        <p class="small mb-0">Voucher &amp; giảm giá trực tiếp.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-light btn-sm fw-semibold" asp-controller="Product" asp-action="Promotion">Vào deal ngay</a>
+            <a class="btn btn-outline-light btn-sm fw-semibold" asp-controller="Product" asp-action="Index">Toàn bộ SP</a>
+        </div>
+        break;
+}

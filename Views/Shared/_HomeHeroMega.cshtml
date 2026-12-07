@@ -1,0 +1,235 @@
+@model HomeIndexViewModel
+@using PhoneStore.Infrastructure
+@{
+    var navCats = Model.AllCategories;
+    int? NavDm(string ten) => navCats.FirstOrDefault(c => string.Equals(c.TenDM, ten, StringComparison.Ordinal))?.MaDM;
+    var slideImgs = Model.HomeHeroSlideImages ?? new string?[5];
+    var slideLinks = Model.HomeHeroSlideLinks ?? new string?[5];
+    var subImgs = Model.HomeSubMiniImages ?? new string?[3];
+    var subLinks = Model.HomeSubMiniLinks ?? new string?[3];
+    var subTitles = Model.HomeSubMiniTitles ?? new string?[3];
+    const int HeroSlideCount = 5;
+
+    var miniPromos = new[]
+    {
+        (Line1: "Ưu đãi", Line2: "Giảm giá", Fallback: "cps-mini-a", Href: Url.Action("Promotion", "Product") ?? "#"),
+        (Line1: "Galaxy A", Line2: "Mới", Fallback: "cps-mini-b", Href: Url.Action("Index", "Product", new { maDm = NavDm("Điện thoại") }) ?? "#"),
+        (Line1: "Linh kiện", Line2: "Phụ kiện", Fallback: "cps-mini-c", Href: Url.Action("Index", "Product", new { maDm = NavDm("Linh kiện điện thoại") }) ?? "#")
+    };
+}
+
+<div class="cps-home-hero-wrap pb-3 pb-md-4 mb-0">
+    <div class="cps-head-inner mx-auto px-3 px-xl-4">
+        <div class="row g-3 align-items-stretch cps-hero-mega">
+            <div class="col-lg-8 col-xl-9">
+                <div id="cpsHomeHeroCarousel" class="carousel slide cps-hero-carousel cps-hero-main shadow-sm mb-3 rounded-3 overflow-hidden" data-bs-ride="carousel" data-bs-interval="5200">
+                    <div class="carousel-indicators">
+                        @for (var bi = 0; bi < HeroSlideCount; bi++)
+                        {
+                            <button type="button" data-bs-target="#cpsHomeHeroCarousel" data-bs-slide-to="@bi" class="@(bi == 0 ? "active" : "")" aria-current="@(bi == 0 ? "true" : "false")" aria-label="Slide @(bi + 1)"></button>
+                        }
+                    </div>
+                    <div class="carousel-inner">
+                        @for (var k = 0; k < HeroSlideCount; k++)
+                        {
+                            var img = k < slideImgs.Length ? slideImgs[k] : null;
+                            var promoUrl = k < slideLinks.Length ? slideLinks[k] : null;
+                            var hasImg = !string.IsNullOrWhiteSpace(img);
+                            var bgNum = k + 1;
+                            <div class="carousel-item @(k == 0 ? "active" : "")">
+                                @if (hasImg)
+                                {
+                                    <div class="cps-banner-photo-wrap position-relative overflow-hidden">
+                                        <img src="@img" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="@(k == 0 ? "eager" : "lazy")" decoding="async" />
+                                        <div class="position-relative z-1 cps-banner-slide cps-banner-slide--photo-overlay">
+                                            <div>
+                                                <partial name="_HomeHeroSlideContent" model="@((Model, k, promoUrl))" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="cps-banner-slide cps-bg-@bgNum">
+                                        <div>
+                                            <partial name="_HomeHeroSlideContent" model="@((Model, k, promoUrl))" />
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#cpsHomeHeroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Trước</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#cpsHomeHeroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Sau</span>
+                    </button>
+                </div>
+
+                <div class="row row-cols-2 row-cols-md-3 g-2 cps-hero-mini-promos mt-1">
+                    @for (var mi = 0; mi < miniPromos.Length; mi++)
+                    {
+                        var mp = miniPromos[mi];
+                        var miniImg = mi < subImgs.Length ? subImgs[mi] : null;
+                        var hasPhoto = !string.IsNullOrWhiteSpace(miniImg);
+                        var href = BannerLink.ResolveHref(mi < subLinks.Length ? subLinks[mi] : null) ?? mp.Href;
+                        var ext = BannerLink.IsExternal(mi < subLinks.Length ? subLinks[mi] : null);
+                        var customTitle = mi < subTitles.Length ? subTitles[mi] : null;
+                        var colClass = mi == 2 ? "col d-none d-md-block" : "col";
+
+                        <div class="@colClass">
+                            @if (hasPhoto && ext)
+                            {
+                                <a href="@href" class="cps-mini-promo cps-mini-promo--photo" style="background-image: url('@miniImg')" target="_blank" rel="noopener noreferrer">
+                                    <span class="cps-mini-promo-text">
+                                        @if (!string.IsNullOrWhiteSpace(customTitle))
+                                        {
+                                            @customTitle
+                                        }
+                                        else
+                                        {
+                                            @mp.Line1<br /><small>@mp.Line2</small>
+                                        }
+                                    </span>
+                                </a>
+                            }
+                            else if (hasPhoto)
+                            {
+                                <a href="@href" class="cps-mini-promo cps-mini-promo--photo" style="background-image: url('@miniImg')">
+                                    <span class="cps-mini-promo-text">
+                                        @if (!string.IsNullOrWhiteSpace(customTitle))
+                                        {
+                                            @customTitle
+                                        }
+                                        else
+                                        {
+                                            @mp.Line1<br /><small>@mp.Line2</small>
+                                        }
+                                    </span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@href" class="cps-mini-promo @mp.Fallback">
+                                    @mp.Line1<br /><small>@mp.Line2</small>
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <aside class="col-lg-4 col-xl-3">
+                <div class="d-flex flex-column gap-2 h-100">
+                    <div class="cps-util-card card border-0 shadow-sm flex-grow-0">
+                        <div class="card-body py-3 px-3">
+                            <div class="d-flex align-items-start gap-2">
+                                <span class="cps-util-avatar rounded-circle bg-danger-subtle text-danger fw-black small">★</span>
+                                <div class="flex-grow-1 min-w-0">
+                                    <p class="fw-bold mb-1 small">Smember</p>
+                                    @if (Model.IsCustomerLoggedIn)
+                                    {
+                                        <p class="small text-muted mb-2 mb-lg-3">Tích điểm đổi quà và ưu đãi riêng cho thành viên.</p>
+                                        <a class="btn btn-outline-danger btn-sm fw-semibold w-100" asp-controller="Product" asp-action="Promotion">Ưu đãi cho bạn</a>
+                                    }
+                                    else
+                                    {
+                                        <p class="small text-muted mb-2 mb-lg-3">Đăng nhập để xem điểm &amp; voucher riêng.</p>
+                                        <div class="d-grid gap-2">
+                                            <a class="btn btn-danger btn-sm fw-bold" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Index", "Home")">Đăng nhập</a>
+                                            <a class="btn btn-outline-secondary btn-sm" asp-controller="Account" asp-action="Register">Đăng ký Smember</a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model.IsCustomerLoggedIn)
+                    {
+                        <button type="button" class="cps-util-card card border-0 shadow-sm text-start w-100 p-0 overflow-hidden" data-bs-toggle="modal" data-bs-target="#cpsEduDiscountModal">
+                            <div class="card-body py-3 px-3 bg-gradient-edu text-white">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <span class="cps-edu-badge-sm">S</span>
+                                        <span class="fw-bold small ms-1">S-Student · S-Teacher</span>
+                                        <p class="small mb-0 opacity-90 mt-1">Xác nhận HS / SV / GV để giảm thêm.</p>
+                                    </div>
+                                    <span class="btn btn-light btn-sm fw-bold rounded-pill flex-shrink-0">Mở</span>
+                                </div>
+                            </div>
+                        </button>
+                    }
+                    else
+                    {
+                        <a class="cps-util-card card border-0 shadow-sm text-decoration-none text-white w-100 overflow-hidden" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Index", "Home")">
+                            <div class="card-body py-3 px-3 bg-gradient-edu">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <span class="cps-edu-badge-sm">S</span>
+                                        <span class="fw-bold small ms-1">Ưu đãi giáo dục</span>
+                                        <p class="small mb-0 opacity-90 mt-1">Đăng nhập để xác nhận HS/SV/GV.</p>
+                                    </div>
+                                    <span class="btn btn-light btn-sm fw-bold rounded-pill flex-shrink-0">Đăng nhập</span>
+                                </div>
+                            </div>
+                        </a>
+                    }
+
+                    <div class="cps-util-card card border-0 shadow-sm mt-auto">
+                        <div class="card-body py-3 px-3">
+                            <p class="fw-bold small mb-2">Thu cũ · Doanh nghiệp</p>
+                            <div class="d-grid gap-2">
+                                <a class="btn btn-outline-danger btn-sm fw-semibold" asp-controller="Home" asp-action="TradeIn">Định giá thu máy cũ</a>
+                                <a class="btn btn-outline-secondary btn-sm" href="mailto:b2b@phonestore.vn?subject=Mua%20s%E1%BB%91%20l%C6%B0%E1%BB%A3ng%20l%E1%BB%9Bn">Liên hệ B2B</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+
+@if (Model.IsCustomerLoggedIn)
+{
+    <div class="modal fade" id="cpsEduDiscountModal" tabindex="-1" aria-labelledby="cpsEduDiscountModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="cpsEduDiscountModalLabel">Xác nhận ưu đãi giáo dục</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body pt-2">
+                    <form asp-controller="Home" asp-action="ConfirmEduDiscount" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@Url.Action("Promotion", "Product")" />
+                        <div class="mb-3">
+                            <span class="form-label small fw-semibold d-block mb-2">Đối tượng</span>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="eduRole" id="eduHs" value="HS" checked required />
+                                <label class="form-check-label small" for="eduHs">Học sinh</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="eduRole" id="eduSv" value="SV" />
+                                <label class="form-check-label small" for="eduSv">Sinh viên</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="eduRole" id="eduGv" value="GV" />
+                                <label class="form-check-label small" for="eduGv">Giáo viên</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold" for="cpsSchoolCode">Mã học sinh / sinh viên / giáo viên</label>
+                            <input class="form-control" type="text" name="schoolCode" id="cpsSchoolCode" placeholder="Nhập mã xác nhận" required autocomplete="off" maxlength="32" />
+                        </div>
+                        <button type="submit" class="btn btn-danger fw-bold w-100">Xác nhận và xem khuyến mãi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}

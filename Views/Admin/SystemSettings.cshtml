@@ -1,0 +1,61 @@
+@model CauHinhSite
+@{
+    ViewData["Title"] = "Cấu hình hệ thống";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Cấu hình</li>
+    </ol>
+</nav>
+
+<div class="alert alert-success border shadow-sm mb-4 small mb-4">
+    Lưu vào bảng <code>CauHinhSite</code> — storefront đọc banner &amp; hotline từ đây.
+</div>
+
+<h1 class="admin-pro-page-title mb-4">Cấu hình hệ thống</h1>
+
+<form asp-action="SystemSettingsSave" method="post" class="row g-4">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="MaCH" />
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm admin-pro-filter-card">
+            <div class="card-header bg-white fw-semibold py-3 border-bottom">Thông tin cửa hàng</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="TenHienThi" class="form-label small fw-bold text-muted text-uppercase"></label>
+                    <input asp-for="TenHienThi" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Hotline" class="form-label small fw-bold text-muted text-uppercase"></label>
+                    <input asp-for="Hotline" class="form-control" placeholder="1900 xxx" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EmailLienHe" class="form-label small fw-bold text-muted text-uppercase"></label>
+                    <input asp-for="EmailLienHe" class="form-control" />
+                </div>
+                <div class="mb-0">
+                    <label asp-for="LogoUrl" class="form-label small fw-bold text-muted text-uppercase"></label>
+                    <input asp-for="LogoUrl" class="form-control" placeholder="https://..." />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm admin-pro-filter-card">
+            <div class="card-header bg-white fw-semibold py-3 border-bottom">Vận hành</div>
+            <div class="card-body">
+                <div class="form-check form-switch mb-4">
+                    <input asp-for="CheDoBaoTri" class="form-check-input admin-pro-switch" />
+                    <label asp-for="CheDoBaoTri" class="form-check-label">Chế độ bảo trì (chặn storefront)</label>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ThongBaoBanner" class="form-label small fw-bold text-muted text-uppercase"></label>
+                    <textarea asp-for="ThongBaoBanner" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn admin-pro-btn-primary">Lưu cấu hình</button>
+            </div>
+        </div>
+    </div>
+</form>

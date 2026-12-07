@@ -1,0 +1,69 @@
+@model AdminAccountsPageViewModel
+@{
+    ViewData["Title"] = Model.Heading;
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Heading</li>
+    </ol>
+</nav>
+
+<div class="mb-4">
+    <h1 class="admin-pro-page-title mb-1">@Model.Heading</h1>
+    <p class="text-muted small mb-0">@Model.Subtitle</p>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden admin-pro-filter-card">
+    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="fw-bold">Danh sách tài khoản</span>
+        <span class="small text-muted">@Model.Accounts.Count hồ sơ</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 admin-pro-variant-table">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Họ tên</th>
+                    <th>Role</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end pe-4"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model.Accounts)
+                {
+                    var hoTenThat = string.Equals(u.Role, "Customer", StringComparison.OrdinalIgnoreCase)
+                        ? u.KhachHang?.HoTen
+                        : u.NhanVien?.HoTen ?? u.KhachHang?.HoTen;
+                    <tr>
+                        <td class="text-muted">@u.MaTK</td>
+                        <td class="fw-medium">@u.Username</td>
+                        <td class="fw-medium">@(string.IsNullOrWhiteSpace(hoTenThat) ? "—" : hoTenThat)</td>
+                        <td><span class="badge rounded-pill admin-pro-tag text-dark border">@u.Role</span></td>
+                        <td>
+                            @if (u.TrangThai)
+                            {
+                                <span class="badge rounded-pill bg-success-subtle text-success-emphasis border">Hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill bg-secondary-subtle border">Đã khóa</span>
+                            }
+                        </td>
+                        <td class="text-end pe-4">
+                            <form asp-action="UserToggle" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@u.MaTK" />
+                                <input type="hidden" name="returnPage" value="@Model.UserToggleReturn" />
+                                <button class="btn btn-sm btn-outline-warning rounded-pill" type="submit">Đảo trạng thái</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

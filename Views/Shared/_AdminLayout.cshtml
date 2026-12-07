@@ -1,0 +1,147 @@
+@using PhoneStore.Infrastructure
+@{
+    var role = Context.Session.GetString(SessionKeys.Role);
+    var isAdmin = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+    var user = Context.Session.GetString(SessionKeys.Username) ?? "Staff";
+    var act = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    bool IsAct(params string[] names) =>
+        names.Any(n => string.Equals(act, n, StringComparison.OrdinalIgnoreCase));
+
+    bool DashActive() => IsAct("Index");
+    bool ProductsNavOpen() =>
+        IsAct("ProductList", "ProductCreate", "ProductEdit", "ProductVariants")
+        || (isAdmin && IsAct("CatalogManage"));
+    bool PostsNavOpen() => IsAct("PostsManage", "PostCategoriesManage", "PostEdit");
+    bool OrdersAreaActive() => IsAct("OrdersList", "OrderDetail", "StaffOrderCreate", "StaffOrderEdit");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Quản trị PhoneStore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="admin-root admin-theme-pro">
+<div class="admin-shell admin-shell-pro d-flex min-vh-100">
+    <aside class="admin-sidebar admin-sidebar-pro d-flex flex-column flex-shrink-0" id="adminSidebarPro">
+        <div class="admin-sidebar-pro-head px-3 pt-4 pb-3">
+            <a class="admin-sidebar-brand admin-sidebar-brand-pro text-decoration-none d-flex align-items-center gap-2" asp-controller="Admin" asp-action="Index">
+                <span class="admin-sidebar-brand-mark-pro">P</span>
+                <span class="admin-sidebar-brand-text text-white">
+                    PhoneStore<br /><small class="text-white-50 fw-normal">Admin panel</small>
+                </span>
+            </a>
+        </div>
+
+        <nav class="admin-sidebar-nav admin-sidebar-nav-pro flex-grow-1 px-2 pb-3 overflow-auto" aria-label="Menu quản trị">
+            <div class="admin-nav-section-label">Tổng quan</div>
+            <a class="admin-side-link-pro@(DashActive() ? " active" : "")" asp-controller="Admin" asp-action="Index">
+                <span class="admin-side-ico-pro">▣</span><span>Dashboard</span>
+            </a>
+
+            @if (isAdmin)
+            {
+                <div class="admin-nav-section-label mt-3">Hệ thống</div>
+                <a class="admin-side-link-pro@(IsAct("SystemSettings") ? " active" : "")" asp-action="SystemSettings"><span class="admin-side-ico-pro">⚙</span><span>Cấu hình hệ thống</span></a>
+                <a class="admin-side-link-pro@(IsAct("MediaLibrary") ? " active" : "")" asp-action="MediaLibrary"><span class="admin-side-ico-pro">▤</span><span>Files &amp; Media</span></a>
+                <a class="admin-side-link-pro@(IsAct("BranchesManage") ? " active" : "")" asp-action="BranchesManage"><span class="admin-side-ico-pro">⌗</span><span>Quản lý chi nhánh</span></a>
+                <a class="admin-side-link-pro@(IsAct("Administrators") ? " active" : "")" asp-action="Administrators"><span class="admin-side-ico-pro">◎</span><span>Tài khoản Admin</span></a>
+                <a class="admin-side-link-pro@(IsAct("StaffAccounts", "StaffAccountCreate", "StaffAccountEdit") ? " active" : "")" asp-action="StaffAccounts"><span class="admin-side-ico-pro">▸</span><span>Nhân viên</span></a>
+                <a class="admin-side-link-pro@(IsAct("CustomerAccounts") ? " active" : "")" asp-action="CustomerAccounts"><span class="admin-side-ico-pro">○</span><span>Khách hàng</span></a>
+                <a class="admin-side-link-pro@(IsAct("BannerManage") ? " active" : "")" asp-action="BannerManage"><span class="admin-side-ico-pro">▭</span><span>Banner</span></a>
+                <a class="admin-side-link-pro@(IsAct("FaqManage") ? " active" : "")" asp-action="FaqManage"><span class="admin-side-ico-pro">?</span><span>FAQ</span></a>
+                <a class="admin-side-link-pro@(IsAct("RevenueReport") ? " active" : "")" asp-action="RevenueReport"><span class="admin-side-ico-pro">╬</span><span>Báo cáo doanh thu</span></a>
+                <a class="admin-side-link-pro@(IsAct("VoucherList") ? " active" : "")" asp-action="VoucherList"><span class="admin-side-ico-pro">%</span><span>Mã giảm giá</span></a>
+
+                <div class="admin-nav-section-label mt-3">Kinh doanh</div>
+                <a class="admin-side-link-pro@(IsAct("ContactInbox", "ContactDetail") ? " active" : "")" asp-action="ContactInbox"><span class="admin-side-ico-pro">✉</span><span>Hộp thư liên hệ</span></a>
+                <a class="admin-side-link-pro@(OrdersAreaActive() ? " active" : "")" asp-action="OrdersList"><span class="admin-side-ico-pro">◉</span><span>Đơn hàng</span></a>
+                <a class="admin-side-link-pro@(IsAct("TradeInManage") ? " active" : "")" asp-action="TradeInManage"><span class="admin-side-ico-pro">⇄</span><span>Thu cũ đổi mới</span></a>
+
+                <div class="admin-nav-section-label mt-3">Hàng hóa &amp; bài viết</div>
+
+                <button class="admin-nav-collapse-head @(ProductsNavOpen() ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#navProductsSub" aria-expanded="@(ProductsNavOpen() ? "true" : "false")">
+                    <span class="d-flex align-items-center gap-2"><span class="admin-side-ico-pro">◇</span><span>Sản phẩm</span></span>
+                    <span class="admin-nav-chevron">›</span>
+                </button>
+                <div id="navProductsSub" class="collapse admin-nav-submenu @(ProductsNavOpen() ? "show" : "")">
+                    <a class="admin-side-link-pro admin-side-link-sub@(IsAct("ProductList") ? " active" : "")" asp-action="ProductList">Danh sách sản phẩm</a>
+                    <a class="admin-side-link-pro admin-side-link-sub@(IsAct("ProductCreate") ? " active" : "")" asp-action="ProductCreate">Thêm sản phẩm</a>
+                    <a class="admin-side-link-pro admin-side-link-sub@(IsAct("CatalogManage") ? " active" : "")" asp-action="CatalogManage">Danh mục &amp; hãng SX</a>
+                </div>
+
+                <button class="admin-nav-collapse-head @(PostsNavOpen() ? "" : "collapsed") mt-1" type="button" data-bs-toggle="collapse" data-bs-target="#navPostsSub" aria-expanded="@(PostsNavOpen() ? "true" : "false")">
+                    <span class="d-flex align-items-center gap-2"><span class="admin-side-ico-pro">¶</span><span>Bài viết &amp; tin tức</span></span>
+                    <span class="admin-nav-chevron">›</span>
+                </button>
+                <div id="navPostsSub" class="collapse admin-nav-submenu @(PostsNavOpen() ? "show" : "")">
+                    <a class="admin-side-link-pro admin-side-link-sub@(IsAct("PostsManage") ? " active" : "")" asp-action="PostsManage">Danh sách bài viết</a>
+                    <a class="admin-side-link-pro admin-side-link-sub@(IsAct("PostCategoriesManage") ? " active" : "")" asp-action="PostCategoriesManage">Danh mục bài viết</a>
+                </div>
+            }
+            else
+            {
+                <div class="admin-nav-section-label mt-3">Bán điện thoại</div>
+                <a class="admin-side-link-pro@(OrdersAreaActive() ? " active" : "")" asp-action="OrdersList"><span class="admin-side-ico-pro">◉</span><span>Đơn hàng</span></a>
+                <a class="admin-side-link-pro@(IsAct("TradeInManage") ? " active" : "")" asp-action="TradeInManage"><span class="admin-side-ico-pro">⇄</span><span>Thu cũ đổi mới</span></a>
+
+                <div class="admin-nav-section-label mt-3">Điện thoại (kho &amp; phiên bản)</div>
+                <button class="admin-nav-collapse-head @(ProductsNavOpen() ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#navStaffProductsSub" aria-expanded="@(ProductsNavOpen() ? "true" : "false")">
+                    <span class="d-flex align-items-center gap-2"><span class="admin-side-ico-pro">◇</span><span>Sản phẩm</span></span>
+                    <span class="admin-nav-chevron">›</span>
+                </button>
+                <div id="navStaffProductsSub" class="collapse admin-nav-submenu @(ProductsNavOpen() ? "show" : "")">
+                    <a class="admin-side-link-pro admin-side-link-sub@(IsAct("ProductList") ? " active" : "")" asp-action="ProductList">Danh sách sản phẩm</a>
+                    <a class="admin-side-link-pro admin-side-link-sub@(IsAct("ProductCreate") ? " active" : "")" asp-action="ProductCreate">Thêm sản phẩm</a>
+                </div>
+            }
+        </nav>
+
+        <div class="admin-sidebar-foot admin-sidebar-foot-pro px-3 pb-3 mt-auto">
+            <button type="button" class="btn btn-outline-light btn-sm w-100 mb-3 rounded-pill border-opacity-25 d-none d-lg-inline-flex justify-content-center" onclick="document.getElementById('adminSidebarPro').classList.toggle('admin-sidebar-collapsed')" title="Thu gọn menu">
+                Thu gọn menu
+            </button>
+            <a class="btn btn-outline-light btn-sm w-100 mb-2 rounded-pill border-opacity-50" asp-controller="Home" asp-action="Index">← Cửa hàng</a>
+            <div class="small text-white-50 admin-sidebar-user-foot">
+                <span class="text-white fw-semibold">@user</span>
+                <span class="d-block">@role</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="admin-shell-main admin-shell-main-pro flex-grow-1 d-flex flex-column min-vh-100">
+        <header class="admin-topbar admin-topbar-pro d-flex flex-wrap justify-content-between align-items-center gap-3 px-3 px-xl-4 py-3 border-bottom bg-white">
+            <div class="min-w-0 flex-grow-1">
+                <h1 class="h5 fw-bold mb-0 text-truncate">@ViewData["Title"]</h1>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                @if (!isAdmin)
+                {
+                    <span class="badge rounded-pill admin-pro-badge-staff border">Nhân viên</span>
+                }
+                else
+                {
+                    <span class="badge rounded-pill admin-pro-badge-admin border">Administrator</span>
+                }
+                <a class="btn btn-sm btn-outline-secondary rounded-pill" asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+            </div>
+        </header>
+
+        <main class="admin-shell-body admin-shell-body-pro flex-grow-1 overflow-auto">
+            <div class="container-fluid px-3 px-xl-4 py-4 admin-pro-main-bg">
+                <partial name="_Alerts" />
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

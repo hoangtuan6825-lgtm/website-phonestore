@@ -1,0 +1,141 @@
+@model AdminMediaPageVm
+@{
+    var pickMode = ViewBag.PickMode as bool? == true;
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@(pickMode ? "Chọn ảnh" : "Media")</li>
+    </ol>
+</nav>
+
+<h1 class="admin-pro-page-title mb-1">@(pickMode ? "Chọn ảnh từ thư viện" : "Thư viện media")</h1>
+@if (pickMode)
+{
+    <p class="text-muted small mb-4">Bấm <strong>Chọn</strong> dưới ảnh — đường dẫn sẽ được điền vào banner và cửa sổ đóng lại.</p>
+}
+else
+{
+    <p class="text-muted small mb-4">Upload vào <code>wwwroot/uploads/media</code>; đường dẫn lưu trong thư viện để dùng cho banner và site.</p>
+}
+
+<form method="get" class="card admin-pro-filter-card border-0 shadow-sm mb-4">
+    <div class="card-body p-4 row g-3 align-items-end">
+        @if (pickMode)
+        {
+            <input type="hidden" name="pick" value="true" />
+        }
+        <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Từ khóa</label>
+            <input type="search" name="q" value="@Model.Q" class="form-control" placeholder="Tên file, URL..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Loại</label>
+            <select name="loai" class="form-select">
+                @if (!pickMode)
+                {
+                    <option value="">Tất cả</option>
+                }
+                @if (Model.Loai == "image")
+                {
+                    <option value="image" selected>Ảnh (image/*)</option>
+                }
+                else
+                {
+                    <option value="image">Ảnh (image/*)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-5">
+            <button type="submit" class="btn admin-pro-btn-primary">Lọc</button>
+        </div>
+    </div>
+</form>
+
+<form asp-action="MediaUpload" method="post" enctype="multipart/form-data" class="card border-0 shadow-sm mb-4 admin-pro-filter-card">
+    @Html.AntiForgeryToken()
+    @if (pickMode)
+    {
+        <input type="hidden" name="pick" value="true" />
+    }
+    <div class="card-body p-4 d-flex flex-wrap gap-3 align-items-end">
+        <div class="flex-grow-1">
+            <label class="form-label small fw-bold text-muted text-uppercase mb-1">Tải lên</label>
+            <input type="file" name="upload" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml" />
+        </div>
+        <button type="submit" class="btn admin-pro-btn-primary">Upload</button>
+    </div>
+</form>
+
+<div class="row g-3">
+    @foreach (var m in Model.Items)
+    {
+        <div class="col-6 col-md-4 col-xl-3">
+            <div class="card border-0 shadow-sm h-100 admin-pro-filter-card">
+                @if (m.LoaiMime != null && m.LoaiMime.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+                {
+                    <div class="ratio ratio-4x3 bg-light rounded-top overflow-hidden">
+                        <img src="@m.DuongDan" alt="" class="object-fit-contain p-2 bg-white" />
+                    </div>
+                }
+                else
+                {
+                    <div class="ratio ratio-4x3 bg-light d-flex align-items-center justify-content-center text-muted rounded-top">
+                        <span class="small">File</span>
+                    </div>
+                }
+                <div class="card-body py-2 px-3">
+                    <div class="small text-truncate fw-semibold" title="@m.TenFile">@m.TenFile</div>
+                    <div class="small text-muted">@(m.KichThuocByte / 1024) KB · @m.NgayTaiUtc.ToLocalTime().ToString("dd/MM HH:mm")</div>
+                    <div class="small text-truncate"><code>@m.DuongDan</code></div>
+                    @if (pickMode && m.LoaiMime != null && m.LoaiMime.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+                    {
+                        <button type="button" class="btn btn-sm btn-primary mt-2 js-media-pick-btn" data-url="@m.DuongDan">Chọn ảnh này</button>
+                    }
+                    <form asp-action="MediaDelete" method="post" class="mt-2" onsubmit="return confirm('Xóa bản ghi và file trên đĩa (nếu trong uploads/media)?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@m.MaTapTin" />
+                        @if (pickMode)
+                        {
+                            <input type="hidden" name="pick" value="true" />
+                        }
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (pickMode)
+{
+    <script>
+        (function () {
+            function applyPick(url) {
+                try {
+                    if (window.opener && !window.opener.closed) {
+                        var el = window.opener.document.getElementById('bannerUrlAnhInput');
+                        if (el) {
+                            el.value = url;
+                            el.dispatchEvent(new Event('input', { bubbles: true }));
+                            el.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                        window.close();
+                        return;
+                    }
+                } catch (e) { }
+                navigator.clipboard.writeText(url).then(function () {
+                    alert('Đã sao chép URL vào clipboard:\n' + url);
+                }).catch(function () {
+                    prompt('Sao chép URL:', url);
+                });
+            }
+            document.querySelectorAll('.js-media-pick-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    applyPick(btn.getAttribute('data-url') || '');
+                });
+            });
+        })();
+    </script>
+}

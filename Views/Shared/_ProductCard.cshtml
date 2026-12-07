@@ -1,0 +1,78 @@
+@model ProductCardViewModel
+@{
+    var sp = Model.Product;
+}
+<div class="cps-pcard d-flex flex-column h-100">
+    <a asp-controller="Product" asp-action="Details" asp-route-id="@sp.MaSP" class="text-decoration-none text-dark flex-grow-1">
+        <div class="position-relative">
+            @if (sp.GiaGoc.HasValue && sp.GiaGoc > sp.Gia)
+            {
+                var pctOff = (int)Math.Round((1m - sp.Gia / sp.GiaGoc.Value) * 100m);
+                if (pctOff < 1) { pctOff = 1; }
+                if (pctOff > 99) { pctOff = 99; }
+                <span class="cps-badge-km position-absolute top-0 end-0 m-2">-@pctOff%</span>
+            }
+            <span class="cps-badge-sm position-absolute top-0 start-0 m-2">Chính hãng</span>
+            <img src="@(string.IsNullOrEmpty(sp.HinhAnh) ? "/images/products/product-general.png" : sp.HinhAnh)" class="w-100 cps-pcard-img" alt="@sp.TenSP" />
+        </div>
+        <div class="cps-pcard-body">
+            <div class="cps-pcard-title mb-2">@ProductVariantUi.DisplayTitle(sp.TenSP)</div>
+            @if (sp.GiaGoc.HasValue && sp.GiaGoc > sp.Gia)
+            {
+                <p class="cps-price-old small mb-0">@sp.GiaGoc.Value.ToString("N0") đ</p>
+            }
+            <p class="cps-pcard-price mb-1">@sp.Gia.ToString("N0") đ</p>
+            @if (sp.GiaGoc.HasValue && sp.GiaGoc > sp.Gia)
+            {
+                var memExtra = Math.Min(350_000m, Math.Round(sp.Gia * 0.03m / 50_000m, MidpointRounding.AwayFromZero) * 50_000m);
+                <p class="cps-pcard-note mb-2"><span class="text-success fw-semibold">Smember</span> giảm thêm đến @memExtra.ToString("N0") đ · Trả góp 0%</p>
+            }
+            else
+            {
+                <p class="cps-pcard-note mb-2">Trả góp 0% · Freeship đơn từ 300k</p>
+            }
+            <p class="cps-pcard-meta mb-0">
+                @sp.HangSanXuat?.TenHang@if (ProductVariantUi.HasRealColor(sp.MauSac)) {<text> · @sp.MauSac</text>}@if (sp.RAM != "-" || sp.ROM != "-") {<text> · @sp.RAM / @sp.ROM</text>}
+            </p>
+        </div>
+    </a>
+    @if (Model.VariantOptions.Count > 0)
+    {
+        var capacityChips = ProductVariantUi.CapacityOptions(Model.VariantOptions, sp);
+        if (capacityChips.Count > 1)
+        {
+            <div class="cps-pcard-variants px-3 pt-2 pb-1">
+                <span class="small text-muted text-uppercase fw-bold" style="font-size:0.65rem;letter-spacing:0.04em;">Dung lượng</span>
+                <div class="d-flex flex-wrap gap-1 mt-1">
+                    @foreach (var v in capacityChips)
+                    {
+                        var active = string.Equals(v.ROM, sp.ROM, StringComparison.OrdinalIgnoreCase);
+                        var lab = (!string.IsNullOrWhiteSpace(v.ROM) && v.ROM != "-")
+                            ? v.ROM!
+                            : ProductVariantUi.DisplayTitle(v.TenSP);
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@v.MaSP"
+                           class="cps-pcard-variant-chip @(active ? "is-active" : "")">@lab</a>
+                    }
+                </div>
+            </div>
+        }
+    }
+    <div class="px-3 pb-3 pt-0 mt-auto">
+        <div class="d-grid gap-2">
+            <a class="btn btn-outline-primary btn-sm" asp-controller="Product" asp-action="Details" asp-route-id="@sp.MaSP">Xem chi tiết</a>
+            @if (Context.Session.GetString(PhoneStore.Infrastructure.SessionKeys.MaKH) != null)
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-grid">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@sp.MaSP" />
+                    <input type="hidden" name="qty" value="1" />
+                    <button type="submit" class="btn btn-primary btn-sm">Thêm giỏ hàng</button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details","Product", new { id = sp.MaSP })">Mua ngay</a>
+            }
+        </div>
+    </div>
+</div>

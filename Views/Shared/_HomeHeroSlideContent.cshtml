@@ -1,0 +1,41 @@
+@model (PhoneStore.Models.ViewModels.HomeIndexViewModel Vm, int K, string? PromoUrl)
+
+@{
+    string? ResolveHeroLink(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return null;
+        var u = raw.Trim();
+        if (u.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || u.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            return u;
+        if (u.StartsWith("//")) return null;
+        if (u.StartsWith('/')) return u;
+        return "/" + u.TrimStart('/');
+    }
+
+    bool IsExternalPromo(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return false;
+        var u = raw.Trim();
+        return u.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || u.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+    }
+
+    var pu = ResolveHeroLink(Model.PromoUrl);
+    var ext = IsExternalPromo(Model.PromoUrl);
+}
+
+@if (pu != null)
+{
+    <div class="position-relative hero-slide-promo-layer">
+        <a href="@pu" class="stretched-link z-hero-hit" aria-label="Xem trang quảng cáo"@if (ext) { <text> target="_blank" rel="noopener noreferrer"</text> }></a>
+        <div class="position-relative z-hero-front">
+            <partial name="_HomeHeroSlideInner" model="(Model.Vm, Model.K)" />
+            <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+                <a href="@pu" class="btn btn-warning btn-sm fw-bold text-dark"@if (ext) { <text> target="_blank" rel="noopener noreferrer"</text> }>Xem thêm</a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <partial name="_HomeHeroSlideInner" model="(Model.Vm, Model.K)" />
+}

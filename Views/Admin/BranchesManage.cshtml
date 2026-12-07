@@ -1,0 +1,81 @@
+@model AdminBranchesPageVm
+@using PhoneStore.Models.Entities
+@{
+    ViewData["Title"] = "Quản lý chi nhánh";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Chi nhánh</li>
+    </ol>
+</nav>
+
+<h1 class="admin-pro-page-title mb-4">Chi nhánh</h1>
+
+<div class="card border-0 shadow-sm admin-pro-filter-card mb-4">
+    <div class="card-header bg-white fw-semibold py-3 border-bottom">@(Model.Form.MaCN == 0 ? "Thêm chi nhánh" : "Sửa chi nhánh #" + Model.Form.MaCN)</div>
+    <div class="card-body p-4">
+        <form asp-action="BranchSave" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Form.MaCN" />
+            <div class="col-md-3">
+                <label asp-for="Form.MaChiNhanh" class="form-label"></label>
+                <input asp-for="Form.MaChiNhanh" class="form-control" />
+            </div>
+            <div class="col-md-5">
+                <label asp-for="Form.TenChiNhanh" class="form-label"></label>
+                <input asp-for="Form.TenChiNhanh" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Form.KhuVuc" class="form-label"></label>
+                <input asp-for="Form.KhuVuc" class="form-control" placeholder="TP.HCM — giờ mở cửa" />
+            </div>
+            <div class="col-12">
+                <div class="form-check form-switch">
+                    <input asp-for="Form.HoatDong" class="form-check-input admin-pro-switch" />
+                    <label asp-for="Form.HoatDong" class="form-check-label"></label>
+                </div>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn admin-pro-btn-primary">Lưu</button>
+                <a asp-action="BranchesManage" class="btn btn-outline-secondary">Làm mới form</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 admin-pro-variant-table">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên</th>
+                    <th>Khu vực</th>
+                    <th>Hoạt động</th>
+                    <th class="text-end pe-4">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model.Items)
+            {
+                <tr>
+                    <td><code>@r.MaChiNhanh</code></td>
+                    <td class="fw-semibold">@r.TenChiNhanh</td>
+                    <td class="small">@(r.KhuVuc ?? "—")</td>
+                    <td>@(r.HoatDong ? "Mở" : "Đóng")</td>
+                    <td class="text-end text-nowrap pe-4">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="BranchesManage" asp-route-edit="@r.MaCN">Sửa</a>
+                        <form asp-action="BranchDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa chi nhánh?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@r.MaCN" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

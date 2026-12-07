@@ -1,0 +1,29 @@
+@model StaffOrderEditorVm
+@{
+    ViewData["Title"] = "Sửa đơn #" + Model.MaDH;
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="OrdersList">Đơn hàng</a></li>
+        <li class="breadcrumb-item"><a asp-action="OrderDetail" asp-route-id="@Model.MaDH">Đơn #@Model.MaDH</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Sửa</li>
+    </ol>
+</nav>
+
+<div class="mb-4 d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <div>
+        <h1 class="admin-pro-page-title mb-1">Sửa đơn #@Model.MaDH</h1>
+        <p class="text-muted small mb-0">Chỉnh khi đơn đang « Chờ xác nhận » — hệ thống hoàn tồn/mã cũ rồi áp dụng lại theo form.</p>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" asp-action="OrderDetail" asp-route-id="@Model.MaDH">← Chi tiết</a>
+</div>
+
+<form asp-action="StaffOrderEdit" asp-route-id="@Model.MaDH" method="post" class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <input type="hidden" asp-for="MaDH" />
+        <partial name="_StaffOrderEditorFields" />
+        <button type="submit" class="btn admin-pro-btn-primary px-4 fw-semibold">Lưu thay đổi</button>
+    </div>
+</form>

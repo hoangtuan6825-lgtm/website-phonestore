@@ -1,0 +1,124 @@
+﻿@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+@section Hero {
+    <partial name="_HomeHeroMega" model="Model" />
+}
+
+@if (Model.Brands.Any())
+{
+    <div class="cps-brand-strip-wrap mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-2 px-1">
+            <span class="fw-bold small text-uppercase text-muted">Thương hiệu nổi bật</span>
+            <a class="small fw-semibold text-decoration-none" asp-controller="Product" asp-action="Index">Xem tất cả →</a>
+        </div>
+        <div class="cps-brand-strip">
+            @foreach (var b in Model.Brands)
+            {
+                <a class="cps-brand-pill" asp-controller="Product" asp-action="Index" asp-route-maHang="@b.MaHang">@b.TenHang</a>
+            }
+        </div>
+    </div>
+}
+
+<div class="d-flex flex-wrap gap-2 mb-4 small">
+    <span class="badge rounded-pill bg-danger">Deal sốc</span>
+    <span class="badge rounded-pill bg-dark">Trả góp 0%</span>
+    <span class="badge rounded-pill text-dark border" style="background:#fff7f0;border-color:#ffb380!important;">Thu cũ đổi mới</span>
+    <span class="badge rounded-pill bg-success">Chính hãng · VAT</span>
+</div>
+
+@if (Model.FlashSaleProducts.Any())
+{
+    <section id="cpsFlashSaleRoot"
+             class="cps-flash-sale mb-5 rounded-3 border shadow-sm overflow-hidden bg-white"
+             data-flash-end="@Model.FlashSaleEndsUtc.ToString("o")">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-3 py-3 border-bottom bg-danger text-white">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <span class="fw-bold text-uppercase small cps-ls-tight">Flash sale</span>
+                <span class="opacity-75 small d-none d-sm-inline">Kết thúc sau</span>
+                <div class="cps-flash-countdown d-flex gap-1 font-monospace fw-bold" aria-live="polite">
+                    <span class="cps-flash-unit rounded px-2 py-1 bg-white text-danger shadow-sm"><span class="cps-fh">00</span>h</span>
+                    <span class="cps-flash-unit rounded px-2 py-1 bg-white text-danger shadow-sm"><span class="cps-fm">00</span>m</span>
+                    <span class="cps-flash-unit rounded px-2 py-1 bg-white text-danger shadow-sm"><span class="cps-fs">00</span>s</span>
+                </div>
+            </div>
+            <a class="btn btn-light btn-sm fw-bold text-danger" asp-controller="Product" asp-action="Promotion">Xem thêm deal →</a>
+        </div>
+        <div class="p-3">
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                @foreach (var p in Model.FlashSaleProducts)
+                {
+                    var soldPct = Math.Clamp((p.MaSP % 37) + 40, 35, 94);
+                    <div class="col">
+                        <div class="cps-flash-card h-100 border rounded-3 p-2 d-flex flex-column">
+                            <div class="position-relative mb-2">
+                                <img src="@(string.IsNullOrEmpty(p.HinhAnh) ? "/images/products/product-general.png" : p.HinhAnh)" class="w-100 rounded-2 cps-flash-img" alt="" />
+                                <span class="position-absolute bottom-0 start-0 m-1 badge bg-dark bg-opacity-75 small">Đã bán @soldPct%</span>
+                            </div>
+                            <a class="small fw-semibold text-dark text-decoration-none text-truncate mb-1" asp-controller="Product" asp-action="Details" asp-route-id="@p.MaSP" title="@p.TenSP">@p.TenSP</a>
+                            <div class="progress mb-2 cps-flash-progress" style="height:6px;">
+                                <div class="progress-bar bg-danger" role="progressbar" style="width:@soldPct%" aria-valuenow="@soldPct" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <p class="fw-bold text-danger mb-2 small mb-auto">@p.Gia.ToString("N0") đ</p>
+                            <a class="btn btn-danger btn-sm fw-bold py-1" asp-controller="Product" asp-action="Details" asp-route-id="@p.MaSP">Mua ngay</a>
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="small text-muted mb-0 mt-3 px-1">Tiến độ “đã bán” mang tính tham khảo theo chương trình khuyến mãi.</p>
+        </div>
+    </section>
+}
+
+@if (Model.PromoProducts.Any())
+{
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="cps-block-heading mb-0">
+            Khuyến mãi hot
+            <small class="d-none d-md-inline">— Giảm giá trực tiếp</small>
+        </h2>
+        <a class="btn btn-sm btn-outline-danger fw-semibold" asp-controller="Product" asp-action="Promotion">Xem tất cả</a>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 mb-5">
+        @foreach (var p in Model.PromoProducts)
+        {
+            <div class="col">
+                <partial name="_ProductCard" model="new ProductCardViewModel { Product = p }" />
+            </div>
+        }
+    </div>
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="cps-block-heading mb-0">
+        Gợi ý cho bạn
+        <small class="d-none d-md-inline">— Sản phẩm cao cấp</small>
+    </h2>
+</div>
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 mb-5">
+    @foreach (var p in Model.Featured)
+    {
+        <div class="col">
+            <partial name="_ProductCard" model="new ProductCardViewModel { Product = p }" />
+        </div>
+    }
+</div>
+
+<div class="text-center py-4 mb-2">
+    <a class="btn btn-primary px-4" asp-controller="Product" asp-action="Index">Xem toàn bộ sản phẩm</a>
+</div>
+
+<section class="mb-5 cps-youtube-strip rounded-3 border bg-white p-4">
+    <div class="row align-items-center g-3">
+        <div class="col-md-8">
+            <h2 class="h5 fw-bold mb-2">Video đánh giá &amp; trên tay</h2>
+            <p class="small text-muted mb-0">Xem video đánh giá và trên tay — liên kết mở YouTube trong tab mới.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a class="btn btn-outline-danger fw-semibold" href="https://www.youtube.com/results?search_query=review+dien+thoai+2026" target="_blank" rel="noopener noreferrer">Mở YouTube →</a>
+        </div>
+    </div>
+</section>

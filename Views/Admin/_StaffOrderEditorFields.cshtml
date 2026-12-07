@@ -1,0 +1,113 @@
+@model StaffOrderEditorVm
+@{
+    var isEdit = ViewBag.IsStaffOrderEdit as bool? ?? false;
+    var customers = ViewBag.Customers as IList<KhachHang> ?? Array.Empty<KhachHang>();
+    var products = ViewBag.StaffOrderProducts as IList<SanPham> ?? Array.Empty<SanPham>();
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label class="form-label small fw-bold text-muted">Khách đặt</label>
+        @if (!isEdit)
+        {
+            <select asp-for="MaKH" class="form-select">
+                <option value="0">— Chọn khách hàng —</option>
+                @foreach (var k in customers)
+                {
+                    <option value="@k.MaKH">@k.HoTen · @(k.SDT ?? "—") · #@k.MaKH</option>
+                }
+            </select>
+            <span asp-validation-for="MaKH" class="text-danger small"></span>
+        }
+        else
+        {
+            <input type="hidden" asp-for="MaKH" />
+            <div class="form-control bg-light border">@(ViewBag.CustomerLabel as string ?? "")</div>
+        }
+    </div>
+    <div class="col-md-6">
+        <label asp-for="MaGiamGia" class="form-label small fw-bold text-muted"></label>
+        <input asp-for="MaGiamGia" class="form-control" autocomplete="off" placeholder="Tuỳ chọn" />
+        <span asp-validation-for="MaGiamGia" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="HoTenNhan" class="form-label small fw-bold text-muted"></label>
+        <input asp-for="HoTenNhan" class="form-control" />
+        <span asp-validation-for="HoTenNhan" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="SDTNhan" class="form-label small fw-bold text-muted"></label>
+        <input asp-for="SDTNhan" class="form-control" maxlength="10" inputmode="numeric" placeholder="0xxxxxxxxx" />
+        <span asp-validation-for="SDTNhan" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="DiaChiNhan" class="form-label small fw-bold text-muted"></label>
+        <input asp-for="DiaChiNhan" class="form-control" />
+        <span asp-validation-for="DiaChiNhan" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="GhiChu" class="form-label small fw-bold text-muted"></label>
+        <textarea asp-for="GhiChu" class="form-control" rows="2"></textarea>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <label asp-for="ShippingZone" class="form-label small fw-bold text-muted"></label>
+        <select asp-for="ShippingZone" class="form-select">
+            <option value="@CheckoutShipping.Zones.Urban">@CheckoutShipping.Zones.Label(CheckoutShipping.Zones.Urban) — Miễn phí từ @CheckoutShipping.UrbanFreeShippingFrom.ToString("N0") đ</option>
+            <option value="@CheckoutShipping.Zones.Nationwide">@CheckoutShipping.Zones.Label(CheckoutShipping.Zones.Nationwide) — Miễn phí từ @CheckoutShipping.NationwideFreeShippingFrom.ToString("N0") đ</option>
+        </select>
+        <span asp-validation-for="ShippingZone" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="PaymentMethod" class="form-label small fw-bold text-muted"></label>
+        <select asp-for="PaymentMethod" class="form-select">
+            @foreach (var code in CheckoutShipping.Payments.All)
+            {
+                <option value="@code">@CheckoutShipping.Payments.Label(code)</option>
+            }
+        </select>
+        <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3 fw-semibold border-bottom">Sản phẩm trong đơn</div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-muted">
+                    <tr>
+                        <th class="ps-4">Sản phẩm</th>
+                        <th style="width: 8rem;">Số lượng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < Model.Lines.Count; i++)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <select asp-for="Lines[i].MaSP" class="form-select form-select-sm">
+                                    <option value="0">— Chọn SP —</option>
+                                    @foreach (var p in products)
+                                    {
+                                        <option value="@p.MaSP">@p.TenSP · @p.Gia.ToString("N0") đ · Tồn @p.SoLuong</option>
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <input asp-for="Lines[i].SoLuong" type="number" min="1" class="form-control form-control-sm" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

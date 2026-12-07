@@ -1,0 +1,67 @@
+@model SupportPolicyPageVm
+@{
+    ViewData["Title"] = "Chính sách bảo hành";
+}
+
+<div class="container py-4 py-md-5">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Bảo hành</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="cps-detail-box p-4 p-md-5 mb-4">
+                <h1 class="h3 fw-bold mb-3">Chính sách bảo hành</h1>
+                <p class="lead text-secondary small mb-4">
+                    Sản phẩm chính hãng được bảo hành theo tem và serial nhà sản xuất. PhoneStore hỗ trợ tiếp nhận máy và chuyển trung tâm bảo hành ủy quyền.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">1. Bảo hành chính hãng</h2>
+                <ul class="small text-secondary">
+                    <li>Thời hạn và điều kiện theo <strong>phiếu bảo hành điện tử</strong> hoặc quy định Apple / Samsung / Xiaomi… tại Việt Nam.</li>
+                    <li>Lỗi được BH: Lỗi phần cứng trong điều kiện sử dụng bình thường; không áp dụng cho vào nước, va đập, chỉnh sửa phần mềm trái phép.</li>
+                    <li>Thời gian xử lý thông thường <strong>7–21 ngày</strong> làm việc tùy linh kiện và trung tâm hãng.</li>
+                </ul>
+
+                <h2 class="h5 fw-bold mt-4">2. Bảo hành tại PhoneStore</h2>
+                <p class="small text-secondary">
+                    Trong một số chương trình khuyến mãi, máy có thể kèm <strong>gói BH vàng</strong> (đổi mới trong 12 tháng với lỗi không do người dùng — điều kiện cụ thể ghi trên hợp đồng mua).
+                </p>
+                <ul class="small text-secondary mb-0">
+                    <li>Tiếp nhận máy tại cửa hàng có máy in phiếu nhận.</li>
+                    <li>Cập nhật trạng thái qua SMS / email khi có kết quả từ trung tâm.</li>
+                </ul>
+
+                <h2 class="h5 fw-bold mt-4">3. Phụ kiện &amp; linh kiện</h2>
+                <p class="small text-secondary mb-0">
+                    Phụ kiện chính hãng thường BH <strong>6–12 tháng</strong> đối với lỗi sản xuất (không áp dụng hao mòn cáp, dán màn). Tai nghe / loa Bluetooth áp dụng chính sách điện tử của hãng.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">4. Hết BH hoặc lỗi do người dùng</h2>
+                <p class="small text-secondary mb-0">
+                    Bạn có thể sử dụng dịch vụ <strong>sửa chữa tính phí</strong> tại các đối tác liên kết; PhoneStore báo giá trước khi thay linh kiện. Một số linh kiện có thời gian bảo hành ngắn (pin mới thay: 3–6 tháng).
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">5. Tin tức &amp; cập nhật</h2>
+                <p class="small text-secondary mb-0">
+                    Theo dõi thêm hướng dẫn kích hoạt BH và chương trình khuyến mãi tại <a asp-controller="TinTuc" asp-action="Index">Tin tức</a>.
+                </p>
+            </div>
+
+            <partial name="_SupportFaqAccordion" model="Model.Faqs" />
+        </div>
+        <div class="col-lg-4">
+            <partial name="_SupportPolicyNav" model="Model.ActiveKey" />
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body small">
+                    <div class="fw-bold mb-2">Tra cứu nhanh</div>
+                    <p class="text-secondary mb-2">Chuẩn bị SĐT đặt hàng hoặc IMEI để nhân viên tra cứu thông tin BH.</p>
+                    <a href="tel:18002063" class="btn btn-outline-secondary btn-sm fw-semibold">Khiếu nại · 1800 2063</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

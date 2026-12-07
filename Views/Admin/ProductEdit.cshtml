@@ -1,0 +1,95 @@
+@model SanPham
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+    var dms = ViewBag.DanhMucs as List<DanhMuc> ?? new();
+    var hangs = ViewBag.Hangs as List<HangSanXuat> ?? new();
+    var staffPhoneMaDm = ViewBag.StaffPhoneMaDm as int?;
+}
+
+<div class="admin-section admin-form-card card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-4">Sửa sản phẩm</h2>
+        <form asp-action="ProductEdit" method="post" enctype="multipart/form-data" class="row g-2">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="MaSP" />
+            <div class="col-md-8">
+                <label class="form-label">Tên</label>
+                <input asp-for="TenSP" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">SKU</label>
+                <input asp-for="Sku" class="form-control" maxlength="80" placeholder="Để trống → hệ thống hiển thị mã nội bộ" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Giá bán</label>
+                <input asp-for="Gia" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Giá niêm yết</label>
+                <input asp-for="GiaGoc" class="form-control" placeholder="Để trống nếu không KM" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Số lượng</label>
+                <input asp-for="SoLuong" class="form-control" />
+            </div>
+            <div class="col-md-3"><label class="form-label">RAM</label><input asp-for="RAM" class="form-control" /></div>
+            <div class="col-md-3"><label class="form-label">ROM</label><input asp-for="ROM" class="form-control" /></div>
+            <div class="col-md-3"><label class="form-label">Màu</label><input asp-for="MauSac" class="form-control" /></div>
+            <div class="col-md-12">
+                <div class="form-check form-switch">
+                    <input asp-for="HienThi" class="form-check-input admin-pro-switch" />
+                    <label class="form-check-label" asp-for="HienThi">Hiển thị trên cửa hàng</label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Danh mục</label>
+                @if (staffPhoneMaDm.HasValue)
+                {
+                    <input type="hidden" asp-for="MaDM" />
+                    <p class="form-control-plaintext mb-1 fw-semibold">Điện thoại</p>
+                    <span class="small text-muted">Không đổi danh mục khi đăng nhập nhân viên.</span>
+                }
+                else
+                {
+                    <select asp-for="MaDM" class="form-select">
+                        @foreach (var d in dms)
+                        {
+                            <option value="@d.MaDM">@d.TenDM</option>
+                        }
+                    </select>
+                }
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Hãng</label>
+                <select asp-for="MaHang" class="form-select">
+                    @foreach (var h in hangs)
+                    {
+                        <option value="@h.MaHang">@h.TenHang</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Hình hiện tại</label>
+                <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+                    <img src="@(string.IsNullOrEmpty(Model.HinhAnh) ? "/images/products/product-general.png" : Model.HinhAnh)" alt="" height="72" class="rounded border bg-white p-1 object-fit-contain" />
+                    <input asp-for="HinhAnh" class="form-control flex-grow-1" placeholder="URL" />
+                </div>
+                <input type="file" name="hinhTaiLen" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp" />
+                <p class="form-text mb-0 small">Chọn file mới để thay thế ảnh. Gợi ý kích thước: <strong>1000×1000 px</strong> (vuông, nền trắng hoặc PNG trong suốt). Ảnh lớn hơn vẫn dùng được — lưới sản phẩm khung ~200px chiều cao, trang chi tiết ~420px.</p>
+            </div>
+            <div class="col-md-6"><label class="form-label">Pin</label><input asp-for="Pin" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">Camera</label><input asp-for="Camera" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">Màn hình</label><input asp-for="ManHinh" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">CPU</label><input asp-for="CPU" class="form-control" /></div>
+            <div class="col-12">
+                <label class="form-label">Mô tả</label>
+                <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-12">
+                <button class="btn admin-pro-btn-primary" type="submit">Lưu</button>
+                <a class="btn btn-outline-secondary" asp-action="ProductVariants" asp-route-id="@Model.MaSP">Phiên bản</a>
+                <a class="btn btn-outline-secondary" asp-action="ProductList">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>

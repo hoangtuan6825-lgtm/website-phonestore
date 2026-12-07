@@ -1,0 +1,287 @@
+@model CheckoutViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Thanh toán";
+    var tamInv = Model.TamTinhHang.ToString(CultureInfo.InvariantCulture);
+    var tamGiamInv = Model.TienGiamHienThi.ToString(CultureInfo.InvariantCulture);
+}
+
+<nav aria-label="Tiến trình đặt hàng" class="checkout-steps mb-4">
+    <ol class="list-unstyled d-flex flex-wrap gap-3 gap-md-4 mb-0 small fw-semibold text-muted align-items-center">
+        <li><a asp-controller="Cart" asp-action="Index" class="text-decoration-none text-muted">① Giỏ hàng</a></li>
+        <li class="text-primary">② Thanh toán</li>
+        <li>③ Hoàn tất</li>
+    </ol>
+</nav>
+
+<style>
+    .checkout-voucher-strip {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        padding-bottom: 0.35rem;
+        margin-inline: -2px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .checkout-voucher-strip::-webkit-scrollbar { height: 6px; }
+    .checkout-voucher-strip::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,.18);
+        border-radius: 99px;
+    }
+    .checkout-voucher-card {
+        flex: 0 0 auto;
+        width: min(232px, 82vw);
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        padding: 0.65rem 0.85rem;
+        border-radius: 0.6rem;
+        line-height: 1.25;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .checkout-voucher-card--muted { opacity: 0.78; }
+    .checkout-voucher-card--picked {
+        border-color: var(--bs-primary) !important;
+        box-shadow: 0 0.125rem 0.35rem rgba(13,110,253,.18);
+        background: rgba(13,110,253,.04);
+    }
+    .checkout-voucher-card__code {
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        font-size: 0.95rem;
+    }
+    .checkout-voucher-card__disc { font-size: 0.875rem; color: var(--bs-danger); font-weight: 600; }
+</style>
+
+<div id="checkout-root"
+     class="row g-4"
+     data-tamtinh="@tamInv"
+     data-tamgiam="@tamGiamInv"
+     data-urban-free="@CheckoutShipping.UrbanFreeShippingFrom.ToString(CultureInfo.InvariantCulture)"
+     data-urban-fee="@CheckoutShipping.UrbanShippingFee.ToString(CultureInfo.InvariantCulture)"
+     data-nat-free="@CheckoutShipping.NationwideFreeShippingFrom.ToString(CultureInfo.InvariantCulture)"
+     data-nat-fee="@CheckoutShipping.NationwideShippingFee.ToString(CultureInfo.InvariantCulture)">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-bold py-3">Thông tin giao hàng</div>
+            <div class="card-body">
+                <form asp-action="Checkout" method="post" id="checkout-form" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="col-md-6">
+                        <label asp-for="HoTen" class="form-label"></label>
+                        <input asp-for="HoTen" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="HoTen" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SDT" class="form-label"></label>
+                        <input asp-for="SDT" class="form-control" autocomplete="tel" maxlength="10" inputmode="numeric" placeholder="0xxxxxxxxx" />
+                        <div class="form-text">Đúng 10 số, ví dụ 0912345678</div>
+                        <span asp-validation-for="SDT" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="DiaChi" class="form-label"></label>
+                        <textarea asp-for="DiaChi" class="form-control" rows="3" autocomplete="street-address"></textarea>
+                        <span asp-validation-for="DiaChi" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="ShippingZone" class="form-label"></label>
+                        <select asp-for="ShippingZone" class="form-select" id="checkoutShippingZone">
+                            <option value="@CheckoutShipping.Zones.Urban">@CheckoutShipping.Zones.Label(CheckoutShipping.Zones.Urban) — Miễn phí từ @CheckoutShipping.UrbanFreeShippingFrom.ToString("N0") đ</option>
+                            <option value="@CheckoutShipping.Zones.Nationwide">@CheckoutShipping.Zones.Label(CheckoutShipping.Zones.Nationwide) — Miễn phí từ @CheckoutShipping.NationwideFreeShippingFrom.ToString("N0") đ</option>
+                        </select>
+                        <span asp-validation-for="ShippingZone" class="text-danger"></span>
+                        <p class="form-text mb-0">Phí vận chuyển cập nhật theo khu vực bạn chọn.</p>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label d-block">Phương thức thanh toán</label>
+                        @foreach (var code in CheckoutShipping.Payments.All)
+                        {
+                            <div class="form-check checkout-pay-option p-3 border rounded mb-2">
+                                <input class="form-check-input" type="radio" asp-for="PaymentMethod" id="pay_@code" value="@code" />
+                                <label class="form-check-label w-100" for="pay_@code">
+                                    <span class="fw-semibold">@CheckoutShipping.Payments.Label(code)</span>
+                                    <span class="d-block small text-muted mt-1">@CheckoutShipping.Payments.ShortHint(code)</span>
+                                </label>
+                            </div>
+                        }
+                        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                        <div class="alert alert-info small mb-0 py-2 mt-2">
+                            <strong>VNPay / MoMo:</strong> Bạn sẽ thấy trang thanh toán với số tiền và mã đơn. Mặc định đang dùng cổng demo trên localhost (vì VNPay/MoMo thật cần mã merchant đăng ký riêng).
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="MaGiamGia" class="form-label"></label>
+                        <p class="text-muted small mb-2 mb-lg-3">Tuỳ chọn — không bắt buộc; để trống nếu không dùng mã.</p>
+                        @if (Model.AvailableVouchers.Count > 0)
+                        {
+                            <p class="small fw-semibold text-secondary mb-2">Chọn nhanh (vuốt ngang)</p>
+                            <div class="checkout-voucher-strip mb-3" role="list" aria-label="Danh sách mã giảm giá">
+                                @foreach (var v in Model.AvailableVouchers)
+                                {
+                                    var meetsMin = Model.TamTinhHang >= v.DonToiThieu;
+                                    var discTxt = v.LaPhanTram
+                                        ? $"Giảm {decimal.Truncate(v.GiaTri)}%"
+                                        : $"Giảm {v.GiaTri:N0} đ";
+                                    <button type="button"
+                                            class="checkout-voucher-card btn btn-light border shadow-none text-start @(meetsMin ? "" : "checkout-voucher-card--muted")"
+                                            data-checkout-voucher="@v.MaCode"
+                                            role="listitem"
+                                            title="@(string.IsNullOrWhiteSpace(v.GhiChu) ? discTxt : v.GhiChu)">
+                                        <span class="checkout-voucher-card__code text-primary">@v.MaCode</span>
+                                        <span class="checkout-voucher-card__disc">@discTxt</span>
+                                        <span class="small text-muted">Đơn từ @v.DonToiThieu.ToString("N0") đ</span>
+                                        @if (!meetsMin)
+                                        {
+                                            <span class="badge rounded-pill bg-secondary-subtle text-secondary border fw-normal mt-1">Giỏ chưa đủ đơn tối thiểu</span>
+                                        }
+                                    </button>
+                                }
+                            </div>
+                        }
+                        <input asp-for="MaGiamGia" class="form-control text-uppercase" placeholder="Nhập mã hoặc chọn ô phía trên" autocomplete="off" />
+                        <span asp-validation-for="MaGiamGia" class="text-danger d-block"></span>
+                        @if (Model.MaGiamHopLe)
+                        {
+                            <p class="form-text mb-0 text-success small fw-semibold">Đã áp dụng: −@Model.TienGiamHienThi.ToString("N0") đ (tạm tính hàng).</p>
+                        }
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="GhiChu" class="form-label"></label>
+                        <textarea asp-for="GhiChu" class="form-control" rows="2" placeholder="Ghi chú cho shop / shipper (tuỳ chọn)"></textarea>
+                    </div>
+
+                    <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                        <button type="submit" class="btn btn-primary btn-lg px-4">Đặt hàng &amp; xác nhận</button>
+                        <a class="btn btn-outline-secondary btn-lg" asp-controller="Cart" asp-action="Index">Quay lại giỏ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-light border small mb-0">
+            Hotline hỗ trợ đơn hàng: <strong>1800 2097</strong>. Tra cứu trạng thái giao hàng trong mục “Đơn hàng của tôi”.
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm sticky-lg-top checkout-summary-card">
+            <div class="card-header bg-white fw-bold py-3">Đơn hàng của bạn</div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @foreach (var line in Model.CartLines)
+                    {
+                        var sp = line.SanPham!;
+                        var lineTotal = sp.Gia * line.SoLuong;
+                        <li class="list-group-item d-flex gap-3 py-3">
+                            <img src="@(string.IsNullOrEmpty(sp.HinhAnh) ? "/images/products/product-general.png" : sp.HinhAnh)" alt="" width="56" height="56" class="rounded border bg-white object-fit-contain p-1" />
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-semibold small">@sp.TenSP</div>
+                                <div class="text-muted small">@line.SoLuong × @sp.Gia.ToString("N0") đ</div>
+                            </div>
+                            <div class="fw-bold text-nowrap">@lineTotal.ToString("N0") đ</div>
+                        </li>
+                    }
+                </ul>
+                <div class="p-3 border-top bg-light rounded-bottom">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tạm tính</span>
+                        <span id="sum-subtotal">@Model.TamTinhHang.ToString("N0") đ</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 @(Model.TienGiamHienThi > 0 ? "" : "d-none")" id="row-giamgia">
+                        <span class="text-success">Giảm giá</span>
+                        <span class="text-success" id="sum-discount">−@Model.TienGiamHienThi.ToString("N0") đ</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Phí vận chuyển</span>
+                        <span id="sum-ship">@(Model.PhiVanChuyen == 0 ? "Miễn phí" : Model.PhiVanChuyen.ToString("N0") + " đ")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 small text-muted">
+                        <span>VAT</span>
+                        <span>Theo giá niêm yết đã gồm VAT</span>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Tổng thanh toán</span>
+                        <span class="h5 mb-0 text-danger" id="sum-total">@Model.TongThanhToan.ToString("N0") đ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var root = document.getElementById('checkout-root');
+            if (!root) return;
+            var tam = parseFloat(root.dataset.tamtinh || '0') || 0;
+            var giam = parseFloat(root.dataset.tamgiam || '0') || 0;
+            var urbanFree = parseFloat(root.dataset.urbanFree || '0') || 0;
+            var urbanFee = parseFloat(root.dataset.urbanFee || '0') || 0;
+            var natFree = parseFloat(root.dataset.natFree || '0') || 0;
+            var natFee = parseFloat(root.dataset.natFee || '0') || 0;
+            var zoneEl = document.getElementById('checkoutShippingZone');
+            var shipEl = document.getElementById('sum-ship');
+            var totalEl = document.getElementById('sum-total');
+            var rowGg = document.getElementById('row-giamgia');
+
+            function fmt(n) {
+                return new Intl.NumberFormat('vi-VN').format(Math.round(n)) + ' đ';
+            }
+
+            function recalc() {
+                if (!zoneEl || !shipEl || !totalEl) return;
+                var z = zoneEl.value;
+                var phi = (z === 'Nationwide')
+                    ? (tam >= natFree ? 0 : natFee)
+                    : (tam >= urbanFree ? 0 : urbanFee);
+                shipEl.textContent = phi === 0 ? 'Miễn phí' : fmt(phi);
+                if (rowGg && giam > 0) {
+                    rowGg.classList.remove('d-none');
+                    var sg = document.getElementById('sum-discount');
+                    if (sg) sg.textContent = '−' + new Intl.NumberFormat('vi-VN').format(Math.round(giam)) + ' đ';
+                } else if (rowGg && giam <= 0) {
+                    rowGg.classList.add('d-none');
+                }
+                totalEl.textContent = fmt(Math.max(0, tam - giam) + phi);
+            }
+
+            zoneEl.addEventListener('change', recalc);
+            recalc();
+
+            var inpGg = document.getElementById('MaGiamGia');
+            function syncVoucherPickedUi() {
+                if (!inpGg) return;
+                var cur = (inpGg.value || '').trim().toUpperCase();
+                document.querySelectorAll('[data-checkout-voucher]').forEach(function (btn) {
+                    var c = (btn.getAttribute('data-checkout-voucher') || '').trim().toUpperCase();
+                    btn.classList.toggle('checkout-voucher-card--picked', cur !== '' && c === cur);
+                });
+            }
+            document.querySelectorAll('[data-checkout-voucher]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (!inpGg) return;
+                    inpGg.value = (btn.getAttribute('data-checkout-voucher') || '').trim().toUpperCase();
+                    inpGg.dispatchEvent(new Event('input', { bubbles: true }));
+                    syncVoucherPickedUi();
+                });
+            });
+            if (inpGg) {
+                inpGg.addEventListener('input', syncVoucherPickedUi);
+                inpGg.addEventListener('change', syncVoucherPickedUi);
+                syncVoucherPickedUi();
+            }
+        })();
+    </script>
+}

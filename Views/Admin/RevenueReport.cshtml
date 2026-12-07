@@ -1,0 +1,70 @@
+@model AdminRevenueReportViewModel
+@{
+    ViewData["Title"] = "Báo cáo doanh thu";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Báo cáo doanh thu</li>
+    </ol>
+</nav>
+
+<div class="mb-4">
+    <h1 class="admin-pro-page-title mb-1">Báo cáo doanh thu theo tháng</h1>
+    <p class="text-muted small mb-0">
+        Chỉ tính đơn <strong>Hoàn thành</strong>. Mỗi dòng là tổng tiền đơn (gồm ship, đã trừ giảm giá). Gom theo <strong>tháng/năm</strong> ngày đặt (UTC).
+    </p>
+</div>
+
+@if (Model.MonthlyRevenue.Any())
+{
+    var maxRev = Model.MonthlyRevenue.Max(r => r.DoanhThu);
+    if (maxRev <= 0) { maxRev = 1; }
+    var tongKy = Model.MonthlyRevenue.Sum(r => r.DoanhThu);
+    var tongDon = Model.MonthlyRevenue.Sum(r => r.SoDon);
+
+    <div class="admin-sum-banner mb-3 d-flex flex-wrap justify-content-between gap-2 align-items-center">
+        <span class="small fw-semibold text-muted mb-0">Tổng hợp mọi kỳ trong bảng</span>
+        <span class="fw-bold">@Model.MonthlyRevenue.Count kỳ · @tongDon đơn · <span class="text-danger">@tongKy.ToString("N0") đ</span></span>
+    </div>
+
+    <div class="table-responsive rounded-3 border bg-white shadow-sm">
+        <table class="table table-sm table-striped table-bordered border-secondary-subtle table-hover align-middle mb-0 admin-revenue-table">
+            <colgroup>
+                <col class="admin-rev-col-period" />
+                <col class="admin-rev-col-orders" />
+                <col class="admin-rev-col-revenue" />
+                <col class="admin-rev-col-bar" />
+            </colgroup>
+            <thead class="table-light">
+                <tr>
+                    <th scope="col" class="text-start">Kỳ (tháng/năm)</th>
+                    <th scope="col" class="text-end">Số đơn HT</th>
+                    <th scope="col" class="text-end">Doanh thu</th>
+                    <th scope="col" class="text-start admin-rev-bar-cell d-none d-lg-table-cell">Minh họa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.MonthlyRevenue)
+                {
+                    var pct = (double)(r.DoanhThu / maxRev * 100m);
+                    <tr>
+                        <td class="fw-semibold text-start">Tháng @r.PeriodLabel</td>
+                        <td class="text-end admin-rev-num">@r.SoDon</td>
+                        <td class="text-end text-nowrap fw-bold text-danger admin-rev-num">@r.DoanhThu.ToString("N0") đ</td>
+                        <td class="d-none d-lg-table-cell admin-rev-bar-td">
+                            <div class="admin-rev-bar-track"><div class="admin-rev-bar-fill" style="width:@pct.ToString("F0", System.Globalization.CultureInfo.InvariantCulture)%"></div></div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm admin-pro-filter-card">
+        <div class="card-body text-muted py-5 text-center">Chưa có dữ liệu đơn Hoàn thành để báo cáo.</div>
+    </div>
+}

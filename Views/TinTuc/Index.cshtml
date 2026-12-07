@@ -1,0 +1,29 @@
+@model List<BaiViet>
+@using PhoneStore.Models.Entities
+@{
+    ViewData["Title"] = "Tin tức";
+}
+
+<div class="cps-detail-box p-4 p-md-5 mb-4">
+    <h1 class="h4 fw-bold mb-4">Tin công nghệ</h1>
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted mb-0">Chưa có bài đăng.</p>
+    }
+    else
+    {
+        <ul class="list-unstyled mb-0">
+            @foreach (var p in Model)
+            {
+                <li class="border-bottom py-3">
+                    <a asp-action="ChiTiet" asp-route-slug="@p.Slug" class="fw-semibold text-decoration-none">@p.TieuDe</a>
+                    @if (!string.IsNullOrWhiteSpace(p.TomTat))
+                    {
+                        <p class="small text-muted mb-1 mt-1">@p.TomTat</p>
+                    }
+                    <span class="small text-muted">@((p.NgayXuatBanUtc ?? p.NgayTaoUtc).ToLocalTime().ToString("dd/MM/yyyy HH:mm")) · @(p.DanhMucBaiViet?.TenDanhMuc ?? "")</span>
+                </li>
+            }
+        </ul>
+    }
+</div>

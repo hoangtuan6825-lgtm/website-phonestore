@@ -1,0 +1,155 @@
+@model TradeInPageViewModel
+@using PhoneStore.Infrastructure
+@{
+    ViewData["Title"] = "Thu cũ đổi mới";
+}
+
+<div class="cps-detail-box p-4 p-md-5 mb-4">
+    <partial name="_Alerts" />
+
+    <h1 class="h3 fw-bold mb-3">Thu cũ đổi mới — gửi thông tin, nhận giá ước tính</h1>
+    <p class="lead text-secondary mb-4">
+        Đăng nhập tài khoản khách hàng và mô tả máy cũ — hệ thống hiển thị <strong>mức thu ước tính</strong> ngay sau khi gửi.
+        Nhân viên showroom sẽ <strong>xác nhận hoặc điều chỉnh giá</strong> sau khi kiểm tra máy thực tế.
+    </p>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="border rounded-3 p-3 h-100 bg-light">
+                <h2 class="h6 fw-bold">1. Gửi thông tin máy</h2>
+                <p class="small text-muted mb-0">Model, hãng, tình trạng pin và màn hình — giá sơ bộ theo bảng tham chiếu hiện hành.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded-3 p-3 h-100 bg-light">
+                <h2 class="h6 fw-bold">2. Cửa hàng xác nhận</h2>
+                <p class="small text-muted mb-0">Nhân viên duyệt giá thu hoặc từ chối kèm ghi chú.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded-3 p-3 h-100 bg-light">
+                <h2 class="h6 fw-bold">3. Mang máy &amp; trừ vào đơn mới</h2>
+                <p class="small text-muted mb-0">Giá đã duyệt được khấu trừ trực tiếp vào đơn mua máy mới tại cửa hàng.</p>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.IsCustomerLoggedIn)
+    {
+        <div class="alert alert-warning border-0 shadow-sm mb-4">
+            <p class="mb-2 fw-semibold">Bạn chưa đăng nhập tài khoản khách hàng.</p>
+            <p class="small mb-3 text-muted mb-0">Vui lòng đăng nhập để gửi yêu cầu và xem giá ước tính trong danh sách bên dưới.</p>
+            <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("TradeIn", "Home")">Đăng nhập</a>
+            <a class="btn btn-outline-secondary btn-sm" asp-controller="Account" asp-action="Register">Đăng ký</a>
+        </div>
+    }
+    else
+    {
+        <h2 class="h5 fw-bold mb-3">Gửi yêu cầu mới</h2>
+        <form asp-action="TradeIn" method="post" class="border rounded-3 p-3 p-md-4 bg-white shadow-sm mb-4">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <label asp-for="TenMayCu" class="form-label"></label>
+                    <input asp-for="TenMayCu" class="form-control" placeholder="Ví dụ: iPhone 13 128GB — pin 85%, màn nguyên zin" />
+                    <span asp-validation-for="TenMayCu" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="HangMay" class="form-label"></label>
+                    <select asp-for="HangMay" class="form-select">
+                        @foreach (var h in TradeInPricing.HangOptions)
+                        {
+                            <option value="@h">@h</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="TinhTrang" class="form-label"></label>
+                    <select asp-for="TinhTrang" class="form-select">
+                        @foreach (var t in TradeInPricing.TinhTrangOptions)
+                        {
+                            <option value="@t">@t</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label asp-for="MoTaThem" class="form-label"></label>
+                    <textarea asp-for="MoTaThem" class="form-control" rows="3" placeholder="IMEI, phụ kiện đi kèm, lỗi phần cứng…"></textarea>
+                    <span asp-validation-for="MoTaThem" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-danger fw-semibold px-4">Gửi &amp; xem giá ước tính</button>
+                </div>
+            </div>
+        </form>
+    }
+
+    <h2 class="h5 fw-bold mb-3">Yêu cầu của bạn</h2>
+    @if (!Model.IsCustomerLoggedIn)
+    {
+        <p class="text-muted small">Đăng nhập để xem lịch sử.</p>
+    }
+    else if (!Model.MyRequests.Any())
+    {
+        <p class="text-muted small">Chưa có yêu cầu nào.</p>
+    }
+    else
+    {
+        <div class="table-responsive rounded-3 border bg-white">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Ngày gửi</th>
+                        <th>Máy</th>
+                        <th>Hãng</th>
+                        <th>Tình trạng</th>
+                        <th class="text-end">Giá tạm</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Giá xác nhận</th>
+                        <th>Ghi chú shop</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.MyRequests)
+                    {
+                        var badge = r.TrangThai switch
+                        {
+                            "Đã duyệt" => "bg-success-subtle text-success-emphasis border border-success-subtle",
+                            "Từ chối" => "bg-danger-subtle text-danger-emphasis border border-danger-subtle",
+                            _ => "bg-warning-subtle text-warning-emphasis border border-warning-subtle"
+                        };
+                        <tr>
+                            <td class="text-muted">@r.MaYC</td>
+                            <td class="small text-nowrap">@r.NgayGuiUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="fw-medium">@r.TenMayCu</td>
+                            <td>@r.HangMay</td>
+                            <td>@r.TinhTrang</td>
+                            <td class="text-end fw-semibold text-danger">@r.GiaUocTinhTam.ToString("N0") đ</td>
+                            <td><span class="badge rounded-pill @badge">@r.TrangThai</span></td>
+                            <td class="text-end">
+                                @if (r.GiaThuXacNhan.HasValue)
+                                {
+                                    <span class="fw-bold text-success">@r.GiaThuXacNhan.Value.ToString("N0") đ</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">—</span>
+                                }
+                            </td>
+                            <td class="small text-muted">@(string.IsNullOrWhiteSpace(r.GhiChuAdmin) ? "—" : r.GhiChuAdmin)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <hr class="my-4" />
+    <a class="btn btn-outline-primary" asp-controller="Product" asp-action="Index">Xem sản phẩm</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

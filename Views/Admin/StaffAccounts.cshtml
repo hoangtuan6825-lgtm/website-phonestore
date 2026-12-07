@@ -1,0 +1,76 @@
+@model List<TaiKhoan>
+@{
+    ViewData["Title"] = "Tài khoản nhân viên";
+}
+
+<nav aria-label="breadcrumb" class="admin-pro-breadcrumb mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Nhân viên</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="admin-pro-page-title mb-1">Tài khoản nhân viên</h1>
+        <p class="text-muted small mb-0">Admin tạo / sửa / xóa nhân viên. Nhân viên chỉ thao tác đơn hàng, thu cũ và sản phẩm.</p>
+    </div>
+    <a class="btn admin-pro-btn-primary fw-semibold px-3" asp-action="StaffAccountCreate">+ Thêm nhân viên</a>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden admin-pro-filter-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 admin-pro-variant-table">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Họ tên</th>
+                    <th>Chức vụ</th>
+                    <th>TT</th>
+                    <th class="text-end pe-4">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    var nv = u.NhanVien;
+                    <tr>
+                        <td class="text-muted">@u.MaTK</td>
+                        <td class="fw-semibold">@u.Username</td>
+                        <td>@(nv?.HoTen ?? "—")</td>
+                        <td><span class="badge admin-pro-tag rounded-pill">@(nv?.ChucVu ?? "Nhân viên")</span></td>
+                        <td>
+                            @if (u.TrangThai)
+                            {
+                                <span class="badge rounded-pill bg-success-subtle text-success-emphasis border">Hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill bg-secondary-subtle border">Đã khóa</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap pe-4">
+                            <form asp-action="UserToggle" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@u.MaTK" />
+                                <input type="hidden" name="returnPage" value="staffaccounts" />
+                                <button type="submit" class="btn btn-sm btn-outline-warning rounded-pill">Đảo TT</button>
+                            </form>
+                            <a class="btn btn-sm btn-outline-primary rounded-pill" asp-action="StaffAccountEdit" asp-route-id="@u.MaTK">Sửa</a>
+                            <form asp-action="StaffAccountDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa nhân viên @u.Username?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@u.MaTK" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="card-body text-muted text-center py-5">Chưa có nhân viên — thêm tài khoản để phân quyền xử lý đơn và sản phẩm.</div>
+    }
+</div>

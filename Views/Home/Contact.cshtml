@@ -1,0 +1,38 @@
+@model ContactFormViewModel
+@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+<div class="cps-detail-box p-4 p-md-5 mb-4 mx-auto" style="max-width: 640px;">
+    <h1 class="h4 fw-bold mb-3">Gửi tin nhắn cho cửa hàng</h1>
+    <p class="small text-muted mb-4">Chúng tôi phản hồi trong vòng 24–48 giờ làm việc.</p>
+    <form asp-action="Contact" method="post" class="row g-3">
+        @Html.AntiForgeryToken()
+        <div class="col-12">
+            <label asp-for="HoTen" class="form-label"></label>
+            <input asp-for="HoTen" class="form-control" />
+            <span asp-validation-for="HoTen" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="TieuDe" class="form-label"></label>
+            <input asp-for="TieuDe" class="form-control" />
+            <span asp-validation-for="TieuDe" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="NoiDung" class="form-label"></label>
+            <textarea asp-for="NoiDung" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="NoiDung" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-danger fw-semibold px-4">Gửi</button>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

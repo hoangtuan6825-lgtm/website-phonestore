@@ -1,0 +1,99 @@
+@model SanPham
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+    var dms = ViewBag.DanhMucs as List<DanhMuc> ?? new();
+    var hangs = ViewBag.Hangs as List<HangSanXuat> ?? new();
+    var staffPhoneMaDm = ViewBag.StaffPhoneMaDm as int?;
+}
+
+<div class="admin-section admin-form-card card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-4">Thêm sản phẩm</h2>
+        <form asp-action="ProductCreate" method="post" enctype="multipart/form-data" class="row g-2">
+            @Html.AntiForgeryToken()
+            <div class="col-md-8">
+                <label class="form-label">Tên</label>
+                <input name="TenSP" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">SKU</label>
+                <input name="Sku" class="form-control" maxlength="80" placeholder="Tuỳ chọn" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Giá bán</label>
+                <input name="Gia" type="number" step="0.01" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Giá niêm yết (tuỳ chọn)</label>
+                <input name="GiaGoc" type="number" step="0.01" class="form-control" placeholder="Để trống nếu không KM" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Số lượng</label>
+                <input name="SoLuong" type="number" class="form-control" value="0" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">RAM</label>
+                <input name="RAM" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">ROM</label>
+                <input name="ROM" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Màu</label>
+                <input name="MauSac" class="form-control" />
+            </div>
+            <div class="col-md-12">
+                <div class="form-check form-switch">
+                    <input class="form-check-input admin-pro-switch" type="checkbox" name="HienThi" value="true" checked id="nwHienThi" />
+                    <label class="form-check-label" for="nwHienThi">Hiển thị trên cửa hàng</label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Danh mục</label>
+                @if (staffPhoneMaDm.HasValue)
+                {
+                    <input type="hidden" name="MaDM" value="@staffPhoneMaDm.Value" />
+                    <p class="form-control-plaintext mb-1 fw-semibold">Điện thoại</p>
+                    <span class="small text-muted">Nhân viên chỉ thêm sản phẩm thuộc danh mục Điện thoại.</span>
+                }
+                else
+                {
+                    <select name="MaDM" class="form-select">
+                        @foreach (var d in dms)
+                        {
+                            <option value="@d.MaDM">@d.TenDM</option>
+                        }
+                    </select>
+                }
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Hãng</label>
+                <select name="MaHang" class="form-select">
+                    @foreach (var h in hangs)
+                    {
+                        <option value="@h.MaHang">@h.TenHang</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Hình ảnh — URL hoặc tải lên</label>
+                <input name="HinhAnh" class="form-control mb-2" placeholder="/images/products/product-general.png" />
+                <input type="file" name="hinhTaiLen" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp" />
+                <p class="form-text mb-0 small">JPEG/PNG/WebP · tối đa 5MB. Upload sẽ ghi đè URL. Gợi ý: <strong>1000×1000 px</strong> vuông (card ~200px cao, chi tiết ~420px).</p>
+            </div>
+            <div class="col-md-6"><label class="form-label">Pin</label><input name="Pin" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">Camera</label><input name="Camera" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">Màn hình</label><input name="ManHinh" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">CPU</label><input name="CPU" class="form-control" /></div>
+            <div class="col-12">
+                <label class="form-label">Mô tả</label>
+                <textarea name="MoTa" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-12">
+                <button class="btn admin-pro-btn-primary" type="submit">Lưu</button>
+                <a class="btn btn-outline-secondary" asp-action="ProductList">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>

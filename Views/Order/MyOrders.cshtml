@@ -1,0 +1,123 @@
+@model List<DonHang>
+@functions {
+    static string CusStatusBadge(string status) => status switch
+    {
+        "Chờ thanh toán" => "bg-warning text-dark",
+        "Chờ xác nhận" => "bg-warning text-dark",
+        "Đang giao" => "bg-info text-dark",
+        "Hoàn thành" => "bg-success",
+        "Đã hủý" => "bg-secondary",
+        _ => "bg-light text-dark border"
+    };
+
+    static string TenSanPham(ChiTietDonHang c) =>
+        string.IsNullOrWhiteSpace(c.SanPham?.TenSP) ? $"Sản phẩm #{c.MaSP}" : c.SanPham!.TenSP!;
+}
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Đơn hàng</li>
+    </ol>
+</nav>
+
+<h2 class="cps-section-title mb-4">Đơn hàng của tôi</h2>
+
+@if (!Model.Any())
+{
+    <div class="cps-empty-state text-center py-5 px-4 rounded-3 bg-white border shadow-sm">
+        <p class="text-muted mb-3 mb-md-4">Bạn chưa có đơn hàng nào.</p>
+        <a class="btn btn-danger rounded-pill px-4 fw-semibold" asp-controller="Product" asp-action="Index">Khám phá sản phẩm</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive rounded-3 border-0 shadow-sm bg-white d-none d-md-block overflow-hidden">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="border-bottom bg-light">
+                <tr class="small text-muted text-uppercase">
+                    <th class="fw-semibold ps-4 py-3">Mã đơn</th>
+                    <th class="fw-semibold py-3">Ngày</th>
+                    <th class="fw-semibold py-3">Sản phẩm</th>
+                    <th class="fw-semibold py-3">Thanh toán</th>
+                    <th class="fw-semibold text-end py-3">Tổng</th>
+                    <th class="fw-semibold py-3">Trạng thái</th>
+                    <th class="fw-semibold text-end pe-4 py-3"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td class="ps-4 fw-bold text-danger">#@d.MaDH</td>
+                        <td class="small text-secondary text-nowrap">@d.NgayDat.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="small py-3">
+                            @if (!d.ChiTietDonHangs.Any())
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                            else
+                            {
+                                foreach (var c in d.ChiTietDonHangs.Take(4))
+                                {
+                                    <div class="mb-1">
+                                        <a class="fw-semibold text-dark text-decoration-none" asp-controller="Product" asp-action="Details" asp-route-id="@c.MaSP">@TenSanPham(c)</a>
+                                        <span class="text-muted"> × @c.SoLuong</span>
+                                    </div>
+                                }
+                                if (d.ChiTietDonHangs.Count > 4)
+                                {
+                                    <span class="text-muted">+@(d.ChiTietDonHangs.Count - 4) mặt hàng khác…</span>
+                                }
+                            }
+                        </td>
+                        <td class="small">@CheckoutShipping.Payments.Label(d.PhuongThucThanhToan)</td>
+                        <td class="text-end fw-bold">@d.TongTien.ToString("N0") đ</td>
+                        <td><span class="badge rounded-pill @CusStatusBadge(d.TrangThai)">@d.TrangThai</span></td>
+                        <td class="text-end pe-4">
+                            <a class="btn btn-sm btn-outline-danger rounded-pill fw-semibold" asp-action="MyOrderDetail" asp-route-id="@d.MaDH">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-md-none vstack gap-3">
+        @foreach (var d in Model)
+        {
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <span class="fw-bold text-danger">#@d.MaDH</span>
+                        <span class="badge rounded-pill @CusStatusBadge(d.TrangThai)">@d.TrangThai</span>
+                    </div>
+                    <div class="small text-secondary mb-1">@d.NgayDat.ToLocalTime().ToString("dd/MM/yyyy HH:mm") · @CheckoutShipping.Payments.Label(d.PhuongThucThanhToan)</div>
+                    @if (d.ChiTietDonHangs.Any())
+                    {
+                        <div class="small border-top pt-2 mt-2">
+                            @foreach (var c in d.ChiTietDonHangs.Take(3))
+                            {
+                                <div class="mb-1">
+                                    <a class="fw-semibold text-dark text-decoration-none" asp-controller="Product" asp-action="Details" asp-route-id="@c.MaSP">@TenSanPham(c)</a>
+                                    <span class="text-muted"> × @c.SoLuong</span>
+                                </div>
+                            }
+                            @if (d.ChiTietDonHangs.Count > 3)
+                            {
+                                <span class="text-muted small">+@(d.ChiTietDonHangs.Count - 3) mặt hàng…</span>
+                            }
+                        </div>
+                    }
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="fw-bold">@d.TongTien.ToString("N0") đ</span>
+                        <a class="btn btn-sm btn-outline-primary rounded-pill" asp-action="MyOrderDetail" asp-route-id="@d.MaDH">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
